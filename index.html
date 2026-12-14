@@ -8,8 +8,8 @@
   <meta name="description" content="Книжный клуб Shelfcare. Читаем и обсуждаем две книги в месяц. Вся программа на 2027 год и летний сезон Hot Girls Summer.">
   <link rel="icon" href="./mark.svg">
   <link rel="preload" href="./covers/0.webp" as="image">
-  <script type="module" crossorigin src="./assets/index-B1dv1J_t.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C5g5qaLD.css">
+  <script type="module" crossorigin src="./assets/index-CzDbMDMy.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BplRA28V.css">
 </head>
 <body>
   <header>
@@ -17,9 +17,11 @@
     <nav aria-label="Разделы клуба">
       <button data-view="shelf">Книжная полка</button>
       <button data-view="summer"><i data-lucide="sun"></i>Hot Girls Summer</button>
+      <button data-popup="reader">Моя полка</button>
       <button data-popup="about">О клубе</button>
     </nav>
     <div class="actions">
+      <button class="icon night-switch" data-night aria-pressed="false" aria-label="Вечер" title="Вечер"><i data-lucide="moon"></i></button>
       <button class="icon summer-link" data-view="summer" aria-label="Hot Girls Summer" title="Hot Girls Summer"><i data-lucide="sun"></i></button>
       <button class="icon" title="Поиск книг" aria-label="Поиск книг" data-popup="search"><i data-lucide="search"></i></button>
       <button class="icon" title="Мои закладки" aria-label="Мои закладки" data-popup="saved"><i data-lucide="bookmark"></i></button>
@@ -34,7 +36,7 @@
     </div>
     <section class="shelf" aria-label="Книги клуба">
       <div class="stage">
-        <div class="wood"></div>
+        <div class="window" aria-hidden="true"></div><div class="lamp" aria-hidden="true"></div><div class="wood"></div>
         <div class="books" role="group" aria-label="Книжная полка"></div>
       </div>
       <div class="controlbar">
