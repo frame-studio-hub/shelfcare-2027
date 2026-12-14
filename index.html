@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eee7fb">
+  <title>Shelfcare • Книжная полка 2027</title>
+  <meta name="description" content="Книжный клуб Shelfcare. Читаем и обсуждаем две книги в месяц. Вся программа на 2027 год и летний сезон Hot Girls Summer.">
+  <link rel="icon" href="./mark.svg">
+  <link rel="preload" href="./covers/0.webp" as="image">
+  <script type="module" crossorigin src="./assets/index-D89waitk.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DNTDMXV6.css">
+</head>
+<body>
+  <header>
+    <button class="brand" data-view="shelf"><img src="./mark.svg" alt="">shelfcare</button>
+    <nav aria-label="Разделы клуба">
+      <button data-view="shelf">Книжная полка</button>
+      <button data-view="summer"><i data-lucide="sun"></i>Hot Girls Summer</button>
+      <button data-popup="about">О клубе</button>
+    </nav>
+    <div class="actions">
+      <button class="icon summer-link" data-view="summer" aria-label="Hot Girls Summer" title="Hot Girls Summer"><i data-lucide="sun"></i></button>
+      <button class="icon" title="Поиск книг" aria-label="Поиск книг" data-popup="search"><i data-lucide="search"></i></button>
+      <button class="icon" title="Мои закладки" aria-label="Мои закладки" data-popup="saved"><i data-lucide="bookmark"></i></button>
+      <a class="primary join" href="https://www.instagram.com/shelfcare.by/" target="_blank" rel="noopener">Вступить в клуб <i data-lucide="arrow-up-right"></i></a>
+      <button class="icon hamburger" aria-label="Меню" data-popup="menu"><i data-lucide="menu"></i></button>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Книжная <em>полка</em><span class="year">2027</span></h1>
+      <div class="months" aria-label="Программа по месяцам"></div>
+    </div>
+    <section class="shelf" aria-label="Книги клуба">
+      <div class="stage">
+        <div class="wood"></div>
+        <div class="books" role="group" aria-label="Книжная полка"></div>
+      </div>
+      <div class="controlbar">
+        <div class="counter"><b>01</b><span><i></i></span>24</div>
+        <div class="selection">
+          <button class="round prev" aria-label="Предыдущая книга"><i data-lucide="arrow-left"></i></button>
+          <button class="caption" aria-live="polite"><strong></strong><span></span></button>
+          <button class="round next" aria-label="Следующая книга"><i data-lucide="arrow-right"></i></button>
+        </div>
+        <div class="modes">
+          <button data-view="shelf" title="Полка" aria-label="Полка"><i data-lucide="library-big"></i></button>
+          <button data-view="list" title="Список" aria-label="Список"><i data-lucide="list"></i></button>
+        </div>
+      </div>
+    </section>
+    <section class="catalog" hidden></section>
+  </main>
+  <dialog></dialog>
+</body>
+</html>
