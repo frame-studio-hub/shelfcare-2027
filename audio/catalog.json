@@ -1,0 +1,2078 @@
+{
+  "version": 1,
+  "durationUnit": "seconds",
+  "books": {
+    "6": {
+      "en": {
+        "title": "Germinal · Havelock Ellis",
+        "language": "en",
+        "complete": true,
+        "source": {
+          "name": "LibriVox",
+          "url": "https://librivox.org/germinal-by-emile-zola-2/",
+          "title": "Germinal (English)",
+          "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+          "license": "Public domain in the USA",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+        },
+        "tracks": [
+          {
+            "id": "librivox-429217",
+            "title": "Introduction, by Havelock Ellis",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_00_zola_64kb.mp3",
+            "duration": 425,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429218",
+            "title": "Part 1, Chapter 1",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_01_zola_64kb.mp3",
+            "duration": 1426,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429219",
+            "title": "Part 1, Chapter 2",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_02_zola_64kb.mp3",
+            "duration": 1309,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429220",
+            "title": "Part 1, Chapter 3",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_03_zola_64kb.mp3",
+            "duration": 1885,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429221",
+            "title": "Part 1, Chapter 4",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_04_zola_64kb.mp3",
+            "duration": 1571,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429222",
+            "title": "Part 1, Chapter 5",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_05_zola_64kb.mp3",
+            "duration": 1458,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429223",
+            "title": "Part 1, Chapter 6",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_06_zola_64kb.mp3",
+            "duration": 1346,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429224",
+            "title": "Part 2, Chapter 1",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_07_zola_64kb.mp3",
+            "duration": 1446,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429225",
+            "title": "Part 2, Chapter 2",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_08_zola_64kb.mp3",
+            "duration": 1516,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429226",
+            "title": "Part 2, Chapter 3",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_09_zola_64kb.mp3",
+            "duration": 1689,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429227",
+            "title": "Part 2, Chapter 4",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_10_zola_64kb.mp3",
+            "duration": 1157,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429228",
+            "title": "Part 2, Chapter 5",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_11_zola_64kb.mp3",
+            "duration": 1730,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429229",
+            "title": "Part 3, Chapter 1",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_12_zola_64kb.mp3",
+            "duration": 1687,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429230",
+            "title": "Part 3, Chapter 2",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_13_zola_64kb.mp3",
+            "duration": 2032,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429231",
+            "title": "Part 3, Chapter 3",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_14_zola_64kb.mp3",
+            "duration": 1566,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429232",
+            "title": "Part 3, Chapter 4",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_15_zola_64kb.mp3",
+            "duration": 1501,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429233",
+            "title": "Part 3, Chapter 5",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_16_zola_64kb.mp3",
+            "duration": 1530,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429234",
+            "title": "Part 4, Chapter 1",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_17_zola_64kb.mp3",
+            "duration": 2062,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429235",
+            "title": "Part 4, Chapter 2",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_18_zola_64kb.mp3",
+            "duration": 1308,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429236",
+            "title": "Part 4, Chapter 3",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_19_zola_64kb.mp3",
+            "duration": 1595,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429237",
+            "title": "Part 4, Chapter 4",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_20_zola_64kb.mp3",
+            "duration": 2197,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429238",
+            "title": "Part 4, Chapter 5",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_21_zola_64kb.mp3",
+            "duration": 1781,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429239",
+            "title": "Part 4, Chapter 6",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_22_zola_64kb.mp3",
+            "duration": 1960,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429240",
+            "title": "Part 4, Chapter 7",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_23_zola_64kb.mp3",
+            "duration": 1673,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429241",
+            "title": "Part 5, Chapter 1",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_24_zola_64kb.mp3",
+            "duration": 1349,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429242",
+            "title": "Part 5, Chapter 2",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_25_zola_64kb.mp3",
+            "duration": 1679,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429243",
+            "title": "Part 5, Chapter 3",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_26_zola_64kb.mp3",
+            "duration": 1329,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429244",
+            "title": "Part 5, Chapter 4",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_27_zola_64kb.mp3",
+            "duration": 1554,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429245",
+            "title": "Part 5, Chapter 5",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_28_zola_64kb.mp3",
+            "duration": 2073,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429246",
+            "title": "Part 5, Chapter 6",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_29_zola_64kb.mp3",
+            "duration": 2063,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429247",
+            "title": "Part 6, Chapter 1",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_30_zola_64kb.mp3",
+            "duration": 1698,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429248",
+            "title": "Part 6, Chapter 2",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_31_zola_64kb.mp3",
+            "duration": 1675,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429249",
+            "title": "Part 6, Chapter 3",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_32_zola_64kb.mp3",
+            "duration": 1383,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429250",
+            "title": "Part 6, Chapter 4",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_33_zola_64kb.mp3",
+            "duration": 1743,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429251",
+            "title": "Part 6, Chapter 5",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_34_zola_64kb.mp3",
+            "duration": 1881,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429252",
+            "title": "Part 7, Chapter 1",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_35_zola_64kb.mp3",
+            "duration": 1819,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429253",
+            "title": "Part 7, Chapter 2",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_36_zola_64kb.mp3",
+            "duration": 1493,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429254",
+            "title": "Part 7, Chapter 3",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_37_zola_64kb.mp3",
+            "duration": 2279,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429255",
+            "title": "Part 7, Chapter 4",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_38_zola_64kb.mp3",
+            "duration": 2181,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429256",
+            "title": "Part 7, Chapter 5",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_39_zola_64kb.mp3",
+            "duration": 2867,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-429285",
+            "title": "Part 7, Chapter 6",
+            "url": "https://archive.org/download/germinal_1804_librivox/germinal_40_zola_64kb.mp3",
+            "duration": 1731,
+            "readers": [
+              "VfkaBT"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/germinal-by-emile-zola-2/",
+              "title": "Germinal (English)",
+              "textSourceUrl": "https://www.gutenberg.org/ebooks/56528",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          }
+        ],
+        "duration": 68647,
+        "readers": [
+          "VfkaBT"
+        ],
+        "delivery": "remote-stream",
+        "checkedAt": "2026-12-17T03:39:51.827698+00:00"
+      }
+    },
+    "10": {
+      "en": {
+        "title": "The Yellow Wallpaper; Herland",
+        "language": "en",
+        "complete": true,
+        "source": {
+          "name": "LibriVox",
+          "url": "https://librivox.org/",
+          "title": "The Yellow Wallpaper; Herland",
+          "license": "Public domain in the USA",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+        },
+        "tracks": [
+          {
+            "id": "librivox-73186",
+            "title": "The Yellow Wallpaper",
+            "url": "https://archive.org/download/short_story_050_1112_librivox/shortstory050_yellowwallpaper_aj_64kb.mp3",
+            "duration": 2184,
+            "readers": [
+              "ashleighjane"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/short-story-collection-vol-050-by-various/",
+              "title": "Short Story Collection Vol. 050",
+              "textSourceUrl": "",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-132717",
+            "title": "01 – A Not Unnatural Enterprise",
+            "url": "https://archive.org/download/herland_0806_librivox/herland_01_gilman_64kb.mp3",
+            "duration": 1535,
+            "readers": [
+              "Heather Ordover"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/herland-by-charlotte-perkins-gilman/",
+              "title": "Herland",
+              "textSourceUrl": "https://www.gutenberg.org/etext/32",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-132718",
+            "title": "02 – Rash Advances",
+            "url": "https://archive.org/download/herland_0806_librivox/herland_02_gilman_64kb.mp3",
+            "duration": 1610,
+            "readers": [
+              "Heather Ordover"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/herland-by-charlotte-perkins-gilman/",
+              "title": "Herland",
+              "textSourceUrl": "https://www.gutenberg.org/etext/32",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-132719",
+            "title": "03 – A Peculiar Imprisonment",
+            "url": "https://archive.org/download/herland_0806_librivox/herland_03_gilman_64kb.mp3",
+            "duration": 1693,
+            "readers": [
+              "Heather Ordover"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/herland-by-charlotte-perkins-gilman/",
+              "title": "Herland",
+              "textSourceUrl": "https://www.gutenberg.org/etext/32",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-132720",
+            "title": "04 – Our Venture",
+            "url": "https://archive.org/download/herland_0806_librivox/herland_04_gilman_64kb.mp3",
+            "duration": 1584,
+            "readers": [
+              "Elizabeth Klett"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/herland-by-charlotte-perkins-gilman/",
+              "title": "Herland",
+              "textSourceUrl": "https://www.gutenberg.org/etext/32",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-132721",
+            "title": "05 – A Unique History",
+            "url": "https://archive.org/download/herland_0806_librivox/herland_05_gilman_64kb.mp3",
+            "duration": 1810,
+            "readers": [
+              "Elizabeth Klett"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/herland-by-charlotte-perkins-gilman/",
+              "title": "Herland",
+              "textSourceUrl": "https://www.gutenberg.org/etext/32",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-132722",
+            "title": "06 – Comparisons Are Odious",
+            "url": "https://archive.org/download/herland_0806_librivox/herland_06_gilman_64kb.mp3",
+            "duration": 1468,
+            "readers": [
+              "Elizabeth Klett"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/herland-by-charlotte-perkins-gilman/",
+              "title": "Herland",
+              "textSourceUrl": "https://www.gutenberg.org/etext/32",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-132723",
+            "title": "07 – Our Growing Modesty",
+            "url": "https://archive.org/download/herland_0806_librivox/herland_07_gilman_64kb.mp3",
+            "duration": 1636,
+            "readers": [
+              "Elizabeth Klett"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/herland-by-charlotte-perkins-gilman/",
+              "title": "Herland",
+              "textSourceUrl": "https://www.gutenberg.org/etext/32",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-132724",
+            "title": "08 – The Girls of Herland",
+            "url": "https://archive.org/download/herland_0806_librivox/herland_08_gilman_64kb.mp3",
+            "duration": 1902,
+            "readers": [
+              "Leon Mire"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/herland-by-charlotte-perkins-gilman/",
+              "title": "Herland",
+              "textSourceUrl": "https://www.gutenberg.org/etext/32",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-132725",
+            "title": "09 – Our Relations and Theirs",
+            "url": "https://archive.org/download/herland_0806_librivox/herland_09_gilman_64kb.mp3",
+            "duration": 1875,
+            "readers": [
+              "Leon Mire"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/herland-by-charlotte-perkins-gilman/",
+              "title": "Herland",
+              "textSourceUrl": "https://www.gutenberg.org/etext/32",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-132726",
+            "title": "10 – Their Religions and Our Marriages",
+            "url": "https://archive.org/download/herland_0806_librivox/herland_10_gilman_64kb.mp3",
+            "duration": 1525,
+            "readers": [
+              "Elizabeth Klett"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/herland-by-charlotte-perkins-gilman/",
+              "title": "Herland",
+              "textSourceUrl": "https://www.gutenberg.org/etext/32",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-132727",
+            "title": "11 – Our Difficulties",
+            "url": "https://archive.org/download/herland_0806_librivox/herland_11_gilman_64kb.mp3",
+            "duration": 1769,
+            "readers": [
+              "Elizabeth Klett"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/herland-by-charlotte-perkins-gilman/",
+              "title": "Herland",
+              "textSourceUrl": "https://www.gutenberg.org/etext/32",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-132728",
+            "title": "12 – Expelled",
+            "url": "https://archive.org/download/herland_0806_librivox/herland_12_gilman_64kb.mp3",
+            "duration": 1655,
+            "readers": [
+              "Elizabeth Klett"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/herland-by-charlotte-perkins-gilman/",
+              "title": "Herland",
+              "textSourceUrl": "https://www.gutenberg.org/etext/32",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          }
+        ],
+        "duration": 22246,
+        "readers": [
+          "ashleighjane",
+          "Heather Ordover",
+          "Elizabeth Klett",
+          "Leon Mire"
+        ],
+        "delivery": "remote-stream",
+        "checkedAt": "2026-12-17T03:39:51.827698+00:00",
+        "sources": [
+          {
+            "name": "LibriVox",
+            "url": "https://librivox.org/short-story-collection-vol-050-by-various/",
+            "title": "Short Story Collection Vol. 050",
+            "textSourceUrl": "",
+            "license": "Public domain in the USA",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+          },
+          {
+            "name": "LibriVox",
+            "url": "https://librivox.org/herland-by-charlotte-perkins-gilman/",
+            "title": "Herland",
+            "textSourceUrl": "https://www.gutenberg.org/etext/32",
+            "license": "Public domain in the USA",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+          }
+        ]
+      }
+    },
+    "18": {
+      "en": {
+        "title": "Notre-Dame de Paris · Isabel F. Hapgood",
+        "language": "en",
+        "complete": true,
+        "source": {
+          "name": "LibriVox",
+          "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+          "title": "Hunchback of Notre Dame",
+          "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+          "license": "Public domain in the USA",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+        },
+        "tracks": [
+          {
+            "id": "librivox-6099",
+            "title": "01 - Preface and Book 1: I - The Grand Hall",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_01_hugo_64kb.mp3",
+            "duration": 2374,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6100",
+            "title": "02 - Book 1: II - Pierre Gringoire",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_02_hugo_64kb.mp3",
+            "duration": 1418,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6101",
+            "title": "03 - Book 1: III - Monsieur the Cardinal",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_03_hugo_64kb.mp3",
+            "duration": 1067,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6102",
+            "title": "04 - Book 1: IV - Master Jacques Coppenole",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_04_hugo_64kb.mp3",
+            "duration": 1383,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6103",
+            "title": "05 - Book 1: V - Quasimodo",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_05_hugo_64kb.mp3",
+            "duration": 1055,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6104",
+            "title": "06 - Book 1: VI - Esmeralda",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_06_hugo_64kb.mp3",
+            "duration": 335,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6105",
+            "title": "07 - Book 2: I - From Charybdis to Scylla",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_07_hugo_64kb.mp3",
+            "duration": 420,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6106",
+            "title": "08 - Book 2: II - The Place de Grave",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_08_hugo_64kb.mp3",
+            "duration": 378,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6107",
+            "title": "09 - Book 2: III - Kisses for Blows",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_09_hugo_64kb.mp3",
+            "duration": 1572,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6108",
+            "title": "10 - Book 2: IV - The Inconvenience of Following a Pretty Woman through the Streets in the Evening",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_10_hugo_64kb.mp3",
+            "duration": 677,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6109",
+            "title": "11 - Book 2: V - Result of the Dangers",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_11_hugo_64kb.mp3",
+            "duration": 339,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6110",
+            "title": "12 - Book 2: VI - The Broken Jug",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_12_hugo_64kb.mp3",
+            "duration": 2891,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6111",
+            "title": "13 - Book 2: VII - A Bridal Night",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_13_hugo_64kb.mp3",
+            "duration": 1425,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6112",
+            "title": "14 - Book 3: I - Notre-Dame",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_14_hugo_64kb.mp3",
+            "duration": 1371,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6113",
+            "title": "15 - Book 3: II - A Bird's-eye View of Paris",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_15_hugo_64kb.mp3",
+            "duration": 3994,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6114",
+            "title": "16 - Book 4: I - Good Souls",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_16_hugo_64kb.mp3",
+            "duration": 552,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6115",
+            "title": "17 - Book 4: II - Claude Frollo",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_17_hugo_64kb.mp3",
+            "duration": 807,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6116",
+            "title": "18 - Book 4: III - Immanis Pecoris Custos, Immanior Ipse",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_18_hugo_64kb.mp3",
+            "duration": 1240,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6117",
+            "title": "19 - Book 4: IV - The Dog and his Master",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_19_hugo_64kb.mp3",
+            "duration": 205,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6118",
+            "title": "20 - Book 4: V - More about Claude Frollo",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_20_hugo_64kb.mp3",
+            "duration": 1075,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6119",
+            "title": "21 - Book 4: VI - Unpopularity",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_21_hugo_64kb.mp3",
+            "duration": 146,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6120",
+            "title": "22 - Book 5: I - Abbas Beati Martini",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_22_hugo_64kb.mp3",
+            "duration": 1639,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6121",
+            "title": "23 - Book 5: II - This will Kill That",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_23_hugo_64kb.mp3",
+            "duration": 2501,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6122",
+            "title": "24 - Book 6: I - An Impartial Glance at the Ancient Magistracy",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_24_hugo_64kb.mp3",
+            "duration": 1742,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6123",
+            "title": "25 - Book 6: II - The Rat-Hole",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_25_hugo_64kb.mp3",
+            "duration": 658,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6124",
+            "title": "26 - Book 6: III - History of a Leavened Cake of Maize",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_26_hugo_64kb.mp3",
+            "duration": 3258,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6125",
+            "title": "27 - Book 6: IV - A Tear for a Drop of Water",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_27_hugo_64kb.mp3",
+            "duration": 1469,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6126",
+            "title": "28 - Book 6: V - End of the Story of the Cake",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_28_hugo_64kb.mp3",
+            "duration": 121,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6127",
+            "title": "29 - Book 7: I - The Danger of Confiding One's Secret to a Goat",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_29_hugo_64kb.mp3",
+            "duration": 2227,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6128",
+            "title": "30 - Book 7: II - A Priest and a Philosopher are two Different Things",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_30_hugo_64kb.mp3",
+            "duration": 1381,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6129",
+            "title": "31 - Book 7: III - The Bells",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_31_hugo_64kb.mp3",
+            "duration": 378,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6130",
+            "title": "32 - Book 7: IV - ~ANArKH~",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_32_hugo_64kb.mp3",
+            "duration": 2176,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6131",
+            "title": "33 - Book 7: V - The Two Men Clothed in Black",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_33_hugo_64kb.mp3",
+            "duration": 919,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6132",
+            "title": "34 - Book 7: VI - The Effect which Seven Oaths in the Open Air can Produce",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_34_hugo_64kb.mp3",
+            "duration": 651,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6133",
+            "title": "35 - Book 7: VII - The Mysterious Monk",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_35_hugo_64kb.mp3",
+            "duration": 1239,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6134",
+            "title": "36 - Book 7: VIII - The Utility of Windows which Open on the River",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_36_hugo_64kb.mp3",
+            "duration": 1287,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6135",
+            "title": "37 - Book 8: I - The Crown Changed into a Dry Leaf",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_37_hugo_64kb.mp3",
+            "duration": 1467,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6136",
+            "title": "38 - Book 8: II - Continuation of the Crown which was Changed into a DryLeaf",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_38_hugo_64kb.mp3",
+            "duration": 783,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6137",
+            "title": "39 - Book 8: III - End of the Crown which was Changed into a Dry Leaf",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_39_hugo_64kb.mp3",
+            "duration": 523,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6138",
+            "title": "40 - Book 8: IV - ~Lasciate Ogni Speranza~—Leave all hope behind, ye who Enter here",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_40_hugo_64kb.mp3",
+            "duration": 2361,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6139",
+            "title": "41 - Book 8: V - The Mother",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_41_hugo_64kb.mp3",
+            "duration": 809,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6140",
+            "title": "42 - Book 8: VI - Three Human Hearts differently Constructed",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_42_hugo_64kb.mp3",
+            "duration": 2638,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6141",
+            "title": "43 - Book 9: I - Delirium",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_43_hugo_64kb.mp3",
+            "duration": 1756,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6142",
+            "title": "44 - Book 9: II - Hunchbacked, One Eyed, Lame",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_44_hugo_64kb.mp3",
+            "duration": 611,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6143",
+            "title": "45 - Book 9: III - Deaf",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_45_hugo_64kb.mp3",
+            "duration": 463,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6144",
+            "title": "46 - Book 9: IV - Earthenware and Crystal",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_46_hugo_64kb.mp3",
+            "duration": 1709,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6145",
+            "title": "47 - Book 9: V - The Key to the Red Door",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_47_hugo_64kb.mp3",
+            "duration": 328,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6146",
+            "title": "48 - Book 9: VI - Continuation of the Key to the Red Door",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_48_hugo_64kb.mp3",
+            "duration": 468,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6147",
+            "title": "49 - Book 10: I - Gringoire has Many Good Ideas in Succession.—Rue des Bernardins",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_49_hugo_64kb.mp3",
+            "duration": 1543,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6148",
+            "title": "50 - Book 10: II - Turn Vagabond",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_50_hugo_64kb.mp3",
+            "duration": 327,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6149",
+            "title": "51 - Book 10: III - Long Live Mirth",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_51_hugo_64kb.mp3",
+            "duration": 1216,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6150",
+            "title": "52 - Book 10: IV - An Awkward Friend",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_52_hugo_64kb.mp3",
+            "duration": 2935,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6151",
+            "title": "53 - Book 10: V-1- The Retreat in which Monsieur Louis of France says his Prayers",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_53_hugo_64kb.mp3",
+            "duration": 3162,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6152",
+            "title": "54 - Book 10: V-2 - The Retreat in which Monsieur Louis of France says his Prayers",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_54_hugo_64kb.mp3",
+            "duration": 1549,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6153",
+            "title": "55 - Book 10: VI - Little Sword in Pocket",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_55_hugo_64kb.mp3",
+            "duration": 144,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6154",
+            "title": "56 - Book 10: VII - Chateaupers to the Rescue",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_56_hugo_64kb.mp3",
+            "duration": 311,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6155",
+            "title": "57 - Book 11: I-1 - The Little Shoe",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_57_hugo_64kb.mp3",
+            "duration": 2153,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6156",
+            "title": "58 - Book 11: I-2 - The Little Shoe",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_58_hugo_64kb.mp3",
+            "duration": 3116,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6157",
+            "title": "59 - Book 11: II - The Beautiful Creature Clad in White",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_59_hugo_64kb.mp3",
+            "duration": 1411,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6158",
+            "title": "60 - Book 11: III - The Marriage of Phoebus",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_60_hugo_64kb.mp3",
+            "duration": 142,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          },
+          {
+            "id": "librivox-6159",
+            "title": "61 - Book 11: IV - The Marriage of Quasimodo",
+            "url": "https://archive.org/download/hunchback_notre_dame_mn_libriox/hunchbackofnotredame_61_hugo_64kb.mp3",
+            "duration": 338,
+            "readers": [
+              "Mark Nelson"
+            ],
+            "source": {
+              "name": "LibriVox",
+              "url": "https://librivox.org/the-hunchback-of-notre-dame-by-victor-hugo/",
+              "title": "Hunchback of Notre Dame",
+              "textSourceUrl": "https://www.gutenberg.org/etext/2610",
+              "license": "Public domain in the USA",
+              "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+            }
+          }
+        ],
+        "duration": 78633,
+        "readers": [
+          "Mark Nelson"
+        ],
+        "delivery": "remote-stream",
+        "checkedAt": "2026-12-17T03:39:51.827698+00:00"
+      }
+    }
+  },
+  "coverage": {
+    "catalogueBooks": 24,
+    "humanAudioEditions": 3,
+    "tracks": 115,
+    "languages": {
+      "en": 3,
+      "ru": 0
+    },
+    "allBooksInBothLanguages": false
+  },
+  "availability": {
+    "ru": {
+      "6": {
+        "available": false,
+        "reason": "No complete public-domain Russian LibriVox recording found for the included translation."
+      },
+      "10": {
+        "available": false,
+        "reason": "No complete public-domain Russian LibriVox recording found; the Russian text is not included."
+      },
+      "18": {
+        "available": false,
+        "reason": "No complete public-domain Russian LibriVox recording found for the included translation."
+      }
+    }
+  },
+  "checkedAt": "2026-12-17T03:39:51.827698+00:00",
+  "recordingsHostedLocally": false
+}
