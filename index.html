@@ -9,11 +9,25 @@
   <link rel="icon" href="./mark.svg">
   <link rel="preload" href="./assets/logo-DxoMsz4v.svg" as="image">
   <link rel="preload" href="./covers/0.webp" as="image">
+  <script>
+    (() => {
+      const legacyWorker = new URL('./sw.js', location.href).href
+      if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(registrations => {
+        for (const registration of registrations) {
+          const workers = [registration.active, registration.waiting, registration.installing].filter(Boolean)
+          if (workers.some(worker => worker.scriptURL === legacyWorker)) registration.unregister()
+        }
+      }).catch(() => {})
+      if ('caches' in window) caches.keys().then(keys => Promise.all(
+        keys.filter(key => key === 'shelfcare-shell-v1').map(key => caches.delete(key))
+      )).catch(() => {})
+    })()
+  </script>
   <style>.site-intro{z-index:9999;isolation:isolate;background:#17162e;place-items:center;display:grid;position:fixed;inset:0;overflow:hidden}.site-intro__brand{opacity:0;width:min(69vw,410px)}.site-intro__brand img{width:100%;height:auto;display:block}@media (prefers-reduced-motion:reduce){.site-intro{display:none}}</style>
   <noscript><style>.site-intro{display:none}</style></noscript>
   <script>setTimeout(function(){document.querySelector('[data-site-intro]')?.remove()},8000)</script>
-  <script type="module" crossorigin src="./assets/index-C4_Wvmm4.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D9iG85mZ.css">
+  <script type="module" crossorigin src="./assets/index-CWUmgdd9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-58lPz7z0.css">
 </head>
 <body class="night">
   <div class="site-intro" data-site-intro aria-hidden="true">
