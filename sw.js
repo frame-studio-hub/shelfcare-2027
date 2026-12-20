@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shelfcare-shell-v6'
+const CACHE_NAME = 'shelfcare-shell-v8'
 const PRECACHE = [
   './', './index.html', './manifest.webmanifest', './mark.svg', './pwa-icon-192.png', './pwa-icon-512.png',
   './writers-table.js', './writers-table.css', './watch-links.js', './watch-links.css', './site-intro.css', './theme-upgrades.css', './assets/logo-intro.svg', './writers/table.webp', './writers/author.webp',

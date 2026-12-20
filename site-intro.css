@@ -1,17 +1,12 @@
-/* Make the opening feel like stepping through a quiet, gilded book portal. */
-.site-intro__storybook{position:absolute;z-index:2;inset:0;overflow:hidden;pointer-events:none}
-.site-intro__storybook:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 57%,#f2d48e12 0%,#b48acb0c 26%,transparent 59%);animation:sc-story-breath 3.15s ease-in-out both}
-.site-intro__portal{position:absolute;top:50%;left:50%;width:min(86vw,820px);height:min(90vh,690px);overflow:visible;transform:translate(-50%,-51%);opacity:0;filter:drop-shadow(0 0 24px #eacb8738);animation:sc-story-portal 3.05s cubic-bezier(.2,.65,.25,1) both}
-.site-intro__book{position:absolute;top:54%;left:50%;width:min(56vw,500px);transform:translate(-50%,8%) scale(.82);transform-origin:50% 72%;opacity:0;filter:drop-shadow(0 20px 34px #08050a80);animation:sc-story-book 2.7s cubic-bezier(.19,.72,.28,1) .18s both}
-.site-intro__book svg{display:block;width:100%;height:auto;overflow:visible}
-.site-intro__motes{position:absolute;inset:0}
-.site-intro__motes i{position:absolute;top:var(--y);left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#ffe9b5;box-shadow:0 0 12px 3px #efd09475;opacity:0;transform:translate3d(0,18px,0) scale(.3);animation:sc-story-mote 1.8s ease-out var(--d) both}
-.site-intro__curtain{z-index:4!important}
-.site-intro__brand{z-index:5!important}
-@keyframes sc-story-portal{0%{opacity:0;transform:translate(-50%,-48%) scale(.82)}28%{opacity:.94}72%{opacity:.72}100%{opacity:.14;transform:translate(-50%,-53%) scale(1.08)}}
-@keyframes sc-story-book{0%{opacity:0;transform:translate(-50%,12%) scale(.72) rotate(-2deg)}32%{opacity:1}58%{transform:translate(-50%,-1%) scale(1.015) rotate(0)}76%{transform:translate(-50%,-2%) scale(1) rotate(0)}100%{opacity:.12;transform:translate(-50%,-5%) scale(1.06) rotate(0)}}
-@keyframes sc-story-mote{0%{opacity:0;transform:translate3d(0,18px,0) scale(.25)}28%{opacity:.88}78%{opacity:.72}100%{opacity:0;transform:translate3d(10px,-45px,0) scale(.05)}}
-@keyframes sc-story-breath{0%{opacity:.35}42%{opacity:1}100%{opacity:.12}}
+/* Deep violet stage for the logo's full-screen push-in. */
+.site-intro__night{position:absolute;z-index:0;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#392b58 0%,#281e43 42%,#19132d 100%)}
+.site-intro__night:before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse at 50% 46%,#a17ad126 0%,#7958a318 36%,transparent 68%);animation:sc-intro-aura 5.6s ease-in-out both}
+.site-intro__brand{position:relative;z-index:3;width:min(69vw,410px);transform-origin:50% 50%;will-change:transform,opacity}
+.site-intro__brand img{display:block;width:100%;height:auto}
+@keyframes sc-intro-aura{0%{opacity:.35;transform:scale(.86)}48%{opacity:.82;transform:scale(1.02)}100%{opacity:.24;transform:scale(1.14)}}
+@media(max-width:600px){.site-intro__brand{width:74vw}}
+@media(max-height:650px){.site-intro__brand{width:min(58vw,410px)}}
+@media(prefers-reduced-motion:reduce){.site-intro{display:none!important}}
 
 /* Keep this new section unmistakable in daytime without reading as selected. */
 body:not(.night) header nav button[data-popup="writersTable"]{color:#762b40;background:#852e430d;border:1px solid #8c354d70;border-radius:999px;box-shadow:inset 0 1px #fff9,0 2px 9px #6c263313}
@@ -20,7 +15,3 @@ body:not(.night) header nav button[data-popup="writersTable"]:focus-visible{outl
 body:not(.night) header nav button[data-popup="writersTable"]:active{background:#762b40;color:#fff8f1;transform:translateY(1px)}
 @media(hover:hover) and (pointer:fine){body:not(.night) header nav button[data-popup="writersTable"]:hover{color:#fff8f1;background:#762b40;border-color:#762b40;box-shadow:0 5px 16px #6c26332b;transform:translateY(-1px)}}
 @media(hover:none){body:not(.night) header nav button[data-popup="writersTable"]:hover{color:#762b40;background:#852e430d;transform:none}}
-
-@media(max-width:600px){.site-intro__portal{width:118vw;height:76vh}.site-intro__book{top:56%;width:min(82vw,440px)}.site-intro__motes i{box-shadow:0 0 9px 2px #efd0946b}}
-@media(max-height:650px){.site-intro__portal{height:106vh;width:min(86vw,760px)}.site-intro__book{top:55%;width:min(46vw,370px)}}
-@media(prefers-reduced-motion:reduce){.site-intro__storybook,.site-intro__storybook *{animation:none!important}.site-intro__storybook{display:none}}
