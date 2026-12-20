@@ -10,8 +10,9 @@ const WATCH_PAGES={
 }
 
 const SOLARIS_ADAPTATIONS=[
-  {year:1972,country:'СССР',director:'Андрей Тарковский',url:'https://www.justwatch.com/us/movie/solyaris',description:'Классическая экранизация романа Станислава Лема.'},
-  {year:2002,country:'США',director:'Стивен Содерберг',url:'https://www.justwatch.com/us/movie/solaris',description:'Научно-фантастическая драма по мотивам романа Станислава Лема.'}
+  {year:1968,country:'СССР',director:'Борис Ниренбург и Лидия Ишимбаева',description:'Двухсерийный телеспектакль по роману Станислава Лема.',links:[{label:'Серия 1 · Гостелерадиофонд ↗',url:'https://www.youtube.com/watch?v=JormFnrTpqo'},{label:'Серия 2 · Гостелерадиофонд ↗',url:'https://www.youtube.com/watch?v=4UkypmD_wc0'}]},
+  {year:1972,country:'СССР',director:'Андрей Тарковский',description:'Классическая экранизация романа Станислава Лема.',links:[{label:'Где посмотреть ↗',url:'https://www.justwatch.com/us/movie/solyaris',catalog:'justwatch'}]},
+  {year:2002,country:'США',director:'Стивен Содерберг',description:'Научно-фантастическая драма по мотивам романа Станислава Лема.',links:[{label:'Где посмотреть ↗',url:'https://www.justwatch.com/us/movie/solaris',catalog:'justwatch'}]}
 ]
 
 function addSolarisAdaptations(section){
@@ -20,7 +21,7 @@ function addSolarisAdaptations(section){
   const empty=panel?.querySelector('.book-context-empty')
   if(!panel||!empty)return
   const list=document.createElement('div')
-  list.innerHTML=SOLARIS_ADAPTATIONS.map(film=>`<article class="book-context-film"><div class="book-context-film-meta"><span>Фильм · ${film.year}</span></div><h4>Солярис</h4><p class="book-context-original">Solaris</p><p class="book-context-credits">${film.country}<br>Режиссёр: ${film.director}</p><p>${film.description}</p><div class="book-context-sources"><a class="book-watch-link" data-watch-catalog="justwatch" href="${film.url}" target="_blank" rel="noopener noreferrer" aria-label="Проверить, где посмотреть фильм «Солярис», ${film.year} года">Где посмотреть ↗</a></div></article>`).join('')
+  list.innerHTML=SOLARIS_ADAPTATIONS.map(film=>`<article class="book-context-film" data-book-adaptation><div class="book-context-film-meta"><span>${film.year===1968?'Телеспектакль':'Фильм'} · ${film.year}</span></div><h4>Солярис</h4><p class="book-context-original">Solaris</p><p class="book-context-credits">${film.country}<br>Режиссёр: ${film.director}</p><p>${film.description}</p><div class="book-context-sources">${film.links.map(link=>`<a class="book-watch-link" ${link.catalog?`data-watch-catalog="${link.catalog}"`:''} href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label}</a>`).join('')}</div></article>`).join('')
   empty.replaceWith(...list.children)
   section.dataset.solarisAdaptationsAdded='true'
 }
@@ -51,7 +52,7 @@ function addWatchLinks(section){
   if(!panel.querySelector('.book-watch-note')){
     const note=document.createElement('p')
     note.className='book-context-footnote book-watch-note'
-    note.textContent='Ссылка открывает каталог JustWatch. Доступность зависит от страны и может меняться.'
+    note.textContent='Ссылки ведут в каталоги просмотра и официальный архив. Доступность фильмов на стримингах зависит от страны и может меняться.'
     panel.append(note)
   }
 }
