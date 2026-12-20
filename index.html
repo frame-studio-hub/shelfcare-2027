@@ -3,33 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#eee7fb">
+  <meta name="theme-color" content="#17162e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Shelfcare">
   <title>Shelfcare • Книжный клуб · 2026 и 2027</title>
   <meta name="description" content="Книжный клуб Shelfcare: программы 2026 и 2027 годов, личный топ-3, летний сезон Hot Girls Summer и наши встречи.">
   <link rel="icon" href="./mark.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./pwa-icon-192.png">
+  <link rel="preload" href="./assets/logo-DxoMsz4v.svg" as="image">
   <link rel="preload" href="./covers/0.webp" as="image">
-  <script type="module" crossorigin src="./assets/index-Cq5sf-4P.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CncZuQiv.css">
+  <style>.site-intro{z-index:9999;isolation:isolate;background:#17162e;place-items:center;display:grid;position:fixed;inset:0;overflow:hidden}.site-intro__brand{opacity:0;width:min(69vw,410px)}.site-intro__brand img{width:100%;height:auto;display:block}@media (prefers-reduced-motion:reduce){.site-intro{display:none}}</style>
+  <noscript><style>.site-intro{display:none}</style></noscript>
+  <script>setTimeout(function(){document.querySelector('[data-site-intro]')?.remove()},8000)</script>
+  <script type="module" crossorigin src="./assets/index-B8GcbIEf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BnayrW0b.css">
 </head>
-<body>
+<body class="night">
+  <div class="site-intro" data-site-intro aria-hidden="true">
+    <div class="site-intro__night"></div>
+    <div class="site-intro__curtain site-intro__curtain--left"></div>
+    <div class="site-intro__curtain site-intro__curtain--right"></div>
+    <div class="site-intro__brand"><img src="./assets/logo-DxoMsz4v.svg" alt="" width="944" height="161"></div>
+  </div>
   <header>
-    <button class="brand" data-view="shelf" aria-label="Shelf Care · На главную"><img src="./assets/logo-DxoMsz4v.svg" alt="Shelf Care" width="944" height="161"></button>
+    <button class="brand" data-view="shelf" aria-label="Shelf Care · На главную">
+      <span class="brand-mark" role="img" aria-label="Книжная полка Shelfcare с четырьмя книгами">
+        <img src="./brand-mark-books.webp" alt="" aria-hidden="true">
+      </span>
+      <img src="./assets/logo-DxoMsz4v.svg" alt="Shelf Care" width="944" height="161">
+    </button>
     <nav aria-label="Разделы клуба">
       <button data-view="shelf">Книги 2027</button>
       <button data-view="archive2026" aria-label="Программа 2026">2026</button>
       <button data-view="summer"><i data-lucide="sun"></i>Hot Girls Summer</button>
       <button data-popup="reader">Моя полка</button>
-      <button data-popup="about">Клуб и встречи</button>
-      <button data-popup="meetings">Как проходят встречи</button>
-      <button data-popup="merch">Мерч</button>
+      <button data-popup="about">О клубе и встречах</button>
     </nav>
     <div class="actions">
-      <button class="icon night-switch" data-night aria-pressed="false" aria-label="Вечер" title="Вечер"><i data-lucide="moon"></i></button>
+      <button class="icon night-switch" data-night aria-pressed="true" aria-label="Вернуть дневной свет" title="Вернуть дневной свет"><i data-lucide="moon"></i></button>
       <button class="icon summer-link" data-view="summer" aria-label="Hot Girls Summer" title="Hot Girls Summer"><i data-lucide="sun"></i></button>
       <button class="icon" title="Поиск книг" aria-label="Поиск книг" data-popup="search"><i data-lucide="search"></i></button>
       <button class="icon" title="Мои закладки" aria-label="Мои закладки" data-popup="saved"><i data-lucide="bookmark"></i></button>
       <a class="primary join" href="https://www.instagram.com/shelfcare.by/" target="_blank" rel="noopener">Вступить в клуб <i data-lucide="arrow-up-right"></i></a>
       <a class="icon telegram-link" href="https://t.me/shelfclub" target="_blank" rel="noopener noreferrer" aria-label="Telegram клуба" title="Telegram клуба"><i data-lucide="send"></i></a>
+      <button class="icon chat-link" data-popup="chat" aria-label="Клубный чат" title="Клубный чат"><i data-lucide="message-circle"></i></button>
       <button class="icon hamburger" aria-label="Меню" data-popup="menu"><i data-lucide="menu"></i></button>
     </div>
   </header>
@@ -38,7 +58,7 @@
     <div class="intro">
       <h1>Книжная <em>полка</em><span class="year">2027</span></h1>
       <p class="club-lead">Истории, к которым хочется возвращаться. Люди, с которыми хочется читать.</p>
-      <div class="months" aria-label="Программа по месяцам"></div>
+      <div class="months" role="group" aria-label="Программа по месяцам"></div>
     </div>
     <section class="shelf" aria-label="Книги клуба">
       <div class="stage">
