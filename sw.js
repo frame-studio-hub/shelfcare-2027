@@ -1,7 +1,7 @@
-const CACHE_NAME = 'shelfcare-shell-v11'
+const CACHE_NAME = 'shelfcare-shell-v12'
 const PRECACHE = [
   './', './index.html', './manifest.webmanifest', './mark.svg', './pwa-icon-192.png', './pwa-icon-512.png',
-  './writers-table.js', './writers-table.css', './watch-links.js', './watch-links.css', './site-intro.css', './theme-upgrades.css', './assets/index-B8GcbIEf.js', './assets/index-B8GcbIEf.js?v=intro-sequence-4', './assets/index-BnayrW0b.css', './assets/index-BnayrW0b.css?v=intro-sequence-4', './site-intro.css?v=intro-sequence-4', './theme-upgrades.css?v=intro-sequence-4', './writers/table.webp', './writers/author.webp',
+  './writers-table.js', './writers-table.css', './watch-links.js', './watch-links.css', './site-intro.css', './theme-upgrades.css', './assets/index-B8GcbIEf.js', './assets/index-B8GcbIEf.js?v=intro-sequence-5', './assets/index-BnayrW0b.css', './assets/index-BnayrW0b.css?v=intro-sequence-5', './site-intro.css?v=intro-sequence-5', './theme-upgrades.css?v=intro-sequence-5', './writers/table.webp', './writers/author.webp',
   './writers/coffee-notes.webp', './writers/just-write.webp', './writers/gift-book.webp',
   './writers/gift-wrapped-book.webp', './writers/gift-candle.webp'
 ]

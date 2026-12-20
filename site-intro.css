@@ -14,28 +14,28 @@
 }
 .site-intro.is-visible .site-intro__brand{opacity:1}
 .site-intro.is-ready{
-  animation:2.85s linear both site-intro-finish,.45s cubic-bezier(.22,.61,.36,1) 2.4s both sc-intro-root-fade!important;
+  animation:3.6s linear both site-intro-finish,.35s cubic-bezier(.22,.61,.36,1) 3.25s both sc-intro-root-fade!important;
 }
 .site-intro.is-ready .site-intro__brand{
-  animation:2.85s cubic-bezier(.42,0,.58,1) both sc-intro-logo-zoom!important;
+  animation:3.6s cubic-bezier(.42,0,.58,1) both sc-intro-logo-zoom!important;
 }
 .site-intro__logo{display:block;width:100%;height:auto;overflow:visible}
 .site-intro .sc-logo-s{
   transform-box:fill-box;transform-origin:0% 100%;transform:translate(-15px,-12px) rotate(-4deg)
 }
-.site-intro.is-ready .sc-logo-s{animation:sc-logo-shelf 1.25s cubic-bezier(.24,.78,.3,1) both}
+.site-intro.is-ready .sc-logo-s{animation:sc-logo-shelf 2s cubic-bezier(.24,.78,.3,1) both}
 .site-intro .sc-logo-r{transform-box:fill-box;transform-origin:30% 100%;transform:rotate(0deg)}
-.site-intro.is-ready .sc-logo-r{animation:sc-logo-r-settle 1.25s cubic-bezier(.4,0,.25,1) both}
+.site-intro.is-ready .sc-logo-r{animation:sc-logo-r-settle 2s cubic-bezier(.4,0,.25,1) both}
 .site-intro .sc-logo-comma{
   transform-box:fill-box;transform-origin:center;opacity:1;
 }
 .site-intro .sc-logo-comma--one{--comma-start:translate(-24px,18px) rotate(-18deg) scale(.88);transform:var(--comma-start)}
 .site-intro .sc-logo-comma--two{--comma-start:translate(24px,18px) rotate(18deg) scale(.88);transform:var(--comma-start)}
-.site-intro.is-ready .sc-logo-comma{animation:sc-logo-comma-run 1.25s cubic-bezier(.24,.78,.3,1) both}
+.site-intro.is-ready .sc-logo-comma{animation:sc-logo-comma-run 2s cubic-bezier(.24,.78,.3,1) both}
 @keyframes sc-intro-logo-zoom{
-  0%,43.86%{opacity:1;transform:scale(1)}
-  61.4%{opacity:1;transform:scale(1)}
-  89%{opacity:1;transform:scale(1.3)}
+  0%,55.56%{opacity:1;transform:scale(1)}
+  69.44%{opacity:1;transform:scale(1)}
+  90.28%{opacity:1;transform:scale(1.3)}
   100%{opacity:0;transform:scale(1.3)}
 }
 @keyframes sc-intro-root-fade{to{opacity:0}}
