@@ -1,18 +1,18 @@
 const WATCH_PAGES={
-  0:'https://www.justwatch.com/us/movie/der-buchspazierer-2024',
-  4:'https://www.justwatch.com/us/movie/the-godfather-part-i',
-  16:'https://www.justwatch.com/us/movie/east-of-eden',
-  17:'https://www.justwatch.com/us/movie/dolores-claiborne',
+  0:{url:'https://kinogo-films.vip/82771-sluzhba-dostavki-knig.html',label:'Смотреть экранизацию ↗'},
+  4:{url:'https://kinogo-films.vip/40688-krestnyj-otec.html',label:'Смотреть экранизацию ↗'},
+  16:{url:'https://kinogo-films.vip/91125-k-vostoku-ot-jedema.html',label:'Смотреть экранизацию ↗'},
+  17:{url:'https://kinogo-films.vip/38984-dolores-kljejborn.html',label:'Смотреть экранизацию ↗'},
   18:'https://www.justwatch.com/us/movie/disneys-34-the-hunchback-of-notre-dame',
   19:'https://www.justwatch.com/us/tv-show/beartown',
   21:'https://www.justwatch.com/us/movie/being-julia',
-  23:'https://www.justwatch.com/us/tv-show/brave-new-world'
+  23:{url:'https://kinogo-films.vip/18381-divnyj-novyj-mir.html',label:'Смотреть экранизацию ↗'}
 }
 
 const SOLARIS_ADAPTATIONS=[
   {year:1968,country:'СССР',director:'Борис Ниренбург и Лидия Ишимбаева',description:'Двухсерийный телеспектакль по роману Станислава Лема.',links:[{label:'Серия 1 · Гостелерадиофонд ↗',url:'https://www.youtube.com/watch?v=JormFnrTpqo'},{label:'Серия 2 · Гостелерадиофонд ↗',url:'https://www.youtube.com/watch?v=4UkypmD_wc0'}]},
-  {year:1972,country:'СССР',director:'Андрей Тарковский',description:'Классическая экранизация романа Станислава Лема.',links:[{label:'Где посмотреть ↗',url:'https://www.justwatch.com/us/movie/solyaris',catalog:'justwatch'}]},
-  {year:2002,country:'США',director:'Стивен Содерберг',description:'Научно-фантастическая драма по мотивам романа Станислава Лема.',links:[{label:'Где посмотреть ↗',url:'https://www.justwatch.com/us/movie/solaris',catalog:'justwatch'}]}
+  {year:1972,country:'СССР',director:'Андрей Тарковский',description:'Классическая экранизация романа Станислава Лема.',links:[{label:'Смотреть экранизацию ↗',url:'https://kinogo-films.vip/28834-soljaris.html',catalog:'kinogo'}]},
+  {year:2002,country:'США',director:'Стивен Содерберг',description:'Научно-фантастическая драма по мотивам романа Станислава Лема.',links:[{label:'Смотреть экранизацию ↗',url:'https://kinogo-films.vip/28834-soljaris.html',catalog:'kinogo'}]}
 ]
 
 function addSolarisAdaptations(section){
@@ -32,19 +32,22 @@ function addWatchLinks(section){
   if(id==='7')addSolarisAdaptations(section)
   const panel=section.querySelector('[data-book-context-panel="films"]')
   if(!panel)return
-  const url=WATCH_PAGES[id]
-  if(url){
+  const watch=WATCH_PAGES[id]
+  if(watch){
+    const url=typeof watch==='string'?watch:watch.url
+    const label=typeof watch==='string'?'Где посмотреть ↗':watch.label
+    const catalog=typeof watch==='string'?'justwatch':'kinogo'
     for(const film of panel.querySelectorAll('[data-book-adaptation]')){
       const sources=film.querySelector('.book-context-sources')
-      if(!sources||sources.querySelector('[data-watch-catalog="justwatch"]'))continue
+      if(!sources||sources.querySelector(`[data-watch-catalog="${catalog}"]`))continue
       const title=film.querySelector('h4')?.textContent?.trim()||'экранизацию'
       const link=document.createElement('a')
       link.className='book-watch-link'
-      link.dataset.watchCatalog='justwatch'
+      link.dataset.watchCatalog=catalog
       link.href=url
       link.target='_blank'
       link.rel='noopener noreferrer'
-      link.textContent='Где посмотреть ↗'
+      link.textContent=label
       link.setAttribute('aria-label',`Проверить, где посмотреть: ${title}`)
       sources.append(link)
     }
