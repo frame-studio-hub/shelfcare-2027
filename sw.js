@@ -1,5 +1,10 @@
-const CACHE_NAME = 'shelfcare-shell-v1'
-const PRECACHE = ['./', './index.html', './manifest.webmanifest', './mark.svg', './pwa-icon-192.png', './pwa-icon-512.png']
+const CACHE_NAME = 'shelfcare-shell-v3'
+const PRECACHE = [
+  './', './index.html', './manifest.webmanifest', './mark.svg', './pwa-icon-192.png', './pwa-icon-512.png',
+  './writers-table.js', './writers-table.css', './watch-links.js', './watch-links.css', './writers/table.webp', './writers/author.webp',
+  './writers/coffee-notes.webp', './writers/just-write.webp', './writers/gift-book.webp',
+  './writers/gift-wrapped-book.webp', './writers/gift-candle.webp'
+]
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(PRECACHE)).then(() => self.skipWaiting()))

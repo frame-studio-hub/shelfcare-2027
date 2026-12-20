@@ -1,0 +1,5 @@
+.book-context .book-context-sources .book-watch-link{display:inline-flex;align-items:center;justify-content:center;min-height:29px;padding:5px 10px;border:1px solid #74527d;border-radius:999px;background:#74527d;color:#fffaf3;text-decoration:none;font-size:10px;font-weight:700;transition:background .18s ease,transform .18s ease}
+.book-context .book-context-sources .book-watch-link:hover{background:#5f4168;transform:translateY(-1px)}
+.book-context .book-context-sources .book-watch-link:focus-visible{outline:3px solid #d7ae72;outline-offset:3px}
+.book-context .book-watch-note{margin-top:12px;padding-top:10px;border-top:1px solid var(--context-line)}
+@media(prefers-reduced-motion:reduce){.book-context .book-context-sources .book-watch-link{transition:none}}
