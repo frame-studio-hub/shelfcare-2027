@@ -233,40 +233,6 @@ body[data-view=summer] .summer-month{transition:background .25s ease,transform .
 body:not(.night)[data-view=summer] .summer-month:hover{background:#fff8ee;transform:translateY(-3px);border-color:#c7767c;box-shadow:0 8px 18px #7d3e4d20}
 body.night[data-view=summer] .summer-month:hover{background:#35253b;border-color:#dba6b6;transform:translateY(-3px);box-shadow:0 8px 18px #08050f66}
 
-/* The logo zooms through the frame, then a soft violet wash gives way to the shelf. */
-.site-intro{
-  background:#19132d!important;
-  animation:3.6s linear forwards site-intro-finish,.65s cubic-bezier(.4,0,.2,1) 2.9s forwards sc-intro-root-fade!important;
-}
-.site-intro:before{content:none!important}
-.site-intro:after{
-  content:"";position:absolute;z-index:2;inset:-18%;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 48%,#a990d852 0%,#725b9a52 30%,#38294fbf 67%,#19132d 100%);
-  opacity:0;transform:scale(.28);animation:1.05s cubic-bezier(.2,.72,.22,1) 2.42s both sc-intro-violet-wash!important;
-}
-.site-intro__night{z-index:0!important;background:radial-gradient(ellipse at 50% 42%,#392b58 0%,#281e43 42%,#19132d 100%)!important;animation:none!important}
-.site-intro__night:before{animation-duration:3.4s!important}
-.site-intro__night:after{display:none!important}
-.site-intro__brand{
-  z-index:3!important;width:min(69vw,410px);transform-origin:50% 50%;
-  filter:drop-shadow(0 0 24px #f0d99a55);
-  animation:3.45s cubic-bezier(.55,0,.08,1) .1s both sc-intro-logo-zoom!important;
-}
-.site-intro:not(.is-ready),
-.site-intro:not(.is-ready):after,
-.site-intro:not(.is-ready) .site-intro__brand,
-.site-intro:not(.is-ready) .site-intro__night:before{animation-play-state:paused!important}
-@keyframes sc-intro-logo-zoom{
-  0%{opacity:0;transform:scale(.94)}
-  6%{opacity:1;transform:scale(1)}
-  17%{opacity:1;transform:scale(1)}
-  76%{opacity:1;transform:scale(26)}
-  84%{opacity:.9;transform:scale(48)}
-  100%{opacity:0;transform:scale(48)}
-}
-@keyframes sc-intro-violet-wash{0%{opacity:0;transform:scale(.28)}55%{opacity:.58;transform:scale(1)}100%{opacity:0;transform:scale(1.4)}}
-@keyframes sc-intro-root-fade{to{opacity:0}}
-
 @keyframes sc-day-dust{0%{opacity:.35;transform:translateY(4px)}100%{opacity:.82;transform:translateY(-8px)}}
 @keyframes sc-summer-sparkle{0%{opacity:.28;transform:translateX(-1%)}100%{opacity:.82;transform:translateX(1%)}}
 @keyframes sc-summer-photo-breathe{0%{scale:1.02;transform:translate(-.2%,.1%)}100%{scale:1.06;transform:translate(.25%,-.25%)}}

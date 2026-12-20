@@ -1,12 +1,61 @@
-/* Deep violet stage for the logo's full-screen push-in. */
-.site-intro__night{position:absolute;z-index:0;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#392b58 0%,#281e43 42%,#19132d 100%)}
-.site-intro__night:before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse at 50% 46%,#a17ad126 0%,#7958a318 36%,transparent 68%);animation:sc-intro-aura 5.6s ease-in-out both}
-.site-intro__brand{position:relative;z-index:3;width:min(69vw,410px);transform-origin:50% 50%;will-change:transform,opacity}
-.site-intro__brand img{display:block;width:100%;height:auto}
-@keyframes sc-intro-aura{0%{opacity:.35;transform:scale(.86)}48%{opacity:.82;transform:scale(1.02)}100%{opacity:.24;transform:scale(1.14)}}
-@media(max-width:600px){.site-intro__brand{width:74vw}}
+/* Let the logo settle after the shelf finishes warming, then reveal the site. */
+.site-intro{background:#19132d!important;perspective:none;contain:layout paint}
+.site-intro:before,.site-intro:after,
+.site-intro__night:before,.site-intro__night:after{content:none!important;display:none!important}
+.site-intro__night{
+  position:absolute;inset:0;z-index:0;opacity:1;
+  background:radial-gradient(ellipse at 50% 42%,#392b58 0%,#281e43 42%,#19132d 100%)!important;
+  animation:none!important;
+}
+.site-intro__brand{
+  position:relative;z-index:3;width:min(64vw,410px);opacity:0;
+  filter:none!important;transform-origin:center;will-change:transform,opacity;
+  transition:opacity .22s ease-out;
+}
+.site-intro.is-visible .site-intro__brand{opacity:1}
+.site-intro.is-ready{
+  animation:2.85s linear both site-intro-finish,.45s cubic-bezier(.22,.61,.36,1) 2.4s both sc-intro-root-fade!important;
+}
+.site-intro.is-ready .site-intro__brand{
+  animation:2.85s cubic-bezier(.42,0,.58,1) both sc-intro-logo-zoom!important;
+}
+.site-intro__logo{display:block;width:100%;height:auto;overflow:visible}
+.site-intro .sc-logo-s{
+  transform-box:fill-box;transform-origin:0% 100%;transform:translate(-15px,-12px) rotate(-4deg)
+}
+.site-intro.is-ready .sc-logo-s{animation:sc-logo-shelf 1.25s cubic-bezier(.24,.78,.3,1) both}
+.site-intro .sc-logo-r{transform-box:fill-box;transform-origin:30% 100%;transform:rotate(0deg)}
+.site-intro.is-ready .sc-logo-r{animation:sc-logo-r-settle 1.25s cubic-bezier(.4,0,.25,1) both}
+.site-intro .sc-logo-comma{
+  transform-box:fill-box;transform-origin:center;opacity:1;
+}
+.site-intro .sc-logo-comma--one{--comma-start:translate(-24px,18px) rotate(-18deg) scale(.88);transform:var(--comma-start)}
+.site-intro .sc-logo-comma--two{--comma-start:translate(24px,18px) rotate(18deg) scale(.88);transform:var(--comma-start)}
+.site-intro.is-ready .sc-logo-comma{animation:sc-logo-comma-run 1.25s cubic-bezier(.24,.78,.3,1) both}
+@keyframes sc-intro-logo-zoom{
+  0%,43.86%{opacity:1;transform:scale(1)}
+  61.4%{opacity:1;transform:scale(1)}
+  89%{opacity:1;transform:scale(1.3)}
+  100%{opacity:0;transform:scale(1.3)}
+}
+@keyframes sc-intro-root-fade{to{opacity:0}}
+@keyframes site-intro-finish{0%,99.99%{visibility:visible;pointer-events:auto}100%{visibility:hidden;pointer-events:none}}
+@keyframes sc-logo-shelf{
+  0%{transform:translate(-15px,-12px) rotate(-4deg)}
+  58%{transform:translate(2px,1px) rotate(.7deg)}
+  80%{transform:translate(-.5px,0) rotate(-.15deg)}
+  100%{transform:translate(0,0) rotate(0)}
+}
+@keyframes sc-logo-r-settle{from{transform:rotate(0deg)}to{transform:rotate(-7deg)}}
+@keyframes sc-logo-comma-run{
+  0%{transform:var(--comma-start)}
+  55%{transform:translate(3px,-2px) rotate(4deg) scale(1.02)}
+  80%{transform:translate(-1px,1px) rotate(-1deg) scale(.99)}
+  100%{transform:translate(0,0) rotate(0) scale(1)}
+}
+@media(max-width:600px){.site-intro__brand{width:68vw}}
 @media(max-height:650px){.site-intro__brand{width:min(58vw,410px)}}
-@media(prefers-reduced-motion:reduce){.site-intro{display:none!important}}
+@media(prefers-reduced-motion:reduce){.site-intro{display:none!important;animation:none!important}.site-intro *{animation:none!important}}
 
 /* Keep this new section unmistakable in daytime without reading as selected. */
 body:not(.night) header nav button[data-popup="writersTable"]{color:#762b40;background:#852e430d;border:1px solid #8c354d70;border-radius:999px;box-shadow:inset 0 1px #fff9,0 2px 9px #6c263313}
