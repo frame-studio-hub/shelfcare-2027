@@ -1,7 +1,7 @@
-const CACHE_NAME = 'shelfcare-shell-v20'
+const CACHE_NAME = 'shelfcare-shell-v21'
 const PRECACHE = [
   './', './index.html', './manifest.webmanifest', './mark.svg', './pwa-icon-192.png', './pwa-icon-512.png',
-  './writers-table.js', './writers-table.css', './watch-links.js', './watch-links.css', './site-intro.css', './theme-upgrades.css', './site-intro.css?v=intro-together-2', './assets/shelfcare-intro-pair.webp', './assets/index-B8GcbIEf.js', './assets/index-B8GcbIEf.js?v=timur-slider-1', './assets/index-BnayrW0b.css', './assets/index-BnayrW0b.css?v=timur-slider-1', './theme-upgrades.css?v=intro-sequence-5', './writers/table.webp', './writers/author.webp',
+  './writers-table.js', './writers-table.css', './watch-links.js', './watch-links.css', './site-intro.css', './theme-upgrades.css', './site-intro.css?v=intro-smooth-drop-1', './assets/shelfcare-intro-pair.webp', './assets/index-B8GcbIEf.js', './assets/index-B8GcbIEf.js?v=timur-slider-1', './assets/index-BnayrW0b.css', './assets/index-BnayrW0b.css?v=timur-slider-1', './theme-upgrades.css?v=intro-sequence-5', './writers/table.webp', './writers/author.webp',
   './writers/coffee-notes.webp', './writers/just-write.webp', './writers/gift-book.webp',
   './writers/gift-wrapped-book.webp', './writers/gift-candle.webp',
   './assets/merch/shelfcare-datesby-01.webp', './assets/merch/shelfcare-datesby-02.webp'
