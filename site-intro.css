@@ -11,7 +11,7 @@
   position:absolute;z-index:2;left:50%;
   top:calc(50% - min(41.9vw,290px) - 10px);
   display:block;width:min(78vw,500px);height:auto;
-  opacity:0;transform:translate3d(-50%,-72vh,0) rotate(-8deg) scale(.88);
+  opacity:0;transform:translate3d(-50%,-24vh,0) rotate(-4deg) scale(.92);
   transform-origin:50% 50%;filter:drop-shadow(0 20px 22px #100b2180);
   will-change:transform,opacity;
 }
@@ -25,7 +25,8 @@
   animation:5.4s linear both site-intro-finish,.4s cubic-bezier(.22,.61,.36,1) 5s both sc-intro-root-fade!important;
 }
 .site-intro.is-ready .site-intro__painting{
-  animation:5.4s cubic-bezier(.42,0,.58,1) both sc-intro-painting-zoom;
+  animation:5.4s cubic-bezier(.42,0,.58,1) both sc-intro-painting-motion,
+            5.4s cubic-bezier(.42,0,.58,1) both sc-intro-painting-opacity;
 }
 .site-intro.is-ready .site-intro__brand{
   animation:5.4s cubic-bezier(.42,0,.58,1) both sc-intro-logo-zoom!important;
@@ -52,16 +53,15 @@
 }
 @keyframes sc-intro-root-fade{to{opacity:0}}
 @keyframes site-intro-finish{0%,99.99%{visibility:visible;pointer-events:auto}100%{visibility:hidden;pointer-events:none}}
-@keyframes sc-intro-painting-zoom{
-  0%,34%{opacity:0;transform:translate3d(-50%,-42vh,0) rotate(-5deg) scale(.9)}
-  34%{opacity:0;transform:translate3d(-50%,-24vh,0) rotate(-4deg) scale(.92)}
-  43%{opacity:1;transform:translate3d(-50%,-15px,0) rotate(-1deg) scale(.98)}
-  55%{opacity:1;transform:translate3d(-50%,10px,0) rotate(1.4deg) scale(1.02)}
-  63%{opacity:1;transform:translate3d(-50%,-6px,0) rotate(-.7deg) scale(.995)}
-  69%{opacity:1;transform:translate3d(-50%,2px,0) rotate(.25deg) scale(1.003)}
-  73%{opacity:1;transform:translate3d(-50%,0,0) rotate(0) scale(1)}
-  84%{opacity:1;transform:translate3d(-50%,0,0) rotate(0) scale(1.3)}
-  100%{opacity:0;transform:translate3d(-50%,0,0) rotate(0) scale(1.3)}
+@keyframes sc-intro-painting-motion{
+  0%,34%{transform:translate3d(-50%,-24vh,0) rotate(-4deg) scale(.92)}
+  73%{transform:translate3d(-50%,0,0) rotate(0) scale(1)}
+  84%,100%{transform:translate3d(-50%,0,0) rotate(0) scale(1.3)}
+}
+@keyframes sc-intro-painting-opacity{
+  0%,34%{opacity:0}
+  43%,84%{opacity:1}
+  100%{opacity:0}
 }
 @keyframes sc-logo-shelf{
   0%{transform:translate(-15px,-12px) rotate(-4deg)}
