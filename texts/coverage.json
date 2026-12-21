@@ -4,7 +4,7 @@
   "catalogueBooks": 24,
   "counts": {
     "ru": 22,
-    "en": 3
+    "en": 12
   },
   "allBooksInBothLanguages": false,
   "books": [
@@ -286,8 +286,10 @@
           "contentSha256": "582c832c7b071a30e6f261f7991760a5138ab63d044a4d3e976c88576c0fa67c"
         },
         "en": {
-          "available": false,
-          "reason": "Полный текст этого издания отсутствует в локальной читалке."
+          "available": true,
+          "file": "9-en.json",
+          "characters": 433842,
+          "contentSha256": "f53918a2a46955e9cb9d6b27e81679e4d96a3e4908b4d4f33280b51ec1f2cc6c"
         }
       },
       "externalAccess": {
@@ -344,8 +346,10 @@
           "contentSha256": "2b14e7bfc808b2b706d68c02e3dc07c11b48e36f2cf54030b906b5a261bbdca4"
         },
         "en": {
-          "available": false,
-          "reason": "Полный текст этого издания отсутствует в локальной читалке."
+          "available": true,
+          "file": "11-en.json",
+          "characters": 760095,
+          "contentSha256": "7a594f501ee0cf3f510280fdf5b295a958e1bf03e6fc7388ece6ac3310e77cc4"
         }
       },
       "externalAccess": {
@@ -372,8 +376,10 @@
           "contentSha256": "9e40f11dc123c468cc8f11ce5468dde6b2d743810ee92eb663411b371b753053"
         },
         "en": {
-          "available": false,
-          "reason": "Полный текст этого издания отсутствует в локальной читалке."
+          "available": true,
+          "file": "12-en.json",
+          "characters": 436052,
+          "contentSha256": "23578b3d8244e6e2fd8cbf6f3ed4ae7e8650bb7e040369796f4b288b81bd3163"
         }
       },
       "externalAccess": {
@@ -400,8 +406,10 @@
           "contentSha256": "00865396e4a4f55cd2e4031154238c88f58a67ba52efaddcdd33a6ca156903f8"
         },
         "en": {
-          "available": false,
-          "reason": "Полный текст этого издания отсутствует в локальной читалке."
+          "available": true,
+          "file": "13-en.json",
+          "characters": 457777,
+          "contentSha256": "c57dfdad7dbfe8bec4818e214783d5cd6955d53711cebc50c071b8424072ca86"
         }
       },
       "externalAccess": {
@@ -428,8 +436,10 @@
           "contentSha256": "48eb46bf1f7113b0780d6bec732ea58f74324200eec92343991af38dddb7c1ff"
         },
         "en": {
-          "available": false,
-          "reason": "Полный текст этого издания отсутствует в локальной читалке."
+          "available": true,
+          "file": "14-en.json",
+          "characters": 929782,
+          "contentSha256": "f604db1ea07c1c949b578b1e0e76ee574b178165ea9ad788c6ce1d3a238bab8d"
         }
       },
       "externalAccess": {
@@ -456,8 +466,10 @@
           "contentSha256": "98f77ebf3a523b3b99a6ca46401be8af5d79b0cd1d391ce15d9a0f9a2799200a"
         },
         "en": {
-          "available": false,
-          "reason": "Полный текст этого издания отсутствует в локальной читалке."
+          "available": true,
+          "file": "15-en.json",
+          "characters": 1141465,
+          "contentSha256": "ad6ac8e4272ad9f0166c9ed9d388f00de513ec8e0441536aa6b328c29ab10fde"
         }
       },
       "externalAccess": {
@@ -512,8 +524,10 @@
           "contentSha256": "a0729fd5fc93b273e3b6cd09dce9743bf081780a4138fe6cf9a25f294bbcf67b"
         },
         "en": {
-          "available": false,
-          "reason": "Полный текст этого издания отсутствует в локальной читалке."
+          "available": true,
+          "file": "17-en.json",
+          "characters": 490431,
+          "contentSha256": "189d6f9024bbce87c4d62c59bc20d4059765c4cc90b0f478dce9d6238f991f42"
         }
       },
       "externalAccess": {
@@ -570,8 +584,10 @@
           "contentSha256": "a2a08f26f9bd0b684cdd985c733eda222e6abb2ec7a615d41292172f8f4857ac"
         },
         "en": {
-          "available": false,
-          "reason": "Полный текст этого издания отсутствует в локальной читалке."
+          "available": true,
+          "file": "19-en.json",
+          "characters": 726984,
+          "contentSha256": "4ec079fa58c297dce9c9d519cb8cb05a332fdfcb2aa254107399c61374164040"
         }
       },
       "externalAccess": {
@@ -633,8 +649,10 @@
           "contentSha256": "8690a89523f5eaf5a224ba6264f8183d1733dbc03a96d2a4a646f1beb3d623c7"
         },
         "en": {
-          "available": false,
-          "reason": "Полный текст этого издания отсутствует в локальной читалке."
+          "available": true,
+          "file": "21-en.json",
+          "characters": 446720,
+          "contentSha256": "5edb59563b39c735cba8a766f7e87a6fb6156f84e37869fdfa688f5a1c52a651"
         }
       },
       "externalAccess": {

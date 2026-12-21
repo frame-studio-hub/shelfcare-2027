@@ -216,6 +216,31 @@
             "allNonemptySpineTextDocumentsIncluded": true,
             "embeddedCoverImagesExcluded": true
           }
+        },
+        "en": {
+          "bookId": 9,
+          "title": "Сирены Титана",
+          "editionTitle": "The Sirens of Titan",
+          "author": "Kurt Vonnegut",
+          "language": "en",
+          "notice": "Complete English edition extracted from a file provided by the Shelfcare owner. The owner confirmed authorization for public publication.",
+          "sourceFile": "_OceanofPDF.com_The_Sirens_of_Titan_-_Kurt_Vonnegut_Jr.epub",
+          "sourceSha256": "8a9357bc3b4e1187cf44967198a09704da0ab83d7046021eaaf5b42b54465394",
+          "characters": 433842,
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного английского текста этого издания на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 19,
+            "textDocumentsIncluded": 18,
+            "nonBookPromotionalDocumentsOmitted": 0,
+            "readerHeadings": 17,
+            "characters": 433842,
+            "allNonemptyBookTextDocumentsIncluded": true,
+            "embeddedImagesExcluded": true
+          }
         }
       }
     },
@@ -313,6 +338,31 @@
             "allNonemptySpineTextDocumentsIncluded": true,
             "embeddedCoverImagesExcluded": true
           }
+        },
+        "en": {
+          "bookId": 11,
+          "title": "Невидимые женщины",
+          "editionTitle": "Invisible Women: Exposing Data Bias in a World Designed for Men",
+          "author": "Caroline Criado Perez",
+          "language": "en",
+          "notice": "Complete English edition extracted from a file provided by the Shelfcare owner. The owner confirmed authorization for public publication.",
+          "sourceFile": "_OceanofPDF_com_The_invisible_woman_exposing_data_bias_in_a_world.epub",
+          "sourceSha256": "b5681346558e37135fe9f8444b81124ebb4a2d6fbd9484ab00a9c475e10a7841",
+          "characters": 760095,
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного английского текста этого издания на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 38,
+            "textDocumentsIncluded": 35,
+            "nonBookPromotionalDocumentsOmitted": 0,
+            "readerHeadings": 51,
+            "characters": 760095,
+            "allNonemptyBookTextDocumentsIncluded": true,
+            "embeddedImagesExcluded": true
+          }
         }
       }
     },
@@ -338,6 +388,31 @@
             "characters": 393249,
             "allNonemptySpineTextDocumentsIncluded": true,
             "embeddedCoverImagesExcluded": true
+          }
+        },
+        "en": {
+          "bookId": 12,
+          "title": "Плохие девчонки Древней Греции",
+          "editionTitle": "Bad Girls of Ancient Greece",
+          "author": "Lizzy Tiffin",
+          "language": "en",
+          "notice": "Complete English edition extracted from a file provided by the Shelfcare owner. The owner confirmed authorization for public publication.",
+          "sourceFile": "_OceanofPDF.com_Bad_Girls_of_Ancient_Greece_-_Lizzy_Tiffin.epub",
+          "sourceSha256": "50672cea0302e61edbc718aab443747e2e25f1d0becacab617ab2c94575d167c",
+          "characters": 436052,
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного английского текста этого издания на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 161,
+            "textDocumentsIncluded": 159,
+            "nonBookPromotionalDocumentsOmitted": 0,
+            "readerHeadings": 175,
+            "characters": 436052,
+            "allNonemptyBookTextDocumentsIncluded": true,
+            "embeddedImagesExcluded": true
           }
         }
       }
@@ -365,6 +440,31 @@
             "allNonemptySpineTextDocumentsIncluded": true,
             "embeddedCoverImagesExcluded": true
           }
+        },
+        "en": {
+          "bookId": 13,
+          "title": "Тоже Эйнштейн",
+          "editionTitle": "The Other Einstein",
+          "author": "Marie Benedict",
+          "language": "en",
+          "notice": "Complete English edition extracted from a file provided by the Shelfcare owner. The owner confirmed authorization for public publication.",
+          "sourceFile": "_OceanofPDF.com_The_Other_Einstein_-_Marie_Benedict.epub",
+          "sourceSha256": "b0e652c93af6a0a5095e7411668f786e06569a327a72e82e8341940ddf56b8ba",
+          "characters": 457777,
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного английского текста этого издания на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 58,
+            "textDocumentsIncluded": 53,
+            "nonBookPromotionalDocumentsOmitted": 2,
+            "readerHeadings": 52,
+            "characters": 457777,
+            "allNonemptyBookTextDocumentsIncluded": true,
+            "embeddedImagesExcluded": true
+          }
         }
       }
     },
@@ -391,6 +491,31 @@
             "allNonemptySpineTextDocumentsIncluded": true,
             "embeddedCoverImagesExcluded": true
           }
+        },
+        "en": {
+          "bookId": 14,
+          "title": "Жена башмачника",
+          "editionTitle": "The Shoemaker's Wife",
+          "author": "Adriana Trigiani",
+          "language": "en",
+          "notice": "Complete English edition extracted from a file provided by the Shelfcare owner. The owner confirmed authorization for public publication.",
+          "sourceFile": "_OceanofPDF.com_The_Shoemakers_Wife_-_Adriana_Trigiani.epub",
+          "sourceSha256": "681c204e5b0354bf0e4529929d2a6d814f4f6f5065631adbf619a38b53199920",
+          "characters": 929782,
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного английского текста этого издания на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 42,
+            "textDocumentsIncluded": 41,
+            "nonBookPromotionalDocumentsOmitted": 0,
+            "readerHeadings": 41,
+            "characters": 929782,
+            "allNonemptyBookTextDocumentsIncluded": true,
+            "embeddedImagesExcluded": true
+          }
         }
       }
     },
@@ -416,6 +541,31 @@
             "characters": 1088015,
             "allNonemptySpineTextDocumentsIncluded": true,
             "embeddedCoverImagesExcluded": true
+          }
+        },
+        "en": {
+          "bookId": 15,
+          "title": "Три любви",
+          "editionTitle": "Three Loves",
+          "author": "A. J. Cronin",
+          "language": "en",
+          "notice": "Complete English edition extracted from a file provided by the Shelfcare owner. The owner confirmed authorization for public publication.",
+          "sourceFile": "_OceanofPDF.com_Three_Loves_-_A_J_Cronin.epub",
+          "sourceSha256": "d7b3bd8ce15386e6131ded7235ad0fb6786322155b3df36eae51155043211f2d",
+          "characters": 1141465,
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного английского текста этого издания на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 64,
+            "textDocumentsIncluded": 63,
+            "nonBookPromotionalDocumentsOmitted": 0,
+            "readerHeadings": 65,
+            "characters": 1141465,
+            "allNonemptyBookTextDocumentsIncluded": true,
+            "embeddedImagesExcluded": true
           }
         }
       }
@@ -468,6 +618,31 @@
             "characters": 465115,
             "allNonemptySpineTextDocumentsIncluded": true,
             "embeddedCoverImagesExcluded": true
+          }
+        },
+        "en": {
+          "bookId": 17,
+          "title": "Долорес Клейборн",
+          "editionTitle": "Dolores Claiborne",
+          "author": "Stephen King",
+          "language": "en",
+          "notice": "Complete English edition extracted from a file provided by the Shelfcare owner. The owner confirmed authorization for public publication.",
+          "sourceFile": "_OceanofPDF.com_Dolores_Claiborne_-_Stephen_King.epub",
+          "sourceSha256": "b61ef0a29983921a4136b9d8c0bc91f302710e84f00d8e680e646ef72056768a",
+          "characters": 490431,
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного английского текста этого издания на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 16,
+            "textDocumentsIncluded": 13,
+            "nonBookPromotionalDocumentsOmitted": 0,
+            "readerHeadings": 9,
+            "characters": 490431,
+            "allNonemptyBookTextDocumentsIncluded": true,
+            "embeddedImagesExcluded": true
           }
         }
       }
@@ -545,6 +720,31 @@
             "allNonemptySpineTextDocumentsIncluded": true,
             "embeddedCoverImagesExcluded": true
           }
+        },
+        "en": {
+          "bookId": 19,
+          "title": "Медвежий угол",
+          "editionTitle": "Beartown",
+          "author": "Fredrik Backman",
+          "language": "en",
+          "notice": "Complete English edition extracted from a file provided by the Shelfcare owner. The owner confirmed authorization for public publication.",
+          "sourceFile": "_OceanofPDF.com_Beartown_-_Fredrik_Backman.epub",
+          "sourceSha256": "2725a5ad1b71de63e6c0c4221cb83f2770f97c736b47a7c357184bd312896c8e",
+          "characters": 726984,
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного английского текста этого издания на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 59,
+            "textDocumentsIncluded": 55,
+            "nonBookPromotionalDocumentsOmitted": 2,
+            "readerHeadings": 55,
+            "characters": 726984,
+            "allNonemptyBookTextDocumentsIncluded": true,
+            "embeddedImagesExcluded": true
+          }
         }
       }
     },
@@ -596,6 +796,31 @@
             "characters": 443876,
             "allNonemptySpineTextDocumentsIncluded": true,
             "embeddedCoverImagesExcluded": true
+          }
+        },
+        "en": {
+          "bookId": 21,
+          "title": "Театр",
+          "editionTitle": "Theatre",
+          "author": "W. Somerset Maugham",
+          "language": "en",
+          "notice": "Complete English edition extracted from a file provided by the Shelfcare owner. The owner confirmed authorization for public publication.",
+          "sourceFile": "william-somerset-maugham-theatre.pdf",
+          "sourceSha256": "fc23da6d0e790fb2f7fb44b14e4f4b97d71b8e5b6d0a737b71060dae88ac8b41",
+          "characters": 446720,
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного английского текста этого издания на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": null,
+            "textDocumentsIncluded": null,
+            "nonBookPromotionalDocumentsOmitted": 0,
+            "readerHeadings": 2,
+            "characters": 446720,
+            "allNonemptyBookTextDocumentsIncluded": true,
+            "embeddedImagesExcluded": true
           }
         }
       }

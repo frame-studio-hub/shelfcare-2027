@@ -121,6 +121,16 @@
           "characters": 449430,
           "sha256": "286dd5a54959a0e236bb9bbf1164c288e1ab45e39e3cd9972913ab3325d9319c",
           "contentSha256": "582c832c7b071a30e6f261f7991760a5138ab63d044a4d3e976c88576c0fa67c"
+        },
+        "en": {
+          "file": "9-en.json",
+          "id": "text-8a9357bc3b4e1187cf44967198a09704da0ab83d7046021eaaf5b42b54465394",
+          "language": "en",
+          "title": "Сирены Титана",
+          "author": "Курт Воннегут",
+          "characters": 433842,
+          "sha256": "8a9357bc3b4e1187cf44967198a09704da0ab83d7046021eaaf5b42b54465394",
+          "contentSha256": "f53918a2a46955e9cb9d6b27e81679e4d96a3e4908b4d4f33280b51ec1f2cc6c"
         }
       }
     },
@@ -159,6 +169,16 @@
           "characters": 869127,
           "sha256": "d8a124a6a39f887a657052214fdbf0019ea602245b6fefb2b7bb6cd3596c6538",
           "contentSha256": "2b14e7bfc808b2b706d68c02e3dc07c11b48e36f2cf54030b906b5a261bbdca4"
+        },
+        "en": {
+          "file": "11-en.json",
+          "id": "text-b5681346558e37135fe9f8444b81124ebb4a2d6fbd9484ab00a9c475e10a7841",
+          "language": "en",
+          "title": "Невидимые женщины",
+          "author": "Кэролайн Криадо Перес",
+          "characters": 760095,
+          "sha256": "b5681346558e37135fe9f8444b81124ebb4a2d6fbd9484ab00a9c475e10a7841",
+          "contentSha256": "7a594f501ee0cf3f510280fdf5b295a958e1bf03e6fc7388ece6ac3310e77cc4"
         }
       }
     },
@@ -173,6 +193,16 @@
           "characters": 393249,
           "sha256": "f673ec59b56718c236f6a18cc27b8914926d4c96b461a0312abdb75d91251be6",
           "contentSha256": "9e40f11dc123c468cc8f11ce5468dde6b2d743810ee92eb663411b371b753053"
+        },
+        "en": {
+          "file": "12-en.json",
+          "id": "text-50672cea0302e61edbc718aab443747e2e25f1d0becacab617ab2c94575d167c",
+          "language": "en",
+          "title": "Плохие девчонки Древней Греции",
+          "author": "Лиззи Тиффин",
+          "characters": 436052,
+          "sha256": "50672cea0302e61edbc718aab443747e2e25f1d0becacab617ab2c94575d167c",
+          "contentSha256": "23578b3d8244e6e2fd8cbf6f3ed4ae7e8650bb7e040369796f4b288b81bd3163"
         }
       }
     },
@@ -187,6 +217,16 @@
           "characters": 458562,
           "sha256": "1326e2b03443d1aa845fa431475f002ae35d72945e8570397ee4ab724504b991",
           "contentSha256": "00865396e4a4f55cd2e4031154238c88f58a67ba52efaddcdd33a6ca156903f8"
+        },
+        "en": {
+          "file": "13-en.json",
+          "id": "text-b0e652c93af6a0a5095e7411668f786e06569a327a72e82e8341940ddf56b8ba",
+          "language": "en",
+          "title": "Тоже Эйнштейн",
+          "author": "Мари Бенедикт",
+          "characters": 457777,
+          "sha256": "b0e652c93af6a0a5095e7411668f786e06569a327a72e82e8341940ddf56b8ba",
+          "contentSha256": "c57dfdad7dbfe8bec4818e214783d5cd6955d53711cebc50c071b8424072ca86"
         }
       }
     },
@@ -201,6 +241,16 @@
           "characters": 849546,
           "sha256": "792d655bdefd1a94ac2a7285b15161b88b6d46ec2899b4e407f6dcdc1b8d34fd",
           "contentSha256": "48eb46bf1f7113b0780d6bec732ea58f74324200eec92343991af38dddb7c1ff"
+        },
+        "en": {
+          "file": "14-en.json",
+          "id": "text-681c204e5b0354bf0e4529929d2a6d814f4f6f5065631adbf619a38b53199920",
+          "language": "en",
+          "title": "Жена башмачника",
+          "author": "Адриана Трижиани",
+          "characters": 929782,
+          "sha256": "681c204e5b0354bf0e4529929d2a6d814f4f6f5065631adbf619a38b53199920",
+          "contentSha256": "f604db1ea07c1c949b578b1e0e76ee574b178165ea9ad788c6ce1d3a238bab8d"
         }
       }
     },
@@ -215,6 +265,16 @@
           "characters": 1088015,
           "sha256": "7ccacdf02ef0bf3b07829465234437fe02d97df9633056be8ffbff4cdbb5ea67",
           "contentSha256": "98f77ebf3a523b3b99a6ca46401be8af5d79b0cd1d391ce15d9a0f9a2799200a"
+        },
+        "en": {
+          "file": "15-en.json",
+          "id": "text-d7b3bd8ce15386e6131ded7235ad0fb6786322155b3df36eae51155043211f2d",
+          "language": "en",
+          "title": "Три любви",
+          "author": "Арчибальд Кронин",
+          "characters": 1141465,
+          "sha256": "d7b3bd8ce15386e6131ded7235ad0fb6786322155b3df36eae51155043211f2d",
+          "contentSha256": "ad6ac8e4272ad9f0166c9ed9d388f00de513ec8e0441536aa6b328c29ab10fde"
         }
       }
     },
@@ -243,6 +303,16 @@
           "characters": 465115,
           "sha256": "9f585ebcdfb6f62ba085bef60aba9d14efa306eea1f9c7ef11acdeee55e5cde7",
           "contentSha256": "a0729fd5fc93b273e3b6cd09dce9743bf081780a4138fe6cf9a25f294bbcf67b"
+        },
+        "en": {
+          "file": "17-en.json",
+          "id": "text-b61ef0a29983921a4136b9d8c0bc91f302710e84f00d8e680e646ef72056768a",
+          "language": "en",
+          "title": "Долорес Клейборн",
+          "author": "Стивен Кинг",
+          "characters": 490431,
+          "sha256": "b61ef0a29983921a4136b9d8c0bc91f302710e84f00d8e680e646ef72056768a",
+          "contentSha256": "189d6f9024bbce87c4d62c59bc20d4059765c4cc90b0f478dce9d6238f991f42"
         }
       }
     },
@@ -281,6 +351,16 @@
           "characters": 663593,
           "sha256": "0be8c48d4d7b5582a1cb232661e316bbb494925b64cf87e0b6afb1ed03b26c0c",
           "contentSha256": "a2a08f26f9bd0b684cdd985c733eda222e6abb2ec7a615d41292172f8f4857ac"
+        },
+        "en": {
+          "file": "19-en.json",
+          "id": "text-2725a5ad1b71de63e6c0c4221cb83f2770f97c736b47a7c357184bd312896c8e",
+          "language": "en",
+          "title": "Медвежий угол",
+          "author": "Фредрик Бакман",
+          "characters": 726984,
+          "sha256": "2725a5ad1b71de63e6c0c4221cb83f2770f97c736b47a7c357184bd312896c8e",
+          "contentSha256": "4ec079fa58c297dce9c9d519cb8cb05a332fdfcb2aa254107399c61374164040"
         }
       }
     },
@@ -309,6 +389,16 @@
           "characters": 443876,
           "sha256": "975126b180e435eb8d462a78637ff4c8d5eac9f954b501a42976912095574816",
           "contentSha256": "8690a89523f5eaf5a224ba6264f8183d1733dbc03a96d2a4a646f1beb3d623c7"
+        },
+        "en": {
+          "file": "21-en.json",
+          "id": "text-fc23da6d0e790fb2f7fb44b14e4f4b97d71b8e5b6d0a737b71060dae88ac8b41",
+          "language": "en",
+          "title": "Театр",
+          "author": "Сомерсет Моэм",
+          "characters": 446720,
+          "sha256": "fc23da6d0e790fb2f7fb44b14e4f4b97d71b8e5b6d0a737b71060dae88ac8b41",
+          "contentSha256": "5edb59563b39c735cba8a766f7e87a6fb6156f84e37869fdfa688f5a1c52a651"
         }
       }
     },

@@ -1,0 +1,58 @@
+/* A small book-club location seal beneath the about-page eyebrow. */
+.panel.about .meet-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px auto 2px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid #8f6b7a35;
+  border-radius: 999px;
+  color: #544052;
+  background: linear-gradient(135deg, #fffdf9e8, #f3e8f0d9);
+  box-shadow: 0 5px 18px #52334c12, inset 0 1px #fff;
+  vertical-align: middle;
+}
+.panel.about .meet-location__pin {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  color: #fff9f4;
+  background: linear-gradient(145deg, #925d76, #68476f);
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+  box-shadow: 0 3px 8px #51304b26;
+}
+.panel.about .meet-location__pin svg { width: 16px; height: 16px; stroke-width: 1.8; }
+.panel.about .meet-location__copy { display: grid; gap: 1px; text-align: left; }
+.panel.about .meet-location__copy small {
+  color: #977785;
+  font: 700 8px/1.15 "Manrope Variable", sans-serif;
+  letter-spacing: .14em;
+}
+.panel.about .meet-location__copy strong {
+  color: #5c405e;
+  font: 600 18px/1.05 var(--serif, Georgia, serif);
+  letter-spacing: .01em;
+}
+.panel.about .meet-location__spark { margin-left: 3px; color: #b78359; font-size: 14px; }
+body.night:not([data-view="summer"]) .panel.about .meet-location {
+  color: #f1e2e7;
+  border-color: #d6adbe42;
+  background: linear-gradient(135deg, #392d3be8, #2d2638e8);
+  box-shadow: 0 6px 20px #09061135, inset 0 1px #ffffff0c;
+}
+body.night:not([data-view="summer"]) .panel.about .meet-location__pin {
+  color: #2d2634;
+  background: linear-gradient(145deg, #ead2b0, #d7a4b0);
+  border-color: #f9e9d777;
+}
+body.night:not([data-view="summer"]) .panel.about .meet-location__copy small { color: #d1acbd; }
+body.night:not([data-view="summer"]) .panel.about .meet-location__copy strong { color: #f4e0e7; }
+@media (max-width: 520px) {
+  .panel.about .meet-location { margin-top: 12px; gap: 8px; padding-right: 10px; }
+  .panel.about .meet-location__pin { width: 29px; height: 29px; flex-basis: 29px; }
+  .panel.about .meet-location__copy small { font-size: 7px; }
+  .panel.about .meet-location__copy strong { font-size: 17px; }
+}
