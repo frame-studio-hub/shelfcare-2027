@@ -1,4 +1,4 @@
-/* Let the logo settle after the shelf finishes warming, then reveal the site. */
+/* Reveal the painting with the wordmark, then move both toward the viewer together. */
 .site-intro{background:#19132d!important;perspective:none;contain:layout paint}
 .site-intro:before,.site-intro:after,
 .site-intro__night:before,.site-intro__night:after{content:none!important;display:none!important}
@@ -7,17 +7,28 @@
   background:radial-gradient(ellipse at 50% 42%,#392b58 0%,#281e43 42%,#19132d 100%)!important;
   animation:none!important;
 }
+.site-intro__painting{
+  position:absolute;z-index:2;left:50%;
+  top:calc(50% - min(41.9vw,290px) - 10px);
+  display:block;width:min(78vw,500px);height:auto;
+  opacity:0;transform:translate3d(-50%,-72vh,0) rotate(-8deg) scale(.88);
+  transform-origin:50% 50%;filter:drop-shadow(0 20px 22px #100b2180);
+  will-change:transform,opacity;
+}
 .site-intro__brand{
   position:relative;z-index:3;width:min(64vw,410px);opacity:0;
-  filter:none!important;transform-origin:center;will-change:transform,opacity;
+  filter:none!important;transform:translateY(4vh);transform-origin:center;will-change:transform,opacity;
   transition:opacity .22s ease-out;
 }
 .site-intro.is-visible .site-intro__brand{opacity:1}
 .site-intro.is-ready{
-  animation:3.6s linear both site-intro-finish,.35s cubic-bezier(.22,.61,.36,1) 3.25s both sc-intro-root-fade!important;
+  animation:5.4s linear both site-intro-finish,.4s cubic-bezier(.22,.61,.36,1) 5s both sc-intro-root-fade!important;
+}
+.site-intro.is-ready .site-intro__painting{
+  animation:5.4s cubic-bezier(.42,0,.58,1) both sc-intro-painting-zoom;
 }
 .site-intro.is-ready .site-intro__brand{
-  animation:3.6s cubic-bezier(.42,0,.58,1) both sc-intro-logo-zoom!important;
+  animation:5.4s cubic-bezier(.42,0,.58,1) both sc-intro-logo-zoom!important;
 }
 .site-intro__logo{display:block;width:100%;height:auto;overflow:visible}
 .site-intro .sc-logo-s{
@@ -33,13 +44,24 @@
 .site-intro .sc-logo-comma--two{--comma-start:translate(24px,18px) rotate(18deg) scale(.88);transform:var(--comma-start)}
 .site-intro.is-ready .sc-logo-comma{animation:sc-logo-comma-run 2s cubic-bezier(.24,.78,.3,1) both}
 @keyframes sc-intro-logo-zoom{
-  0%,55.56%{opacity:1;transform:scale(1)}
-  69.44%{opacity:1;transform:scale(1)}
-  90.28%{opacity:1;transform:scale(1.3)}
-  100%{opacity:0;transform:scale(1.3)}
+  0%,34%{opacity:0;transform:translateY(4vh) scale(.96)}
+  43%{opacity:1;transform:translateY(4vh) scale(1)}
+  73%{opacity:1;transform:translateY(4vh) scale(1)}
+  84%{opacity:1;transform:translateY(4vh) scale(1.3)}
+  100%{opacity:0;transform:translateY(4vh) scale(1.3)}
 }
 @keyframes sc-intro-root-fade{to{opacity:0}}
 @keyframes site-intro-finish{0%,99.99%{visibility:visible;pointer-events:auto}100%{visibility:hidden;pointer-events:none}}
+@keyframes sc-intro-painting-zoom{
+  0%,34%{opacity:0;transform:translate3d(-50%,-42vh,0) rotate(-5deg) scale(.9)}
+  43%{opacity:1;transform:translate3d(-50%,-135px,0) rotate(-2deg) scale(.96)}
+  55%{opacity:1;transform:translate3d(-50%,10px,0) rotate(1.4deg) scale(1.02)}
+  63%{opacity:1;transform:translate3d(-50%,-6px,0) rotate(-.7deg) scale(.995)}
+  69%{opacity:1;transform:translate3d(-50%,2px,0) rotate(.25deg) scale(1.003)}
+  73%{opacity:1;transform:translate3d(-50%,0,0) rotate(0) scale(1)}
+  84%{opacity:1;transform:translate3d(-50%,0,0) rotate(0) scale(1.3)}
+  100%{opacity:0;transform:translate3d(-50%,0,0) rotate(0) scale(1.3)}
+}
 @keyframes sc-logo-shelf{
   0%{transform:translate(-15px,-12px) rotate(-4deg)}
   58%{transform:translate(2px,1px) rotate(.7deg)}
@@ -54,7 +76,7 @@
   100%{transform:translate(0,0) rotate(0) scale(1)}
 }
 @media(max-width:600px){.site-intro__brand{width:68vw}}
-@media(max-height:650px){.site-intro__brand{width:min(58vw,410px)}}
+@media(max-height:650px){.site-intro__brand{width:min(58vw,410px)}.site-intro__painting{width:min(68vw,440px);top:calc(50% - min(36.5vw,236px) - 16px)}}
 @media(prefers-reduced-motion:reduce){.site-intro{display:none!important;animation:none!important}.site-intro *{animation:none!important}}
 
 /* Keep this new section unmistakable in daytime without reading as selected. */
