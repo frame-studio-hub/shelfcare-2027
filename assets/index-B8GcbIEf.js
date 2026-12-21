@@ -341,7 +341,7 @@
     <div class="meeting-section-heading"><span>Ещё немного Shelf Care</span><h3>Загляните на наши встречи</h3><p>Листайте фотоальбом и включайте короткие видео — там вся атмосфера.</p></div>
     <div class="meet-archive" role="group" aria-label="Фотоальбом и видео встреч">
       <button class="gather-photos" data-popup="album" aria-label="Открыть фотоальбом встреч, 44 фотографии">
-        <span class="prints" aria-hidden="true"><span><img src="${yn(11)}" alt=""></span><span><img src="${yn(41)}" alt=""></span><span><img src="${yn(40)}" alt=""><i>наши встречи</i></span></span>
+        <span class="prints" aria-hidden="true"><span><img src="${yn(11)}" alt=""></span><span><img src="${yn(41)}" alt=""></span><span><img src="${yn(40)}" alt=""></span></span>
         <span class="visit">Фотоальбом <i data-lucide="arrow-up-right"></i></span><small>44 фотографии</small>
       </button>
       <button class="meet-film" data-popup="cinema" aria-label="Открыть видеозал встреч, 7 видео">
@@ -370,6 +370,13 @@
     <div class="meeting-section-heading"><span>12 страниц · 12 настроений</span><h3>Планер в течение года</h3><p>Проведите по карточкам, чтобы рассмотреть разные месяцы.</p></div>
     <div class="merch-month-rail" role="region" aria-label="Страницы планера по месяцам" tabindex="0">${ci.map(({month:e,image:t},n)=>`<figure class="merch-month-card" style="--card-index:${n}"><img src="${t}" alt="Планер Shelf Care × Dates.by — ${e}" loading="lazy" decoding="async"><figcaption>${e}</figcaption></figure>`).join(``)}</div>
   </section>
+  <section class="merch-photo-album" aria-labelledby="merch-photo-album-title">
+    <div class="meeting-section-heading"><span>SHELF CARE × DATES.BY</span><h3 id="merch-photo-album-title">Альбом мерча</h3><p>Планер и стикеры вживую.</p></div>
+    <div class="merch-photo-rail" role="region" aria-label="Фотоальбом мерча Shelf Care и Dates.by" tabindex="0">
+      <figure class="merch-photo-card"><img src="./assets/merch/shelfcare-datesby-01.webp" alt="Планер Shelf Care × Dates.by и лист фирменных стикеров" loading="lazy" decoding="async"><figcaption>Планер Shelf Care × Dates.by</figcaption></figure>
+      <figure class="merch-photo-card"><img src="./assets/merch/shelfcare-datesby-02.webp" alt="Планер Shelf Care × Dates.by, 2027 год" loading="lazy" decoding="async"><figcaption>Коллаборация · 2027</figcaption></figure>
+    </div>
+  </section>
   <div class="meet-footer merch-footer"><div><b>Планер by Dates.by</b><small>Shelf Care × Dates.by · книжная программа 2027</small></div><div class="club-socials"><a class="primary" href="${li}" target="_blank" rel="noopener noreferrer"><i data-lucide="instagram"></i>Dates.by<i data-lucide="arrow-up-right"></i></a><a class="primary telegram-social" href="${ui}" target="_blank" rel="noopener noreferrer"><i data-lucide="play"></i>Видео<i data-lucide="arrow-up-right"></i></a></div></div>
 `,pi=`<button class="backlink" data-popup="reader">← Моя полка</button>`,mi=0,hi=-1,gi=0,_i=ni.map(()=>[]);function vi(){let e=_i[mi];if(!e.length){e.push(...ni[mi][1]);for(let t=e.length-1;t>0;t--){let n=Math.floor(Math.random()*(t+1));[e[n],e[t]]=[e[t],e[n]]}e.at(-1)===hi&&e.unshift(e.pop())}return hi=e.pop(),Bt[hi]}var yi=e=>`<div class="reader-actions"><select aria-label="Статус чтения" data-status="${e.id}"><option value="">На мою полку</option>${$r.map((t,n)=>`<option value="${n+1}" ${Yr.status[e.id]===n+1?`selected`:``}>${t}</option>`).join(``)}</select><button data-popup="card">Открытка ↗</button></div>`,bi=e=>`<h4>Обсудим в клубе</h4><p>${e.question}</p><details class="spoiler"><summary>Вопрос со спойлером</summary>${ti[e.id]}</details>${Xn(e)}`;function xi(e){Jr=e;let t=()=>document.body.classList.toggle(`night`,!!Yr.night);t(),document.addEventListener(`change`,e=>{e.target.matches(`[data-status]`)&&(Yr.status[+e.target.dataset.status]=+e.target.value,Qr()),e.target.matches(`#which`)&&(Kr(`#note`).value=Yr.cardNotes[+e.target.value]??``,Si())}),document.addEventListener(`click`,n=>{let r=n.target.closest(`button`);if(!r)return;let i=r.dataset;if(`night`in i&&(Yr.night=!Yr.night,Yr.nightChosen=!0,Qr(),vn(r,t)),`mood`in i&&(mi=+i.mood,e(`blind`)),`star`in i){let e=+Kr(`#which`).value;Yr.ratings[e]=Yr.ratings[e]===+i.star?0:+i.star,Qr(),Si()}if(`export`in i){let e=document.createElement(`a`);e.href=Kr(`.poster`).toDataURL(`image/png`),e.download=`Shelfcare-`+i.export+`-2027.png`,e.click()}})}function Si(){let e=Bt[+Kr(`#which`).value],t=Yr.ratings[e.id]||0;document.querySelectorAll(`[data-star]`).forEach(e=>e.setAttribute(`aria-pressed`,+e.dataset.star<=t)),Hn(Kr(`.poster`),`card`,[e],t,Kr(`#note`).value,gi)}function Ci(e,{popup:t,row:n,link:r,selected:i,icons:a}){let o=Vt.filter(e=>Yr.status[e.id]===3),s=(e,n,r=``)=>t(`panel club `+r,`${e?pi:``}<h2>${e||`Моя полка`}</h2>${n}`);if(e===`about`)t(`panel club about`,`
     <div class="meet-archive" role="group" aria-label="Фотоальбом и видео встреч">
@@ -377,7 +384,7 @@
         <span class="prints" aria-hidden="true">
           <span><img src="${yn(11)}" alt=""></span>
           <span><img src="${yn(41)}" alt=""></span>
-          <span><img src="${yn(40)}" alt=""><i>наши встречи</i></span>
+          <span><img src="${yn(40)}" alt=""></span>
         </span>
         <span class="visit">Фотоальбом <i data-lucide="arrow-up-right"></i></span>
         <small>44 фотографии</small>

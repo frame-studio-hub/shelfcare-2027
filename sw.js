@@ -1,9 +1,10 @@
-const CACHE_NAME = 'shelfcare-shell-v12'
+const CACHE_NAME = 'shelfcare-shell-v13'
 const PRECACHE = [
   './', './index.html', './manifest.webmanifest', './mark.svg', './pwa-icon-192.png', './pwa-icon-512.png',
-  './writers-table.js', './writers-table.css', './watch-links.js', './watch-links.css', './site-intro.css', './theme-upgrades.css', './assets/index-B8GcbIEf.js', './assets/index-B8GcbIEf.js?v=intro-sequence-5', './assets/index-BnayrW0b.css', './assets/index-BnayrW0b.css?v=intro-sequence-5', './site-intro.css?v=intro-sequence-5', './theme-upgrades.css?v=intro-sequence-5', './writers/table.webp', './writers/author.webp',
+  './writers-table.js', './writers-table.css', './watch-links.js', './watch-links.css', './site-intro.css', './theme-upgrades.css', './assets/index-B8GcbIEf.js', './assets/index-B8GcbIEf.js?v=merch-album-1', './assets/index-BnayrW0b.css', './assets/index-BnayrW0b.css?v=merch-album-1', './site-intro.css?v=intro-sequence-5', './theme-upgrades.css?v=intro-sequence-5', './writers/table.webp', './writers/author.webp',
   './writers/coffee-notes.webp', './writers/just-write.webp', './writers/gift-book.webp',
-  './writers/gift-wrapped-book.webp', './writers/gift-candle.webp'
+  './writers/gift-wrapped-book.webp', './writers/gift-candle.webp',
+  './assets/merch/shelfcare-datesby-01.webp', './assets/merch/shelfcare-datesby-02.webp'
 ]
 
 self.addEventListener('install', event => {

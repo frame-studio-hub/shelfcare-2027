@@ -23,7 +23,7 @@ header nav button[data-popup="writersTable"]:focus-visible{outline:2px solid #d7
 .wt-hero-image{height:clamp(330px,42vw,490px);transform:rotate(1.2deg)}
 .wt-hero-image img,.wt-quote-image img,.wt-photo-strip img{display:block;width:100%;height:100%;object-fit:cover}
 .wt-hero-image img{object-position:center 56%}
-.wt-hero-image figcaption,.wt-quote-image figcaption,.wt-photo-strip figure figcaption{position:absolute;right:12px;bottom:12px;padding:8px 11px;border:1px solid #fff7ed66;border-radius:999px;background:#241b23b3;color:#fff5e9;font-size:9px;letter-spacing:.04em;backdrop-filter:blur(8px)}
+.wt-hero-image figcaption,.wt-photo-strip figure figcaption{position:absolute;right:12px;bottom:12px;padding:8px 11px;border:1px solid #fff7ed66;border-radius:999px;background:#241b23b3;color:#fff5e9;font-size:9px;letter-spacing:.04em;backdrop-filter:blur(8px)}
 .wt-story{display:grid;grid-template-columns:minmax(210px,.68fr) minmax(0,1fr);gap:clamp(25px,5vw,60px);align-items:center;padding:34px 0 48px;border-top:1px solid #624c4822}
 .wt-quote-image{height:clamp(250px,34vw,360px);transform:rotate(-1deg)}
 .wt-story h3,.wt-section-heading h3,.wt-meeting-note h3{margin:10px 0 13px;color:#482f4d;font:500 clamp(32px,4vw,47px)/1 "Cormorant Garamond",Georgia,serif}
