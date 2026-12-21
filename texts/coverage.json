@@ -3,7 +3,7 @@
   "defaultLanguage": "ru",
   "catalogueBooks": 24,
   "counts": {
-    "ru": 2,
+    "ru": 22,
     "en": 3
   },
   "allBooksInBothLanguages": false,
@@ -14,26 +14,20 @@
       "author": "Карстен Хенн",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "0-ru.json",
+          "characters": 280948,
+          "contentSha256": "9d70fe249415c711ff49b7421d51b8c7eb4addadff60f867cb78542e51e9c6a5"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/karsten-henn/sluzhba-dostavki-knig-67922535/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/karsten-henn/sluzhba-dostavki-knig-67922535/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/karsten-henn/sluzhba-dostavki-knig-67932126/",
             "label": "Аудиокнига на Литрес"
@@ -48,26 +42,20 @@
       "author": "Ольга Громыко",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "1-ru.json",
+          "characters": 889067,
+          "contentSha256": "66c542499c7856741aa876c24940b216c0f26e599a31b5d78cc50f9a1387b5ff"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/olga-gromyko/vernye-vragi-127964/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/olga-gromyko/vernye-vragi-127964/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/olga-gromyko/vernye-vragi-34332536/",
             "label": "Аудиокнига на Литрес"
@@ -83,11 +71,11 @@
       "languages": {
         "ru": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
@@ -96,7 +84,7 @@
           "language": "ru",
           "text": {
             "url": "https://www.litres.ru/book/thrity-umrigar/chest-72219748/",
-            "label": "Полная книга на Литрес"
+            "label": "Страница книги на Литрес"
           },
           "sample": {
             "url": "https://www.litres.ru/book/thrity-umrigar/chest-72219748/chitat-onlayn/",
@@ -117,11 +105,11 @@
       "languages": {
         "ru": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
@@ -130,7 +118,7 @@
           "language": "ru",
           "text": {
             "url": "https://www.litres.ru/book/zhaume-kabre/ya-ispoveduus-10215596/",
-            "label": "Полная книга на Литрес"
+            "label": "Страница книги на Литрес"
           },
           "sample": {
             "url": "https://www.litres.ru/book/zhaume-kabre/ya-ispoveduus-10215596/chitat-onlayn/",
@@ -150,26 +138,20 @@
       "author": "Марио Пьюзо",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "4-ru.json",
+          "characters": 979383,
+          "contentSha256": "ec3597e651017b7c0f9996ec7886676f803b71696ae7284f4a2a7a48eaa52026"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/mario-puzo/krestnyy-otec-127231/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/mario-puzo/krestnyy-otec-127231/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/mario-puzo/krestnyy-otec-68984706/",
             "label": "Аудиокнига на Литрес"
@@ -184,23 +166,20 @@
       "author": "Джоди Пиколт",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "5-ru.json",
+          "characters": 841469,
+          "contentSha256": "9f14e2a2f1d3db37ee9426fd4ba4a2703f876e14d5e0028c31c6030c0125c2d2"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/dzhodi-pikolt/rasskazchica-67322810/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": null,
           "audio": {
             "url": "https://www.litres.ru/audiobook/dzhodi-pikolt/rasskazchica-68974077/",
             "label": "Аудиокнига на Литрес"
@@ -217,8 +196,8 @@
         "ru": {
           "available": true,
           "file": "6-ru.json",
-          "characters": 1052689,
-          "contentSha256": "a5f4c33d4b628b1a61efa2bb60a71cbc3e43c21fa6c0015543f2188b8f0d1920"
+          "characters": 991223,
+          "contentSha256": "4a91c8f41d76374e3fcd3b5025b7a4f1af9edf593003135be02d117f62200f50"
         },
         "en": {
           "available": true,
@@ -231,14 +210,6 @@
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/emil-zolya/zherminal-7254370/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/emil-zolya/zherminal-7254370/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/emil-zolya/zherminal-8548457/",
             "label": "Аудиокнига на Литрес"
@@ -253,26 +224,20 @@
       "author": "Станислав Лем",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "7-ru.json",
+          "characters": 358445,
+          "contentSha256": "be7dec6c597fb0a60cd994ca6a44cff87ab96824a5035ba3e907324bf626d73e"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/stanislav-lem/solyaris-131925/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/stanislav-lem/solyaris-131925/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/stanislav-lem/solyaris-28740645/",
             "label": "Аудиокнига на Литрес"
@@ -287,26 +252,20 @@
       "author": "Нейтан Хилл",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "8-ru.json",
+          "characters": 1152658,
+          "contentSha256": "b76eab32affceede8ec98015ca541999f6616172a24106f557902fde59bb54fa"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/neytan-hill/velness-71552614/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/neytan-hill/velness-71552614/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/neytan-hill/velness-71575420/",
             "label": "Аудиокнига на Литрес"
@@ -321,26 +280,20 @@
       "author": "Курт Воннегут",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "9-ru.json",
+          "characters": 449430,
+          "contentSha256": "582c832c7b071a30e6f261f7991760a5138ab63d044a4d3e976c88576c0fa67c"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/kurt-vonnegut/sireny-titana-128906/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/kurt-vonnegut/sireny-titana-128906/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/kurt-vonnegut/sireny-titana-66557846/",
             "label": "Аудиокнига на Литрес"
@@ -355,8 +308,10 @@
       "author": "Шарлотта Перкинс Гилман",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "10-ru.json",
+          "characters": 352588,
+          "contentSha256": "49564feaeaa0bc09f005b40a44ea5ffef43f693b0092b0f6bea8eadcc7fad0a6"
         },
         "en": {
           "available": true,
@@ -369,14 +324,6 @@
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/sharlotta-perkins-gilman/zheltye-oboi-zhenlandiya-72783508/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/sharlotta-perkins-gilman/zheltye-oboi-zhenlandiya-72783508/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/sharlotta-perkins-gilman/zheltye-oboi-zhenlandiya-72739372/",
             "label": "Аудиокнига на Литрес"
@@ -391,26 +338,20 @@
       "author": "Кэролайн Криадо Перес",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "11-ru.json",
+          "characters": 869127,
+          "contentSha256": "2b14e7bfc808b2b706d68c02e3dc07c11b48e36f2cf54030b906b5a261bbdca4"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/kerolayn-kriado-pere/nevidimye-zhenschiny-pochemu-my-zhivem-v-mire-udobnom-57362071/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/kerolayn-kriado-pere/nevidimye-zhenschiny-pochemu-my-zhivem-v-mire-udobnom-57362071/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/kerolayn-kriado-pere/nevidimye-zhenschiny-pochemu-my-zhivem-v-mire-udobnom-63864452/",
             "label": "Аудиокнига на Литрес"
@@ -425,26 +366,20 @@
       "author": "Лиззи Тиффин",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "12-ru.json",
+          "characters": 393249,
+          "contentSha256": "9e40f11dc123c468cc8f11ce5468dde6b2d743810ee92eb663411b371b753053"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/lizzi-tiffin/plohie-devchonki-drevney-grecii-neveroyatnye-istorii-neistovy-71807869/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/lizzi-tiffin/plohie-devchonki-drevney-grecii-neveroyatnye-istorii-neistovy-71807869/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/lizzi-tiffin/plohie-devchonki-drevney-grecii-neveroyatnye-istorii-neistovy-71864797/",
             "label": "Аудиокнига на Литрес"
@@ -459,26 +394,20 @@
       "author": "Мари Бенедикт",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "13-ru.json",
+          "characters": 458562,
+          "contentSha256": "00865396e4a4f55cd2e4031154238c88f58a67ba52efaddcdd33a6ca156903f8"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/mari-benedikt/tozhe-eynshteyn-72172711/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/mari-benedikt/tozhe-eynshteyn-72172711/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/mari-benedikt/tozhe-eynshteyn-72206842/",
             "label": "Аудиокнига на Литрес"
@@ -493,26 +422,20 @@
       "author": "Адриана Трижиани",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "14-ru.json",
+          "characters": 849546,
+          "contentSha256": "48eb46bf1f7113b0780d6bec732ea58f74324200eec92343991af38dddb7c1ff"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/adriana-trizhiani/zhena-bashmachnika-12846027/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/adriana-trizhiani/zhena-bashmachnika-12846027/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/adriana-trizhiani/zhena-bashmachnika-65497092/",
             "label": "Аудиокнига на Литрес"
@@ -527,26 +450,20 @@
       "author": "Арчибальд Кронин",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "15-ru.json",
+          "characters": 1088015,
+          "contentSha256": "98f77ebf3a523b3b99a6ca46401be8af5d79b0cd1d391ce15d9a0f9a2799200a"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/archibald-kronin/tri-lubvi-41369418/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/archibald-kronin/tri-lubvi-41369418/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/archibald-kronin/tri-lubvi-74227051/",
             "label": "Аудиокнига на Литрес"
@@ -561,23 +478,20 @@
       "author": "Джон Стейнбек",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "16-ru.json",
+          "characters": 1266310,
+          "contentSha256": "80f30c108c623fd9baecee4f67b5289194d6ed3d4aa34aadea07ab3a5848b405"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/dzhon-steynbek/k-vostoku-ot-edema-128071/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": null,
           "audio": {
             "url": "https://www.litres.ru/audiobook/dzhon-steynbek/k-vostoku-ot-edema-63078706/",
             "label": "Аудиокнига на Литрес"
@@ -592,26 +506,20 @@
       "author": "Стивен Кинг",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "17-ru.json",
+          "characters": 465115,
+          "contentSha256": "a0729fd5fc93b273e3b6cd09dce9743bf081780a4138fe6cf9a25f294bbcf67b"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/stiven-king/dolores-kleyborn-122360/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/stiven-king/dolores-kleyborn-122360/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/stiven-king/dolores-kleyborn-65778277/",
             "label": "Аудиокнига на Литрес"
@@ -628,8 +536,8 @@
         "ru": {
           "available": true,
           "file": "18-ru.json",
-          "characters": 961479,
-          "contentSha256": "1cf6ce16b57a893085638921ba7c33aa8cee91bcec6cd1ffac97c6b8199d1cbf"
+          "characters": 984315,
+          "contentSha256": "6113b648698bdc6d4a903096ee2fd33e043a7260a5a6c07f9dde890ffc35449d"
         },
         "en": {
           "available": true,
@@ -642,14 +550,6 @@
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/viktor-mari-gugo/sobor-parizhskoy-bogomateri-74418026/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/viktor-mari-gugo/sobor-parizhskoy-bogomateri-74418026/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/viktor-mari-gugo/sobor-parizhskoy-bogomateri-74692221/",
             "label": "Аудиокнига на Литрес"
@@ -664,12 +564,14 @@
       "author": "Фредрик Бакман",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "19-ru.json",
+          "characters": 663593,
+          "contentSha256": "a2a08f26f9bd0b684cdd985c733eda222e6abb2ec7a615d41292172f8f4857ac"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
@@ -697,26 +599,20 @@
       "author": "Юрий Каракур",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "20-ru.json",
+          "characters": 576886,
+          "contentSha256": "bd3bd77a0d5ccaa3c2f76dabfcdf7963214d46812b8c17c756fca4d4506be60b"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/uriy-karakur/farfor-63620376/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/uriy-karakur/farfor-63620376/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/uriy-karakur/farfor-63764551/",
             "label": "Аудиокнига на Литрес"
@@ -731,26 +627,20 @@
       "author": "Сомерсет Моэм",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "21-ru.json",
+          "characters": 443876,
+          "contentSha256": "8690a89523f5eaf5a224ba6264f8183d1733dbc03a96d2a4a646f1beb3d623c7"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/uilyam-somerset-moem/teatr-129430/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/uilyam-somerset-moem/teatr-129430/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/uilyam-somerset-moem/teatr-v-ispolnenii-ulii-rutberg-26915046/",
             "label": "Аудиокнига на Литрес"
@@ -765,26 +655,20 @@
       "author": "Кристин Ханна",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "22-ru.json",
+          "characters": 720330,
+          "contentSha256": "fed51093329caad6c0ff74528c551072aa3d6d42b298ff2c0a47c4d9d7a6eeb6"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/kristin-hanna/solovey-21627156/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": {
-            "url": "https://www.litres.ru/book/kristin-hanna/solovey-21627156/chitat-onlayn/",
-            "label": "Читать фрагмент на Литрес"
-          },
           "audio": {
             "url": "https://www.litres.ru/audiobook/kristin-hanna/solovey-23219894/",
             "label": "Аудиокнига на Литрес"
@@ -799,23 +683,20 @@
       "author": "Олдос Хаксли",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "available": true,
+          "file": "23-ru.json",
+          "characters": 382255,
+          "contentSha256": "2d57b26ff6f9c619324f37d5239bedad2b4a51d2edd785fe277240f6c4981d3c"
         },
         "en": {
           "available": false,
-          "reason": "Полный текст этого издания не включён в сайт. Внешнее издание указано в externalAccess."
+          "reason": "Полный текст этого издания отсутствует в локальной читалке."
         }
       },
       "externalAccess": {
         "ru": {
           "provider": "Литрес",
           "language": "ru",
-          "text": {
-            "url": "https://www.litres.ru/book/oldos-leonard-haksli/o-divnyy-novyy-mir-14332383/",
-            "label": "Полная книга на Литрес"
-          },
-          "sample": null,
           "audio": {
             "url": "https://www.litres.ru/audiobook/oldos-leonard-haksli/o-divnyy-novyy-mir-57007711/",
             "label": "Аудиокнига на Литрес"
@@ -826,9 +707,9 @@
     }
   ],
   "externalAccessCounts": {
-    "textBooks": 24,
+    "textBooks": 3,
     "audioBooks": 24,
-    "russianBooks": 23,
+    "russianBooks": 2,
     "englishBooks": 1
   }
 }

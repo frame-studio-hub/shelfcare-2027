@@ -1,1 +1,344 @@
-{"version":2,"defaultLanguage":"ru","books":{"6":{"editions":{"en":{"file":"6-en.json","id":"text-b41c24275b4626703f733449fdb62ad3b3f292af1a770bcfab2336113a215f38","language":"en","title":"Жерминаль","author":"Эмиль Золя","characters":1019380,"sha256":"b41c24275b4626703f733449fdb62ad3b3f292af1a770bcfab2336113a215f38","contentSha256":"322c2bcc60b81a64cca1f0fad768c062a4782d2ca5418d1d49c9b19af471be65"},"ru":{"file":"6-ru.json","id":"text-a5f4c33d4b628b1a61efa2bb60a71cbc3e43c21fa6c0015543f2188b8f0d1920-ru-modern","language":"ru","title":"Жерминаль","author":"Эмиль Золя","characters":1052689,"sha256":"e9e8d6bc6e39acd4ae7e96ffcbf94c67b0880ceadf7ac7b29af7a3a247a5969f","contentSha256":"a5f4c33d4b628b1a61efa2bb60a71cbc3e43c21fa6c0015543f2188b8f0d1920"}}},"10":{"editions":{"en":{"file":"10-en.json","id":"text-d751430f5646064146053fbf6f0e9281dd82715165380132ab29e386a3a9fb15","language":"en","title":"Жёлтые обои. Женландия","author":"Шарлотта Перкинс Гилман","characters":365733,"sha256":"d751430f5646064146053fbf6f0e9281dd82715165380132ab29e386a3a9fb15","contentSha256":"32d795d994e3d7fc6a71fe51edd059385bfc817d7fbcb4ee64435ace0bbb5803"}}},"18":{"editions":{"en":{"file":"18-en.json","id":"text-b2a35fcce6db89f81cdf5931047f062b460c4bcfeb66dd777001c7d03a994ac9","language":"en","title":"Собор Парижской Богоматери","author":"Виктор Гюго","characters":1076771,"sha256":"b2a35fcce6db89f81cdf5931047f062b460c4bcfeb66dd777001c7d03a994ac9","contentSha256":"d9130e87d2b73058aaa4d369377587044117dfbda529666d52ef6b541c3f4dbd"},"ru":{"file":"18-ru.json","id":"text-44ce33e797962b2f5ed3d98e1b80f2c8830ba3149017eaa8303a52e4a990086e","language":"ru","title":"Собор Парижской Богоматери","author":"Виктор Гюго","characters":961479,"sha256":"44ce33e797962b2f5ed3d98e1b80f2c8830ba3149017eaa8303a52e4a990086e","contentSha256":"1cf6ce16b57a893085638921ba7c33aa8cee91bcec6cd1ffac97c6b8199d1cbf"}}}}}
+{
+  "version": 2,
+  "defaultLanguage": "ru",
+  "books": {
+    "0": {
+      "editions": {
+        "ru": {
+          "file": "0-ru.json",
+          "id": "text-ac8cd0ec037352242c69d14e30e93a1721408b48b9f922a31c9ff62bc714b0c0",
+          "language": "ru",
+          "title": "Служба доставки книг",
+          "author": "Карстен Хенн",
+          "characters": 280948,
+          "sha256": "ac8cd0ec037352242c69d14e30e93a1721408b48b9f922a31c9ff62bc714b0c0",
+          "contentSha256": "9d70fe249415c711ff49b7421d51b8c7eb4addadff60f867cb78542e51e9c6a5"
+        }
+      }
+    },
+    "1": {
+      "editions": {
+        "ru": {
+          "file": "1-ru.json",
+          "id": "text-33487edc167798f9cfae74d81e7d4d3e2fbac8859b2bc86865601e5ab8784f44",
+          "language": "ru",
+          "title": "Верные враги",
+          "author": "Ольга Громыко",
+          "characters": 889067,
+          "sha256": "33487edc167798f9cfae74d81e7d4d3e2fbac8859b2bc86865601e5ab8784f44",
+          "contentSha256": "66c542499c7856741aa876c24940b216c0f26e599a31b5d78cc50f9a1387b5ff"
+        }
+      }
+    },
+    "4": {
+      "editions": {
+        "ru": {
+          "file": "4-ru.json",
+          "id": "text-48805e9a365e69f674c64d2b54cedbe42984a183b9ae61de28868e16e31dc067",
+          "language": "ru",
+          "title": "Крёстный отец",
+          "author": "Марио Пьюзо",
+          "characters": 979383,
+          "sha256": "48805e9a365e69f674c64d2b54cedbe42984a183b9ae61de28868e16e31dc067",
+          "contentSha256": "ec3597e651017b7c0f9996ec7886676f803b71696ae7284f4a2a7a48eaa52026"
+        }
+      }
+    },
+    "5": {
+      "editions": {
+        "ru": {
+          "file": "5-ru.json",
+          "id": "text-6bfec3794ed181b0e4c5d6ff260b0885371a7badcbb5dc5c1175113fedae1b7d",
+          "language": "ru",
+          "title": "Рассказчица",
+          "author": "Джоди Пиколт",
+          "characters": 841469,
+          "sha256": "6bfec3794ed181b0e4c5d6ff260b0885371a7badcbb5dc5c1175113fedae1b7d",
+          "contentSha256": "9f14e2a2f1d3db37ee9426fd4ba4a2703f876e14d5e0028c31c6030c0125c2d2"
+        }
+      }
+    },
+    "6": {
+      "editions": {
+        "en": {
+          "file": "6-en.json",
+          "id": "text-b41c24275b4626703f733449fdb62ad3b3f292af1a770bcfab2336113a215f38",
+          "language": "en",
+          "title": "Жерминаль",
+          "author": "Эмиль Золя",
+          "characters": 1019380,
+          "sha256": "b41c24275b4626703f733449fdb62ad3b3f292af1a770bcfab2336113a215f38",
+          "contentSha256": "322c2bcc60b81a64cca1f0fad768c062a4782d2ca5418d1d49c9b19af471be65"
+        },
+        "ru": {
+          "file": "6-ru.json",
+          "id": "text-a4d717b84b655d556fab34888b5cbe52e9604f828cbf84ac09cd25d4dd58f88c",
+          "language": "ru",
+          "title": "Жерминаль",
+          "author": "Эмиль Золя",
+          "characters": 991223,
+          "sha256": "a4d717b84b655d556fab34888b5cbe52e9604f828cbf84ac09cd25d4dd58f88c",
+          "contentSha256": "4a91c8f41d76374e3fcd3b5025b7a4f1af9edf593003135be02d117f62200f50"
+        }
+      }
+    },
+    "7": {
+      "editions": {
+        "ru": {
+          "file": "7-ru.json",
+          "id": "text-df2d695d75441ca87f396a2b0cad2872028a3295f4cf279b43666a11d3dc6667",
+          "language": "ru",
+          "title": "Солярис",
+          "author": "Станислав Лем",
+          "characters": 358445,
+          "sha256": "df2d695d75441ca87f396a2b0cad2872028a3295f4cf279b43666a11d3dc6667",
+          "contentSha256": "be7dec6c597fb0a60cd994ca6a44cff87ab96824a5035ba3e907324bf626d73e"
+        }
+      }
+    },
+    "8": {
+      "editions": {
+        "ru": {
+          "file": "8-ru.json",
+          "id": "text-9c2e9e534ccb00055689386a7dec6c32d723cc141827b5ede871aee5ec5fa9b4",
+          "language": "ru",
+          "title": "Велнесс",
+          "author": "Нейтан Хилл",
+          "characters": 1152658,
+          "sha256": "9c2e9e534ccb00055689386a7dec6c32d723cc141827b5ede871aee5ec5fa9b4",
+          "contentSha256": "b76eab32affceede8ec98015ca541999f6616172a24106f557902fde59bb54fa"
+        }
+      }
+    },
+    "9": {
+      "editions": {
+        "ru": {
+          "file": "9-ru.json",
+          "id": "text-286dd5a54959a0e236bb9bbf1164c288e1ab45e39e3cd9972913ab3325d9319c",
+          "language": "ru",
+          "title": "Сирены Титана",
+          "author": "Курт Воннегут",
+          "characters": 449430,
+          "sha256": "286dd5a54959a0e236bb9bbf1164c288e1ab45e39e3cd9972913ab3325d9319c",
+          "contentSha256": "582c832c7b071a30e6f261f7991760a5138ab63d044a4d3e976c88576c0fa67c"
+        }
+      }
+    },
+    "10": {
+      "editions": {
+        "en": {
+          "file": "10-en.json",
+          "id": "text-d751430f5646064146053fbf6f0e9281dd82715165380132ab29e386a3a9fb15",
+          "language": "en",
+          "title": "Жёлтые обои. Женландия",
+          "author": "Шарлотта Перкинс Гилман",
+          "characters": 365733,
+          "sha256": "d751430f5646064146053fbf6f0e9281dd82715165380132ab29e386a3a9fb15",
+          "contentSha256": "32d795d994e3d7fc6a71fe51edd059385bfc817d7fbcb4ee64435ace0bbb5803"
+        },
+        "ru": {
+          "file": "10-ru.json",
+          "id": "text-aaaf42dff2f006180505897d41c4f5f611885d1a5d61e710f571b914ddb4fa4f",
+          "language": "ru",
+          "title": "Жёлтые обои. Женландия",
+          "author": "Шарлотта Перкинс Гилман",
+          "characters": 352588,
+          "sha256": "aaaf42dff2f006180505897d41c4f5f611885d1a5d61e710f571b914ddb4fa4f",
+          "contentSha256": "49564feaeaa0bc09f005b40a44ea5ffef43f693b0092b0f6bea8eadcc7fad0a6"
+        }
+      }
+    },
+    "11": {
+      "editions": {
+        "ru": {
+          "file": "11-ru.json",
+          "id": "text-d8a124a6a39f887a657052214fdbf0019ea602245b6fefb2b7bb6cd3596c6538",
+          "language": "ru",
+          "title": "Невидимые женщины",
+          "author": "Кэролайн Криадо Перес",
+          "characters": 869127,
+          "sha256": "d8a124a6a39f887a657052214fdbf0019ea602245b6fefb2b7bb6cd3596c6538",
+          "contentSha256": "2b14e7bfc808b2b706d68c02e3dc07c11b48e36f2cf54030b906b5a261bbdca4"
+        }
+      }
+    },
+    "12": {
+      "editions": {
+        "ru": {
+          "file": "12-ru.json",
+          "id": "text-f673ec59b56718c236f6a18cc27b8914926d4c96b461a0312abdb75d91251be6",
+          "language": "ru",
+          "title": "Плохие девчонки Древней Греции",
+          "author": "Лиззи Тиффин",
+          "characters": 393249,
+          "sha256": "f673ec59b56718c236f6a18cc27b8914926d4c96b461a0312abdb75d91251be6",
+          "contentSha256": "9e40f11dc123c468cc8f11ce5468dde6b2d743810ee92eb663411b371b753053"
+        }
+      }
+    },
+    "13": {
+      "editions": {
+        "ru": {
+          "file": "13-ru.json",
+          "id": "text-1326e2b03443d1aa845fa431475f002ae35d72945e8570397ee4ab724504b991",
+          "language": "ru",
+          "title": "Тоже Эйнштейн",
+          "author": "Мари Бенедикт",
+          "characters": 458562,
+          "sha256": "1326e2b03443d1aa845fa431475f002ae35d72945e8570397ee4ab724504b991",
+          "contentSha256": "00865396e4a4f55cd2e4031154238c88f58a67ba52efaddcdd33a6ca156903f8"
+        }
+      }
+    },
+    "14": {
+      "editions": {
+        "ru": {
+          "file": "14-ru.json",
+          "id": "text-792d655bdefd1a94ac2a7285b15161b88b6d46ec2899b4e407f6dcdc1b8d34fd",
+          "language": "ru",
+          "title": "Жена башмачника",
+          "author": "Адриана Трижиани",
+          "characters": 849546,
+          "sha256": "792d655bdefd1a94ac2a7285b15161b88b6d46ec2899b4e407f6dcdc1b8d34fd",
+          "contentSha256": "48eb46bf1f7113b0780d6bec732ea58f74324200eec92343991af38dddb7c1ff"
+        }
+      }
+    },
+    "15": {
+      "editions": {
+        "ru": {
+          "file": "15-ru.json",
+          "id": "text-7ccacdf02ef0bf3b07829465234437fe02d97df9633056be8ffbff4cdbb5ea67",
+          "language": "ru",
+          "title": "Три любви",
+          "author": "Арчибальд Кронин",
+          "characters": 1088015,
+          "sha256": "7ccacdf02ef0bf3b07829465234437fe02d97df9633056be8ffbff4cdbb5ea67",
+          "contentSha256": "98f77ebf3a523b3b99a6ca46401be8af5d79b0cd1d391ce15d9a0f9a2799200a"
+        }
+      }
+    },
+    "16": {
+      "editions": {
+        "ru": {
+          "file": "16-ru.json",
+          "id": "text-79dc539df17909dd1a92456bd51c1efa4a9c726d697c85934290abc2a9c755c8",
+          "language": "ru",
+          "title": "К востоку от Эдема",
+          "author": "Джон Стейнбек",
+          "characters": 1266310,
+          "sha256": "79dc539df17909dd1a92456bd51c1efa4a9c726d697c85934290abc2a9c755c8",
+          "contentSha256": "80f30c108c623fd9baecee4f67b5289194d6ed3d4aa34aadea07ab3a5848b405"
+        }
+      }
+    },
+    "17": {
+      "editions": {
+        "ru": {
+          "file": "17-ru.json",
+          "id": "text-9f585ebcdfb6f62ba085bef60aba9d14efa306eea1f9c7ef11acdeee55e5cde7",
+          "language": "ru",
+          "title": "Долорес Клейборн",
+          "author": "Стивен Кинг",
+          "characters": 465115,
+          "sha256": "9f585ebcdfb6f62ba085bef60aba9d14efa306eea1f9c7ef11acdeee55e5cde7",
+          "contentSha256": "a0729fd5fc93b273e3b6cd09dce9743bf081780a4138fe6cf9a25f294bbcf67b"
+        }
+      }
+    },
+    "18": {
+      "editions": {
+        "en": {
+          "file": "18-en.json",
+          "id": "text-b2a35fcce6db89f81cdf5931047f062b460c4bcfeb66dd777001c7d03a994ac9",
+          "language": "en",
+          "title": "Собор Парижской Богоматери",
+          "author": "Виктор Гюго",
+          "characters": 1076771,
+          "sha256": "b2a35fcce6db89f81cdf5931047f062b460c4bcfeb66dd777001c7d03a994ac9",
+          "contentSha256": "d9130e87d2b73058aaa4d369377587044117dfbda529666d52ef6b541c3f4dbd"
+        },
+        "ru": {
+          "file": "18-ru.json",
+          "id": "text-31243a6e414625f18fc258c9a0560c1017b98f6650209486137392b672710c87",
+          "language": "ru",
+          "title": "Собор Парижской Богоматери",
+          "author": "Виктор Гюго",
+          "characters": 984315,
+          "sha256": "31243a6e414625f18fc258c9a0560c1017b98f6650209486137392b672710c87",
+          "contentSha256": "6113b648698bdc6d4a903096ee2fd33e043a7260a5a6c07f9dde890ffc35449d"
+        }
+      }
+    },
+    "19": {
+      "editions": {
+        "ru": {
+          "file": "19-ru.json",
+          "id": "text-0be8c48d4d7b5582a1cb232661e316bbb494925b64cf87e0b6afb1ed03b26c0c",
+          "language": "ru",
+          "title": "Медвежий угол",
+          "author": "Фредрик Бакман",
+          "characters": 663593,
+          "sha256": "0be8c48d4d7b5582a1cb232661e316bbb494925b64cf87e0b6afb1ed03b26c0c",
+          "contentSha256": "a2a08f26f9bd0b684cdd985c733eda222e6abb2ec7a615d41292172f8f4857ac"
+        }
+      }
+    },
+    "20": {
+      "editions": {
+        "ru": {
+          "file": "20-ru.json",
+          "id": "text-6f5490d4ba451dd439b0dceea289ecab8a70acad8fa5dfda5323f005fd6ab095",
+          "language": "ru",
+          "title": "Фарфор",
+          "author": "Юрий Каракур",
+          "characters": 576886,
+          "sha256": "6f5490d4ba451dd439b0dceea289ecab8a70acad8fa5dfda5323f005fd6ab095",
+          "contentSha256": "bd3bd77a0d5ccaa3c2f76dabfcdf7963214d46812b8c17c756fca4d4506be60b"
+        }
+      }
+    },
+    "21": {
+      "editions": {
+        "ru": {
+          "file": "21-ru.json",
+          "id": "text-975126b180e435eb8d462a78637ff4c8d5eac9f954b501a42976912095574816",
+          "language": "ru",
+          "title": "Театр",
+          "author": "Сомерсет Моэм",
+          "characters": 443876,
+          "sha256": "975126b180e435eb8d462a78637ff4c8d5eac9f954b501a42976912095574816",
+          "contentSha256": "8690a89523f5eaf5a224ba6264f8183d1733dbc03a96d2a4a646f1beb3d623c7"
+        }
+      }
+    },
+    "22": {
+      "editions": {
+        "ru": {
+          "file": "22-ru.json",
+          "id": "text-081b5ea415422086b48027ac3cac7afc2a4634caa7fcff436b77057200279e4a",
+          "language": "ru",
+          "title": "Соловей",
+          "author": "Кристин Ханна",
+          "characters": 720330,
+          "sha256": "081b5ea415422086b48027ac3cac7afc2a4634caa7fcff436b77057200279e4a",
+          "contentSha256": "fed51093329caad6c0ff74528c551072aa3d6d42b298ff2c0a47c4d9d7a6eeb6"
+        }
+      }
+    },
+    "23": {
+      "editions": {
+        "ru": {
+          "file": "23-ru.json",
+          "id": "text-d7c0bcf9650716165bca28227c161935e0bdb5d938bc1493d79a890926f0d139",
+          "language": "ru",
+          "title": "О дивный новый мир",
+          "author": "Олдос Хаксли",
+          "characters": 382255,
+          "sha256": "d7c0bcf9650716165bca28227c161935e0bdb5d938bc1493d79a890926f0d139",
+          "contentSha256": "2d57b26ff6f9c619324f37d5239bedad2b4a51d2edd785fe277240f6c4981d3c"
+        }
+      }
+    }
+  }
+}

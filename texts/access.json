@@ -5,14 +5,6 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/karsten-henn/sluzhba-dostavki-knig-67922535/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/karsten-henn/sluzhba-dostavki-knig-67922535/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
         "audio": {
           "url": "https://www.litres.ru/audiobook/karsten-henn/sluzhba-dostavki-knig-67932126/",
           "label": "Аудиокнига на Литрес"
@@ -24,14 +16,6 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/olga-gromyko/vernye-vragi-127964/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/olga-gromyko/vernye-vragi-127964/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
         "audio": {
           "url": "https://www.litres.ru/audiobook/olga-gromyko/vernye-vragi-34332536/",
           "label": "Аудиокнига на Литрес"
@@ -81,14 +65,6 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/mario-puzo/krestnyy-otec-127231/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/mario-puzo/krestnyy-otec-127231/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
         "audio": {
           "url": "https://www.litres.ru/audiobook/mario-puzo/krestnyy-otec-68984706/",
           "label": "Аудиокнига на Литрес"
@@ -100,11 +76,6 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/dzhodi-pikolt/rasskazchica-67322810/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": null,
         "audio": {
           "url": "https://www.litres.ru/audiobook/dzhodi-pikolt/rasskazchica-68974077/",
           "label": "Аудиокнига на Литрес"
@@ -116,14 +87,6 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/emil-zolya/zherminal-7254370/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/emil-zolya/zherminal-7254370/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
         "audio": {
           "url": "https://www.litres.ru/audiobook/emil-zolya/zherminal-8548457/",
           "label": "Аудиокнига на Литрес"
@@ -135,14 +98,6 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/stanislav-lem/solyaris-131925/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/stanislav-lem/solyaris-131925/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
         "audio": {
           "url": "https://www.litres.ru/audiobook/stanislav-lem/solyaris-28740645/",
           "label": "Аудиокнига на Литрес"
@@ -154,14 +109,6 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/neytan-hill/velness-71552614/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/neytan-hill/velness-71552614/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
         "audio": {
           "url": "https://www.litres.ru/audiobook/neytan-hill/velness-71575420/",
           "label": "Аудиокнига на Литрес"
@@ -173,14 +120,6 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/kurt-vonnegut/sireny-titana-128906/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/kurt-vonnegut/sireny-titana-128906/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
         "audio": {
           "url": "https://www.litres.ru/audiobook/kurt-vonnegut/sireny-titana-66557846/",
           "label": "Аудиокнига на Литрес"
@@ -192,14 +131,6 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/sharlotta-perkins-gilman/zheltye-oboi-zhenlandiya-72783508/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/sharlotta-perkins-gilman/zheltye-oboi-zhenlandiya-72783508/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
         "audio": {
           "url": "https://www.litres.ru/audiobook/sharlotta-perkins-gilman/zheltye-oboi-zhenlandiya-72739372/",
           "label": "Аудиокнига на Литрес"
@@ -211,14 +142,6 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/kerolayn-kriado-pere/nevidimye-zhenschiny-pochemu-my-zhivem-v-mire-udobnom-57362071/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/kerolayn-kriado-pere/nevidimye-zhenschiny-pochemu-my-zhivem-v-mire-udobnom-57362071/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
         "audio": {
           "url": "https://www.litres.ru/audiobook/kerolayn-kriado-pere/nevidimye-zhenschiny-pochemu-my-zhivem-v-mire-udobnom-63864452/",
           "label": "Аудиокнига на Литрес"
@@ -230,14 +153,6 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/lizzi-tiffin/plohie-devchonki-drevney-grecii-neveroyatnye-istorii-neistovy-71807869/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/lizzi-tiffin/plohie-devchonki-drevney-grecii-neveroyatnye-istorii-neistovy-71807869/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
         "audio": {
           "url": "https://www.litres.ru/audiobook/lizzi-tiffin/plohie-devchonki-drevney-grecii-neveroyatnye-istorii-neistovy-71864797/",
           "label": "Аудиокнига на Литрес"
@@ -249,14 +164,6 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/mari-benedikt/tozhe-eynshteyn-72172711/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/mari-benedikt/tozhe-eynshteyn-72172711/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
         "audio": {
           "url": "https://www.litres.ru/audiobook/mari-benedikt/tozhe-eynshteyn-72206842/",
           "label": "Аудиокнига на Литрес"
@@ -268,14 +175,6 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/adriana-trizhiani/zhena-bashmachnika-12846027/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/adriana-trizhiani/zhena-bashmachnika-12846027/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
         "audio": {
           "url": "https://www.litres.ru/audiobook/adriana-trizhiani/zhena-bashmachnika-65497092/",
           "label": "Аудиокнига на Литрес"
@@ -287,14 +186,6 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/archibald-kronin/tri-lubvi-41369418/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/archibald-kronin/tri-lubvi-41369418/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
         "audio": {
           "url": "https://www.litres.ru/audiobook/archibald-kronin/tri-lubvi-74227051/",
           "label": "Аудиокнига на Литрес"
@@ -306,11 +197,6 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/dzhon-steynbek/k-vostoku-ot-edema-128071/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": null,
         "audio": {
           "url": "https://www.litres.ru/audiobook/dzhon-steynbek/k-vostoku-ot-edema-63078706/",
           "label": "Аудиокнига на Литрес"
@@ -322,14 +208,6 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/stiven-king/dolores-kleyborn-122360/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/stiven-king/dolores-kleyborn-122360/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
         "audio": {
           "url": "https://www.litres.ru/audiobook/stiven-king/dolores-kleyborn-65778277/",
           "label": "Аудиокнига на Литрес"
@@ -341,92 +219,11 @@
       "ru": {
         "provider": "Литрес",
         "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/viktor-mari-gugo/sobor-parizhskoy-bogomateri-74418026/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/viktor-mari-gugo/sobor-parizhskoy-bogomateri-74418026/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
         "audio": {
           "url": "https://www.litres.ru/audiobook/viktor-mari-gugo/sobor-parizhskoy-bogomateri-74692221/",
           "label": "Аудиокнига на Литрес"
         },
         "checkedAt": "2026-12-17T02:20:02Z"
-      }
-    },
-    "20": {
-      "ru": {
-        "provider": "Литрес",
-        "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/uriy-karakur/farfor-63620376/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/uriy-karakur/farfor-63620376/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
-        "audio": {
-          "url": "https://www.litres.ru/audiobook/uriy-karakur/farfor-63764551/",
-          "label": "Аудиокнига на Литрес"
-        },
-        "checkedAt": "2026-12-17T02:20:02Z"
-      }
-    },
-    "21": {
-      "ru": {
-        "provider": "Литрес",
-        "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/uilyam-somerset-moem/teatr-129430/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/uilyam-somerset-moem/teatr-129430/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
-        "audio": {
-          "url": "https://www.litres.ru/audiobook/uilyam-somerset-moem/teatr-v-ispolnenii-ulii-rutberg-26915046/",
-          "label": "Аудиокнига на Литрес"
-        },
-        "checkedAt": "2026-12-17T02:20:02Z"
-      }
-    },
-    "22": {
-      "ru": {
-        "provider": "Литрес",
-        "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/kristin-hanna/solovey-21627156/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": {
-          "url": "https://www.litres.ru/book/kristin-hanna/solovey-21627156/chitat-onlayn/",
-          "label": "Читать фрагмент на Литрес"
-        },
-        "audio": {
-          "url": "https://www.litres.ru/audiobook/kristin-hanna/solovey-23219894/",
-          "label": "Аудиокнига на Литрес"
-        },
-        "checkedAt": "2026-12-17T02:20:03Z"
-      }
-    },
-    "23": {
-      "ru": {
-        "provider": "Литрес",
-        "language": "ru",
-        "text": {
-          "url": "https://www.litres.ru/book/oldos-leonard-haksli/o-divnyy-novyy-mir-14332383/",
-          "label": "Страница книги на Литрес"
-        },
-        "sample": null,
-        "audio": {
-          "url": "https://www.litres.ru/audiobook/oldos-leonard-haksli/o-divnyy-novyy-mir-57007711/",
-          "label": "Аудиокнига на Литрес"
-        },
-        "checkedAt": "2026-12-17T02:20:03Z"
       }
     },
     "19": {
@@ -445,6 +242,50 @@
           "label": "Аудиокнига · English"
         },
         "checkedAt": "2026-12-17T02:31:24.826839+00:00"
+      }
+    },
+    "20": {
+      "ru": {
+        "provider": "Литрес",
+        "language": "ru",
+        "audio": {
+          "url": "https://www.litres.ru/audiobook/uriy-karakur/farfor-63764551/",
+          "label": "Аудиокнига на Литрес"
+        },
+        "checkedAt": "2026-12-17T02:20:02Z"
+      }
+    },
+    "21": {
+      "ru": {
+        "provider": "Литрес",
+        "language": "ru",
+        "audio": {
+          "url": "https://www.litres.ru/audiobook/uilyam-somerset-moem/teatr-v-ispolnenii-ulii-rutberg-26915046/",
+          "label": "Аудиокнига на Литрес"
+        },
+        "checkedAt": "2026-12-17T02:20:02Z"
+      }
+    },
+    "22": {
+      "ru": {
+        "provider": "Литрес",
+        "language": "ru",
+        "audio": {
+          "url": "https://www.litres.ru/audiobook/kristin-hanna/solovey-23219894/",
+          "label": "Аудиокнига на Литрес"
+        },
+        "checkedAt": "2026-12-17T02:20:03Z"
+      }
+    },
+    "23": {
+      "ru": {
+        "provider": "Литрес",
+        "language": "ru",
+        "audio": {
+          "url": "https://www.litres.ru/audiobook/oldos-leonard-haksli/o-divnyy-novyy-mir-57007711/",
+          "label": "Аудиокнига на Литрес"
+        },
+        "checkedAt": "2026-12-17T02:20:03Z"
       }
     }
   }

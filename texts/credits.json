@@ -1,6 +1,96 @@
 {
   "version": 2,
   "books": {
+    "0": {
+      "editions": {
+        "ru": {
+          "bookId": 0,
+          "title": "Служба доставки книг",
+          "author": "Карстен Хенн",
+          "language": "ru",
+          "preparedFile": "1. служба доставки книг.docx",
+          "sha256": "ac8cd0ec037352242c69d14e30e93a1721408b48b9f922a31c9ff62bc714b0c0",
+          "sourceAttribution": "Текст извлечён из файла, предоставленного владельцем Shelfcare; абзацы и заголовки сохранены.",
+          "completeness": {
+            "readerHeadings": 8,
+            "characters": 280948,
+            "allExtractedParagraphsPreserved": true,
+            "embeddedCoverImageExcluded": false
+          }
+        }
+      }
+    },
+    "1": {
+      "editions": {
+        "ru": {
+          "bookId": 1,
+          "title": "Верные враги",
+          "author": "Ольга Громыко",
+          "language": "ru",
+          "preparedFile": "2. Громыко О. Верные враги.fb2.xml",
+          "sha256": "33487edc167798f9cfae74d81e7d4d3e2fbac8859b2bc86865601e5ab8784f44",
+          "sourceAttribution": "Текст извлечён из файла, предоставленного владельцем Shelfcare; абзацы и заголовки сохранены.",
+          "completeness": {
+            "readerHeadings": 20,
+            "characters": 889067,
+            "allExtractedParagraphsPreserved": true,
+            "embeddedCoverImageExcluded": true
+          }
+        }
+      }
+    },
+    "4": {
+      "editions": {
+        "ru": {
+          "bookId": 4,
+          "title": "Крёстный отец",
+          "author": "Марио Пьюзо",
+          "language": "ru",
+          "preparedFile": "крестный_отец.epub",
+          "sha256": "48805e9a365e69f674c64d2b54cedbe42984a183b9ae61de28868e16e31dc067",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 43,
+            "textDocumentsIncluded": 42,
+            "readerHeadings": 42,
+            "characters": 979383,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
+          }
+        }
+      }
+    },
+    "5": {
+      "editions": {
+        "ru": {
+          "bookId": 5,
+          "title": "Рассказчица",
+          "author": "Джоди Пиколт",
+          "language": "ru",
+          "preparedFile": "рассказчица.epub",
+          "sha256": "6bfec3794ed181b0e4c5d6ff260b0885371a7badcbb5dc5c1175113fedae1b7d",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 28,
+            "textDocumentsIncluded": 27,
+            "readerHeadings": 23,
+            "characters": 841469,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
+          }
+        }
+      }
+    },
     "6": {
       "editions": {
         "ru": {
@@ -8,59 +98,21 @@
           "title": "Жерминаль",
           "author": "Эмиль Золя",
           "language": "ru",
-          "translation": {
-            "name": "С. Н. Бажина",
-            "firstPublished": 1897,
-            "orthography": "pre-reform Russian"
+          "preparedFile": "жерминаль.epub",
+          "sha256": "a4d717b84b655d556fab34888b5cbe52e9604f828cbf84ac09cd25d4dd58f88c",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
           },
-          "edition": "Собрание сочинений Эмиля Зола, том XVI. Жерминаль. Санкт-Петербург, Типография братьев Пантелеевых, 1897.",
-          "sourceUrl": "https://ru.wikisource.org/wiki/Жерминаль_(Золя)/Версия_2/ДО",
-          "sourceRevision": 5769550,
-          "sourcePermanentUrl": "https://ru.wikisource.org/w/index.php?title=Жерминаль_(Золя)/Версия_2/ДО&oldid=5769550",
-          "sourceAttribution": "Wikisource contributors; source page identifies the 1897 Russian translation and marks it PD-RusEmpire / public domain in the United States as published before 1931.",
-          "rights": {
-            "original": "public domain (Émile Zola, 1840–1902; original published 1885)",
-            "translation": "public domain; Russian translation first published 1897, explicit PD-RusEmpire/public-domain-USA notice on source page",
-            "transcriptionLicense": "CC BY-SA 4.0 where applicable",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
-          },
-          "preparedFile": "6.fb2",
-          "sha256": "e9e8d6bc6e39acd4ae7e96ffcbf94c67b0880ceadf7ac7b29af7a3a247a5969f",
-          "sourceHtmlFile": "6-source.html",
-          "sourceHtmlSha256": "803bb31308f3245b055fde596a5469c29c6ae4dd3440e031d484ebae5ed14824",
           "completeness": {
-            "parts": 7,
-            "chapters": 40,
-            "chapterCountsPerPart": [
-              6,
-              5,
-              5,
-              7,
-              6,
-              5,
-              6
-            ],
-            "sourceParagraphCount": 3075,
-            "extractedParagraphCount": 3075,
-            "allSourceParagraphsPreservedExactlyAfterWhitespaceNormalization": true,
-            "translatorNotes": 1,
-            "firstParagraph": "Беззвѣздной темной ночью одинокій путникъ шелъ по большой дорогѣ изъ Маршьена въ Монсу. Эти два города отстоятъ не болѣе какъ на десять километровъ другъ отъ друга, если идти прямо черезъ свекловичныя поля. Темнота была такъ велика, что путникъ не могъ даже различать почву подъ своими ногами, и только по свободно разгуливающему ледяному мартовскому вѣтру можно было догадываться, что дорога идетъ по гладкой, совершенно открытой мѣстности. Ни одного дерева не росло по сторонамъ этой дороги, и она, прямая и правильная, казалась какой-то безконечной плотиной среди окружавшаго мрака.",
-            "lastParagraph": "А подъ его ногами все раздавались непрерывные, глубокіе удары кирки. Товарищи работали тамъ и словно напоминали ему о себѣ съ каждымъ его шагомъ впередъ. Не Магё ли вертитъ свое колесо тутъ, подъ этимъ свекловичнымъ полемъ, вертитъ, согнувъ спину, съ трудомъ переводя дыханіе, со свистомъ вылетающее изъ ея измученной груди и смѣшивающееся съ шумомъ вентилатора?.. Налѣво, направо, вблизи и вдали, подъ хлѣбными полями, подъ изгородями и молодыми деревьями, вездѣ, въ глубинѣ земли, онъ какъ будто чувствовалъ присутствіе другихъ товарищей и узнавалъ ихъ. Апрѣльское солнце блестѣло теперь на небѣ во всемъ своемъ блескѣ, согрѣвая землю. Изъ плодоносныхъ нѣдръ ея била ключемъ жизнь: почки лопались и превращались въ зеленые листья, поля словно вздрагивали отъ поднимавшихся на нихъ травъ. Повсюду зерна назрѣвали, пускали ростки, и тѣ пробивались вверхъ, къ теплу и свѣту.",
-            "endMarker": "Конецъ.",
-            "basis": "All seven parts and all forty numbered chapters match the 1885 French edition table of contents: https://fr.wikisource.org/wiki/Germinal . The complete 1897 translation edition is preserved; no modernized rewriting."
-          },
-          "readingVersion": {
-            "orthography": "Historical Cyrillic letters modernized; terminal hard signs removed. No lexical rewriting.",
-            "id": "text-a5f4c33d4b628b1a61efa2bb60a71cbc3e43c21fa6c0015543f2188b8f0d1920-ru-modern",
-            "characters": 1052689,
-            "contentSha256": "a5f4c33d4b628b1a61efa2bb60a71cbc3e43c21fa6c0015543f2188b8f0d1920",
-            "originalFile": "6.json",
-            "originalId": "text-e9e8d6bc6e39acd4ae7e96ffcbf94c67b0880ceadf7ac7b29af7a3a247a5969f",
-            "originalCharacters": 1096240,
-            "originalContentSha256": "ce93a0aafe6e99fdc4c6e704b51d42ce700091f1daa9949133ca588d828e8b51",
-            "terminalHardSignsRemoved": 43551,
-            "allChapterOffsetsRebuilt": true,
-            "modernizationDeclaredInReaderEdition": true
+            "spineDocuments": 28,
+            "textDocumentsIncluded": 27,
+            "readerHeadings": 10,
+            "characters": 991223,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
           }
         },
         "en": {
@@ -89,137 +141,80 @@
         }
       }
     },
-    "18": {
+    "7": {
       "editions": {
         "ru": {
-          "bookId": 18,
-          "title": "Собор Парижской Богоматери",
-          "author": "Виктор Гюго",
+          "bookId": 7,
+          "title": "Солярис",
+          "author": "Станислав Лем",
           "language": "ru",
-          "translation": "Перевод под редакцией К. Г. Локса (1928); individual translator is not identified by the source",
-          "firstTranslationPublication": 1928,
-          "sourceURL": "https://ru.wikisource.org/wiki/%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%9F%D0%B0%D1%80%D0%B8%D0%B6%D1%81%D0%BA%D0%BE%D0%B9_%D0%91%D0%BE%D0%B3%D0%BE%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8_%28%D0%93%D1%8E%D0%B3%D0%BE%3B_%D0%9B%D0%BE%D0%BA%D1%81%29",
-          "permanentURL": "https://ru.wikisource.org/w/index.php?title=%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%9F%D0%B0%D1%80%D0%B8%D0%B6%D1%81%D0%BA%D0%BE%D0%B9_%D0%91%D0%BE%D0%B3%D0%BE%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8_%28%D0%93%D1%8E%D0%B3%D0%BE%3B_%D0%9B%D0%BE%D0%BA%D1%81%29&oldid=5843399",
-          "revisionId": 5843399,
-          "sourceEdition": "Гюго В. Собор Парижской Богоматери. М.: Мир книги, Литература, 2007. 480 с.; source identifies translation under K. Loks, 1928.",
-          "rights": {
-            "basis": "Russian translation identified as first published in 1928; public domain in the United States under the pre-1931 publication cutoff in 2026. Victor Hugo died in 1885.",
-            "sourceDeclaration": "Wikisource explicitly displays the PD-old-70 notice for both original and translation.",
-            "pageLicense": "Wikisource page metadata and contributions: Creative Commons Attribution-ShareAlike; preserve URL, attribution and notice.",
-            "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
+          "preparedFile": "солярис.epub",
+          "sha256": "df2d695d75441ca87f396a2b0cad2872028a3295f4cf279b43666a11d3dc6667",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
           },
-          "attribution": "Виктор Гюго, «Собор Парижской Богоматери»; перевод под редакцией Константина Локса (1928). Полный русский текст: Викитека, revision 5843399. Конвертация HTML в FB2; орфография и текст источника сохранены, пробелы нормализованы.",
           "completeness": {
-            "books": 11,
-            "chapters": 59,
-            "chaptersPerBook": [
-              6,
-              7,
-              2,
-              6,
-              2,
-              5,
-              8,
-              6,
-              6,
-              7,
-              4
-            ],
-            "prefaceIncluded": true,
-            "paragraphCount": 4204,
-            "allSourceParagraphsPreserved": true,
-            "sourceParagraphCharacters": 951158,
-            "firstParagraph": "Несколько лет тому назад, посещая, или, вернее, обследуя собор Парижской Богоматери, автор этой книги заметил в темном углу одной из башен вырезанное на стене слово:",
-            "lastParagraph": "Около двух или полутора лет спустя после событий, которыми закончился наш рассказ, когда в монфоконский склеп пришли разыскивать тело Оливье ле Дэна, повешенного за два дня перед тем и удостоенного Карлом VIII милости быть погребенным в лучшем обществе, на Сен-Лоранском кладбище, между отвратительными трупами были найдены два скелета, из которых один странным образом сжимал другой в своих объятиях. На одном из этих скелетов, женском, еще оставались лохмотья когда-то белого платья, а на шее было ожерелье из зерен какого-то растения с маленькой шелковой ладанкой, украшенной зелеными бусами, открытой и пустой. Эти предметы были так малоценны, что палач, вероятно, не пожелал взять их себе. Другой скелет, державший первый в объятиях, был скелет мужчины. Заметили, что его позвоночный столб был искривлен, голова вдвинута между лопаток и одна нога короче другой. Однако у него не было замечено никакого повреждения спинного хребта на затылке, из чего можно было заключить, что он не был повешен. Следовательно, человек этот пришел сюда и здесь умер. Когда его хотели отделить от того скелета, который он обнимал, — он рассыпался прахом.",
-            "chapterHeadings": [
-              "Книга первая. I. Большой зал",
-              "II. Пьер Гренгуар",
-              "III. Кардинал",
-              "IV. Метр Жак Коппеноль",
-              "V. Квазимодо",
-              "VI. Эсмеральда",
-              "Книга вторая. I. Сцилла и Харибда",
-              "II. Гревская площадь",
-              "III. Besos para colpes",
-              "IV. Неудобства, которым подвергаешься, преследуя вечером хорошенькую женщину",
-              "V. Продолжение неудач",
-              "VI. Разбитая кружка",
-              "VII. Свадебная ночь",
-              "Книга третья. I. Собор Богоматери",
-              "II. Парнас с птичьего полета",
-              "Книга четвертая. I. Добрые души",
-              "II. Клод Фролло",
-              "III. Immanis pecoris custos — immanior ipse",
-              "IV. Собака и ее господин",
-              "V. Продолжение о Клоде Фролло",
-              "VI. Нелюбовь народа",
-              "Книга пятая. I. Abbas beati Martini",
-              "II. Это убьет то",
-              "Книга шестая. I. Беспристрастный взгляд на старинную магистратуру",
-              "II. Крысиная нора",
-              "III. Рассказ о маисовой лепешке",
-              "IV. Слеза за каплю воды",
-              "V. Конец рассказа о лепешке",
-              "Книга седьмая I. Как опасно доверять свою тайну козе",
-              "II. Священник и философ не одно и то же",
-              "III. Колокола",
-              "IV. 'ANAГKH",
-              "V. Два человека в черном",
-              "VI. К каким последствиям могут привести несколько ругательств, громко произнесенных на улице",
-              "VII. Мрачный монах",
-              "VIII. Удобство окон, выходящих на реку",
-              "Книга восьмая I. Золотая монета, превратившаяся в сухой лист",
-              "II. Продолжение рассказа об экю, превратившемся в сухой лист",
-              "III. Конец экю, превратившегося в сухой лист",
-              "IV. Lasciate ogni speranza",
-              "V. Мать",
-              "VI. Три мужских сердца, созданные различно",
-              "Книга девятая I. Лихорадка",
-              "II. Горбатый, одноглазый, хромой",
-              "III. Глухой",
-              "IV. Песчаник и кристалл",
-              "V. Ключи от красной двери",
-              "VI. Продолжение рассказа о ключе от красной двери",
-              "Книга десятая I. У Гренгуара на Бернардинской улице появляется несколько блестящих идей",
-              "II. Становись бродягой!",
-              "III. Да здравствует веселье!",
-              "IV. Медвежья услуга",
-              "V. Молельня короля Людовика XI",
-              "VI. «Огонек горит»",
-              "VII. «Шатопер, выручай!»",
-              "Книга одиннадцатая I. Башмачок",
-              "II. La creatura bella bianco vestita",
-              "III. Женитьба Феба",
-              "IV. Женитьба Квазимодо"
-            ],
-            "sourceHTMLBytes": 2078332,
-            "sourceHTMLSHA256": "18542ddcad4c4cb4825c450652d2612f860bf0f62a51ae42a59cfe9f6b42c6c1",
-            "fb2Bytes": 1803585,
-            "fb2SHA256": "44ce33e797962b2f5ed3d98e1b80f2c8830ba3149017eaa8303a52e4a990086e"
+            "spineDocuments": 19,
+            "textDocumentsIncluded": 18,
+            "readerHeadings": 15,
+            "characters": 358445,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
           }
-        },
-        "en": {
-          "bookId": 18,
-          "language": "en",
-          "title": "Собор Парижской Богоматери",
-          "author": "Виктор Гюго",
-          "translator": "Isabel Florence Hapgood (1850–1928)",
-          "sourceUrl": "https://www.gutenberg.org/ebooks/2610",
-          "sourceDownloadUrl": "https://www.gutenberg.org/ebooks/2610.epub3.images",
-          "licenseUrl": "https://www.gutenberg.org/policy/license.html",
-          "sourceAttribution": "Виктор Гюго. Translated by Isabel Florence Hapgood (1850–1928). Project Gutenberg eBook 2610. All source text, publication notices and Project Gutenberg license retained. EPUB text extracted in full spine order; paragraph whitespace normalized.",
-          "rights": "Project Gutenberg catalogue explicitly identifies English language and public domain in the USA. Full source notices and license retained.",
-          "sourceSha256": "b2a35fcce6db89f81cdf5931047f062b460c4bcfeb66dd777001c7d03a994ac9",
-          "catalogueSha256": "2b68b03b21c39783ee886d2c9043f8164b6270076fc1d01dfc74e0dd9286cc66",
-          "contentSha256": "d9130e87d2b73058aaa4d369377587044117dfbda529666d52ef6b541c3f4dbd",
+        }
+      }
+    },
+    "8": {
+      "editions": {
+        "ru": {
+          "bookId": 8,
+          "title": "Велнесс",
+          "author": "Нейтан Хилл",
+          "language": "ru",
+          "preparedFile": "велнесс.epub",
+          "sha256": "9c2e9e534ccb00055689386a7dec6c32d723cc141827b5ede871aee5ec5fa9b4",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
           "completeness": {
-            "epubSpineDocuments": 68,
-            "everySpineDocumentExtracted": true,
-            "fullSourceExtractionAuditPassed": true,
-            "characters": 1076771,
-            "readerHeadings": 84,
-            "gutenbergLicenseAndNoticesIncluded": true,
-            "noTruncation": true
+            "spineDocuments": 59,
+            "textDocumentsIncluded": 58,
+            "readerHeadings": 15,
+            "characters": 1152658,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
+          }
+        }
+      }
+    },
+    "9": {
+      "editions": {
+        "ru": {
+          "bookId": 9,
+          "title": "Сирены Титана",
+          "author": "Курт Воннегут",
+          "language": "ru",
+          "preparedFile": "сирены_титана.epub",
+          "sha256": "286dd5a54959a0e236bb9bbf1164c288e1ab45e39e3cd9972913ab3325d9319c",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 22,
+            "textDocumentsIncluded": 21,
+            "readerHeadings": 14,
+            "characters": 449430,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
           }
         }
       }
@@ -269,6 +264,390 @@
             "readerHeadings": 25,
             "everySourceTextBlockPreservedExactly": true,
             "projectGutenbergNoticesAndLicensesIncluded": true
+          }
+        },
+        "ru": {
+          "bookId": 10,
+          "title": "Жёлтые обои. Женландия",
+          "author": "Шарлотта Перкинс Гилман",
+          "language": "ru",
+          "preparedFile": "желтые_обои_женландия.epub",
+          "sha256": "aaaf42dff2f006180505897d41c4f5f611885d1a5d61e710f571b914ddb4fa4f",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 19,
+            "textDocumentsIncluded": 18,
+            "readerHeadings": 16,
+            "characters": 352588,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
+          }
+        }
+      }
+    },
+    "11": {
+      "editions": {
+        "ru": {
+          "bookId": 11,
+          "title": "Невидимые женщины",
+          "author": "Кэролайн Криадо Перес",
+          "language": "ru",
+          "preparedFile": "невидимые_женщины_почему_мы_жив.epub",
+          "sha256": "d8a124a6a39f887a657052214fdbf0019ea602245b6fefb2b7bb6cd3596c6538",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 1442,
+            "textDocumentsIncluded": 1441,
+            "readerHeadings": 27,
+            "characters": 869127,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
+          }
+        }
+      }
+    },
+    "12": {
+      "editions": {
+        "ru": {
+          "bookId": 12,
+          "title": "Плохие девчонки Древней Греции",
+          "author": "Лиззи Тиффин",
+          "language": "ru",
+          "preparedFile": "плохие_девчонки_древней_греции.epub",
+          "sha256": "f673ec59b56718c236f6a18cc27b8914926d4c96b461a0312abdb75d91251be6",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 164,
+            "textDocumentsIncluded": 162,
+            "readerHeadings": 160,
+            "characters": 393249,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
+          }
+        }
+      }
+    },
+    "13": {
+      "editions": {
+        "ru": {
+          "bookId": 13,
+          "title": "Тоже Эйнштейн",
+          "author": "Мари Бенедикт",
+          "language": "ru",
+          "preparedFile": "тоже_эйнштейн.epub",
+          "sha256": "1326e2b03443d1aa845fa431475f002ae35d72945e8570397ee4ab724504b991",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 50,
+            "textDocumentsIncluded": 49,
+            "readerHeadings": 48,
+            "characters": 458562,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
+          }
+        }
+      }
+    },
+    "14": {
+      "editions": {
+        "ru": {
+          "bookId": 14,
+          "title": "Жена башмачника",
+          "author": "Адриана Трижиани",
+          "language": "ru",
+          "preparedFile": "жена_башмачника.epub",
+          "sha256": "792d655bdefd1a94ac2a7285b15161b88b6d46ec2899b4e407f6dcdc1b8d34fd",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 37,
+            "textDocumentsIncluded": 36,
+            "readerHeadings": 34,
+            "characters": 849546,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
+          }
+        }
+      }
+    },
+    "15": {
+      "editions": {
+        "ru": {
+          "bookId": 15,
+          "title": "Три любви",
+          "author": "Арчибальд Кронин",
+          "language": "ru",
+          "preparedFile": "три_любви.epub",
+          "sha256": "7ccacdf02ef0bf3b07829465234437fe02d97df9633056be8ffbff4cdbb5ea67",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 60,
+            "textDocumentsIncluded": 59,
+            "readerHeadings": 59,
+            "characters": 1088015,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
+          }
+        }
+      }
+    },
+    "16": {
+      "editions": {
+        "ru": {
+          "bookId": 16,
+          "title": "К востоку от Эдема",
+          "author": "Джон Стейнбек",
+          "language": "ru",
+          "preparedFile": "к_востоку_от_эдема.epub",
+          "sha256": "79dc539df17909dd1a92456bd51c1efa4a9c726d697c85934290abc2a9c755c8",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 59,
+            "textDocumentsIncluded": 58,
+            "readerHeadings": 61,
+            "characters": 1266310,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
+          }
+        }
+      }
+    },
+    "17": {
+      "editions": {
+        "ru": {
+          "bookId": 17,
+          "title": "Долорес Клейборн",
+          "author": "Стивен Кинг",
+          "language": "ru",
+          "preparedFile": "долорес_клейборн.epub",
+          "sha256": "9f585ebcdfb6f62ba085bef60aba9d14efa306eea1f9c7ef11acdeee55e5cde7",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 5,
+            "textDocumentsIncluded": 4,
+            "readerHeadings": 3,
+            "characters": 465115,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
+          }
+        }
+      }
+    },
+    "18": {
+      "editions": {
+        "ru": {
+          "bookId": 18,
+          "title": "Собор Парижской Богоматери",
+          "author": "Виктор Гюго",
+          "language": "ru",
+          "preparedFile": "собор_парижской_богоматери.epub",
+          "sha256": "31243a6e414625f18fc258c9a0560c1017b98f6650209486137392b672710c87",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 55,
+            "textDocumentsIncluded": 54,
+            "readerHeadings": 73,
+            "characters": 984315,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
+          }
+        },
+        "en": {
+          "bookId": 18,
+          "language": "en",
+          "title": "Собор Парижской Богоматери",
+          "author": "Виктор Гюго",
+          "translator": "Isabel Florence Hapgood (1850–1928)",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/2610",
+          "sourceDownloadUrl": "https://www.gutenberg.org/ebooks/2610.epub3.images",
+          "licenseUrl": "https://www.gutenberg.org/policy/license.html",
+          "sourceAttribution": "Виктор Гюго. Translated by Isabel Florence Hapgood (1850–1928). Project Gutenberg eBook 2610. All source text, publication notices and Project Gutenberg license retained. EPUB text extracted in full spine order; paragraph whitespace normalized.",
+          "rights": "Project Gutenberg catalogue explicitly identifies English language and public domain in the USA. Full source notices and license retained.",
+          "sourceSha256": "b2a35fcce6db89f81cdf5931047f062b460c4bcfeb66dd777001c7d03a994ac9",
+          "catalogueSha256": "2b68b03b21c39783ee886d2c9043f8164b6270076fc1d01dfc74e0dd9286cc66",
+          "contentSha256": "d9130e87d2b73058aaa4d369377587044117dfbda529666d52ef6b541c3f4dbd",
+          "completeness": {
+            "epubSpineDocuments": 68,
+            "everySpineDocumentExtracted": true,
+            "fullSourceExtractionAuditPassed": true,
+            "characters": 1076771,
+            "readerHeadings": 84,
+            "gutenbergLicenseAndNoticesIncluded": true,
+            "noTruncation": true
+          }
+        }
+      }
+    },
+    "19": {
+      "editions": {
+        "ru": {
+          "bookId": 19,
+          "title": "Медвежий угол",
+          "author": "Фредрик Бакман",
+          "language": "ru",
+          "preparedFile": "медвежий_угол.epub",
+          "sha256": "0be8c48d4d7b5582a1cb232661e316bbb494925b64cf87e0b6afb1ed03b26c0c",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 56,
+            "textDocumentsIncluded": 55,
+            "readerHeadings": 52,
+            "characters": 663593,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
+          }
+        }
+      }
+    },
+    "20": {
+      "editions": {
+        "ru": {
+          "bookId": 20,
+          "title": "Фарфор",
+          "author": "Юрий Каракур",
+          "language": "ru",
+          "preparedFile": "фарфор.epub",
+          "sha256": "6f5490d4ba451dd439b0dceea289ecab8a70acad8fa5dfda5323f005fd6ab095",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 32,
+            "textDocumentsIncluded": 31,
+            "readerHeadings": 44,
+            "characters": 576886,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
+          }
+        }
+      }
+    },
+    "21": {
+      "editions": {
+        "ru": {
+          "bookId": 21,
+          "title": "Театр",
+          "author": "Сомерсет Моэм",
+          "language": "ru",
+          "preparedFile": "театр.epub",
+          "sha256": "975126b180e435eb8d462a78637ff4c8d5eac9f954b501a42976912095574816",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 33,
+            "textDocumentsIncluded": 32,
+            "readerHeadings": 30,
+            "characters": 443876,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
+          }
+        }
+      }
+    },
+    "22": {
+      "editions": {
+        "ru": {
+          "bookId": 22,
+          "title": "Соловей",
+          "author": "Кристин Ханна",
+          "language": "ru",
+          "preparedFile": "соловей.epub",
+          "sha256": "081b5ea415422086b48027ac3cac7afc2a4634caa7fcff436b77057200279e4a",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 44,
+            "textDocumentsIncluded": 43,
+            "readerHeadings": 41,
+            "characters": 720330,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
+          }
+        }
+      }
+    },
+    "23": {
+      "editions": {
+        "ru": {
+          "bookId": 23,
+          "title": "О дивный новый мир",
+          "author": "Олдос Хаксли",
+          "language": "ru",
+          "preparedFile": "о_дивный_новый_мир.epub",
+          "sha256": "d7c0bcf9650716165bca28227c161935e0bdb5d938bc1493d79a890926f0d139",
+          "sourceAttribution": "Полный текст извлечён из EPUB-файла, предоставленного владельцем Shelfcare. Владелец подтвердил право публичного размещения этого издания на сайте Shelfcare.",
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного русского текста на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 23,
+            "textDocumentsIncluded": 22,
+            "readerHeadings": 20,
+            "characters": 382255,
+            "allNonemptySpineTextDocumentsIncluded": true,
+            "embeddedCoverImagesExcluded": true
           }
         }
       }
