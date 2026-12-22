@@ -62,6 +62,31 @@
             "allNonemptySpineTextDocumentsIncluded": true,
             "embeddedCoverImagesExcluded": true
           }
+        },
+        "en": {
+          "bookId": 4,
+          "title": "Крёстный отец",
+          "editionTitle": "The Godfather",
+          "author": "Mario Puzo",
+          "language": "en",
+          "notice": "Complete English edition extracted from a file provided by the Shelfcare owner. The owner confirmed authorization for public publication.",
+          "sourceFile": "Mario_Puzo-The_Godfather_eng.pdf",
+          "sourceSha256": "a2037dda0a6bdd211f225fbc9bce74ba0817bcd48c77ef07ac80973959787d3a",
+          "characters": 952744,
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного английского текста этого издания на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": null,
+            "textDocumentsIncluded": null,
+            "nonBookPromotionalDocumentsOmitted": 0,
+            "readerHeadings": 34,
+            "characters": 952744,
+            "allNonemptyBookTextDocumentsIncluded": true,
+            "embeddedImagesExcluded": true
+          }
         }
       }
     },
@@ -87,6 +112,31 @@
             "characters": 841469,
             "allNonemptySpineTextDocumentsIncluded": true,
             "embeddedCoverImagesExcluded": true
+          }
+        },
+        "en": {
+          "bookId": 5,
+          "title": "Рассказчица",
+          "editionTitle": "The Storyteller",
+          "author": "Jodi Picoult",
+          "language": "en",
+          "notice": "Complete English edition extracted from a file provided by the Shelfcare owner. The owner confirmed authorization for public publication.",
+          "sourceFile": "_OceanofPDF.com_The_Storyteller_-_Jodi_Picoult.epub",
+          "sourceSha256": "38a90b7db13aec765076eebef6925abeed79d9eda775057567c81e33752097ad",
+          "characters": 852964,
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного английского текста этого издания на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 49,
+            "textDocumentsIncluded": 46,
+            "nonBookPromotionalDocumentsOmitted": 0,
+            "readerHeadings": 28,
+            "characters": 852964,
+            "allNonemptyBookTextDocumentsIncluded": true,
+            "embeddedImagesExcluded": true
           }
         }
       }
@@ -189,6 +239,31 @@
             "characters": 1152658,
             "allNonemptySpineTextDocumentsIncluded": true,
             "embeddedCoverImagesExcluded": true
+          }
+        },
+        "en": {
+          "bookId": 8,
+          "title": "Велнесс",
+          "editionTitle": "Wellness",
+          "author": "Nathan Hill",
+          "language": "en",
+          "notice": "Complete English edition extracted from a file provided by the Shelfcare owner. The owner confirmed authorization for public publication.",
+          "sourceFile": "_OceanofPDF.com_Wellness_-_Nathan_Hill.epub",
+          "sourceSha256": "d771006d54e4e6f0594be837e27b0c85170f9645af94f7de6d0e1d82aa9ff1ae",
+          "characters": 1150352,
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного английского текста этого издания на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 71,
+            "textDocumentsIncluded": 69,
+            "nonBookPromotionalDocumentsOmitted": 0,
+            "readerHeadings": 39,
+            "characters": 1150352,
+            "allNonemptyBookTextDocumentsIncluded": true,
+            "embeddedImagesExcluded": true
           }
         }
       }
@@ -593,6 +668,31 @@
             "allNonemptySpineTextDocumentsIncluded": true,
             "embeddedCoverImagesExcluded": true
           }
+        },
+        "en": {
+          "bookId": 16,
+          "title": "К востоку от Эдема",
+          "editionTitle": "East of Eden",
+          "author": "John Steinbeck",
+          "language": "en",
+          "notice": "Complete English edition extracted from a file provided by the Shelfcare owner. The owner confirmed authorization for public publication.",
+          "sourceFile": "East-Of-Eden-By-John-Steinbeck.pdf",
+          "sourceSha256": "ca606a5c6ba9ef9bd562a4d72fdabb4a9909221f15b78803f45a110342b620cd",
+          "characters": 1209637,
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-21",
+            "scope": "Публичное размещение полного английского текста этого издания на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": null,
+            "textDocumentsIncluded": null,
+            "nonBookPromotionalDocumentsOmitted": 0,
+            "readerHeadings": 62,
+            "characters": 1209637,
+            "allNonemptyBookTextDocumentsIncluded": true,
+            "embeddedImagesExcluded": true
+          }
         }
       }
     },
@@ -873,6 +973,64 @@
             "characters": 382255,
             "allNonemptySpineTextDocumentsIncluded": true,
             "embeddedCoverImagesExcluded": true
+          }
+        }
+      }
+    },
+    "2": {
+      "editions": {
+        "ru": {
+          "bookId": 2,
+          "title": "Честь",
+          "editionTitle": "Честь",
+          "author": "Трити Умригар",
+          "language": "ru",
+          "notice": "Complete Russian edition extracted from a file provided by the Shelfcare owner. The owner confirmed authorization for public publication.",
+          "sourceFile": "честь.epub",
+          "sourceSha256": "609564f49e71bdac5a50111ee2aa18778574251a3277d138d7563256dea8ce45",
+          "characters": 492427,
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-22",
+            "scope": "Публичное размещение полного русского текста этого издания на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 51,
+            "textDocumentsIncluded": 50,
+            "nonBookPromotionalDocumentsOmitted": 0,
+            "readerHeadings": 47,
+            "characters": 492427,
+            "allNonemptyBookTextDocumentsIncluded": true,
+            "embeddedImagesExcluded": true
+          }
+        }
+      }
+    },
+    "3": {
+      "editions": {
+        "ru": {
+          "bookId": 3,
+          "title": "Я исповедуюсь",
+          "editionTitle": "Я исповедуюсь",
+          "author": "Жауме Кабре",
+          "language": "ru",
+          "notice": "Complete Russian edition extracted from a file provided by the Shelfcare owner. The owner confirmed authorization for public publication.",
+          "sourceFile": "я_исповедуюсь.epub",
+          "sourceSha256": "8c56951353984fd7d75f93a622b9733dd9c863d0dfbe0d5da61e776afdb507a3",
+          "characters": 1307596,
+          "rightsConfirmation": {
+            "confirmedBy": "Владелец Shelfcare",
+            "confirmedAt": "2026-12-22",
+            "scope": "Публичное размещение полного русского текста этого издания на сайте Shelfcare."
+          },
+          "completeness": {
+            "spineDocuments": 38,
+            "textDocumentsIncluded": 37,
+            "nonBookPromotionalDocumentsOmitted": 0,
+            "readerHeadings": 9,
+            "characters": 1307596,
+            "allNonemptyBookTextDocumentsIncluded": true,
+            "embeddedImagesExcluded": true
           }
         }
       }

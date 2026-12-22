@@ -3,8 +3,8 @@
   "defaultLanguage": "ru",
   "catalogueBooks": 24,
   "counts": {
-    "ru": 22,
-    "en": 12
+    "ru": 24,
+    "en": 16
   },
   "allBooksInBothLanguages": false,
   "books": [
@@ -70,8 +70,10 @@
       "author": "Трити Умригар",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания отсутствует в локальной читалке."
+          "available": true,
+          "file": "2-ru.json",
+          "characters": 492427,
+          "contentSha256": "15b5fc2a4dc7e8cc533108ab98b3a4fb55c8349acbeef871bf70be2f2b7c04be"
         },
         "en": {
           "available": false,
@@ -104,8 +106,10 @@
       "author": "Жауме Кабре",
       "languages": {
         "ru": {
-          "available": false,
-          "reason": "Полный текст этого издания отсутствует в локальной читалке."
+          "available": true,
+          "file": "3-ru.json",
+          "characters": 1307596,
+          "contentSha256": "100eeae8f303ef3ac2b9b0789e9376909e7d510c87e1d1c0ebf1c317dbb5d140"
         },
         "en": {
           "available": false,
@@ -144,8 +148,10 @@
           "contentSha256": "ec3597e651017b7c0f9996ec7886676f803b71696ae7284f4a2a7a48eaa52026"
         },
         "en": {
-          "available": false,
-          "reason": "Полный текст этого издания отсутствует в локальной читалке."
+          "available": true,
+          "file": "4-en.json",
+          "characters": 952744,
+          "contentSha256": "8c01173140ea11ec553f4adafc5efc513a279c64143cc106f8c19de7a5ec59ef"
         }
       },
       "externalAccess": {
@@ -172,8 +178,10 @@
           "contentSha256": "9f14e2a2f1d3db37ee9426fd4ba4a2703f876e14d5e0028c31c6030c0125c2d2"
         },
         "en": {
-          "available": false,
-          "reason": "Полный текст этого издания отсутствует в локальной читалке."
+          "available": true,
+          "file": "5-en.json",
+          "characters": 852964,
+          "contentSha256": "8c3d8372089e409b0b1d63d905b5949714e289e9f82ad4d5b98c06fda8a4071d"
         }
       },
       "externalAccess": {
@@ -258,8 +266,10 @@
           "contentSha256": "b76eab32affceede8ec98015ca541999f6616172a24106f557902fde59bb54fa"
         },
         "en": {
-          "available": false,
-          "reason": "Полный текст этого издания отсутствует в локальной читалке."
+          "available": true,
+          "file": "8-en.json",
+          "characters": 1150352,
+          "contentSha256": "a0792b22451c8a3b9e3e611c33c6a433ac09eeb420a8e538db493899043e2a55"
         }
       },
       "externalAccess": {
@@ -496,8 +506,10 @@
           "contentSha256": "80f30c108c623fd9baecee4f67b5289194d6ed3d4aa34aadea07ab3a5848b405"
         },
         "en": {
-          "available": false,
-          "reason": "Полный текст этого издания отсутствует в локальной читалке."
+          "available": true,
+          "file": "16-en.json",
+          "characters": 1209637,
+          "contentSha256": "9305ed45bc5b8f7ee3479962f414bc0e1988f30a4569954c8fa1e55b5f728bd4"
         }
       },
       "externalAccess": {
