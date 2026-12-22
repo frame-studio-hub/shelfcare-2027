@@ -74,7 +74,8 @@
         {
           title: 'Чтец', year: '2008',
           description: 'Михаэль читает Ханне вслух — от Гомера до Чехова. Спустя годы эта близость возвращается к нему сложными вопросами о памяти, вине и ответственности.',
-          search: 'The Reader 2008 official trailer Kate Winslet'
+          trailer: 'Qc3HDorGzBc',
+          trailerTitle: 'The Reader (2008) — трейлер с Кейт Уинслет'
         },
         {
           title: 'Полночь в Париже', year: '2011',

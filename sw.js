@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shelfcare-shell-v24'
+const CACHE_NAME = 'shelfcare-shell-v25'
 const PRECACHE = [
   './', './index.html', './manifest.webmanifest', './mark.svg', './pwa-icon-192.png', './pwa-icon-512.png',
   './writers-table.js', './writers-table.css', './watch-links.js', './watch-links.css', './film-guide.js', './film-guide.css', './meet-location.css', './site-intro.css', './theme-upgrades.css', './site-intro.css?v=intro-smooth-drop-2', './assets/shelfcare-intro-pair.webp', './assets/film-guide-marquee.webp', './assets/film-guide-cinema.webp', './assets/index-B8GcbIEf.js', './assets/index-B8GcbIEf.js?v=timur-slider-1', './assets/index-BnayrW0b.css', './assets/index-BnayrW0b.css?v=timur-slider-1', './theme-upgrades.css?v=intro-sequence-5', './writers/table.webp', './writers/author.webp',
