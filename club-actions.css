@@ -1,0 +1,26 @@
+/* Restore the eight club destinations above the book-film feature card. */
+.panel.about .club-action-doors {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(52px, auto));
+  gap: 0 36px;
+  margin: 24px 0 0;
+}
+
+.panel.about .club-action-doors .entry {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  text-align: left;
+}
+
+@media (max-width: 700px) {
+  .panel.about .club-action-doors {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 0;
+    margin-top: 18px;
+  }
+}
