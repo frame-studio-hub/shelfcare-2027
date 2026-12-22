@@ -46,11 +46,13 @@ html.shelfcare-app-mode body.night .app-bottom-nav :is(.app-nav-item,.app-nav-ca
 html.shelfcare-app-mode body.night .app-bottom-nav .app-nav-item:focus-visible{outline:2px solid #d9ccdf!important;outline-offset:2px!important;box-shadow:none!important}
 html.shelfcare-app-mode body.night .app-bottom-nav .app-nav-camera:focus-visible{outline:2px solid #d9ccdf!important;outline-offset:3px!important;box-shadow:none!important}
 html.shelfcare-app-mode body.night .app-bottom-nav .app-nav-item:active{background:transparent!important;box-shadow:none!important}
+html.shelfcare-app-mode body.night .app-bottom-nav .app-nav-camera>span{background:linear-gradient(145deg,#936f91,#71557c)!important;color:#fff!important}
+html.shelfcare-app-mode body.night .app-bottom-nav .app-nav-camera svg{stroke:#fff!important;color:#fff!important;fill:none!important}
 
 /* A familiar, clean messenger layout inside Shelfcare; existing chat/auth logic stays intact. */
 html.shelfcare-app-mode body.night dialog.panel.club-chat[open]{
   position:fixed!important;inset:18px!important;margin:0!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;
-  display:flex!important;flex-direction:column;overflow:hidden;padding:0!important;border:1px solid #e0e7ef!important;border-radius:30px!important;
+  display:flex!important;flex-direction:column;overflow:hidden;padding:0!important;border:1px solid #e0e7ef!important;border-radius:30px!important;min-width:0!important;min-height:0!important;
   background:#f2f5f8!important;color:#202b36!important;box-shadow:0 18px 55px #1d26331f!important;isolation:isolate
 }
 html.shelfcare-app-mode body.night dialog.panel.club-chat[open]::backdrop{background:#11182758!important;backdrop-filter:blur(3px)}
@@ -65,7 +67,7 @@ html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-heading h2{margi
 html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-heading h2 em{color:#18232e!important;font-style:normal}
 html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-heading p{margin:0;color:#7d8b99!important;font:500 9px/1.35 Manrope,system-ui,sans-serif}
 html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-heading p i{width:6px;height:6px;margin-right:4px;background:#47b881!important;box-shadow:0 0 0 3px #47b88120}
-html.shelfcare-app-mode body.night dialog.panel.club-chat>.close{z-index:3;top:15px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:#f3f6f9!important;color:#627182!important;box-shadow:none}
+html.shelfcare-app-mode body.night dialog.panel.club-chat>.close{z-index:3;position:absolute!important;float:none!important;inset-block-start:14px!important;inset-inline-end:12px!important;margin:0!important;width:36px;height:36px;border:0;border-radius:50%;background:#f3f6f9!important;color:#627182!important;box-shadow:none}
 html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-toolbar{flex:none;min-height:40px;gap:8px;padding:5px 12px;border-bottom:1px solid #e8edf2;background:#fff!important;color:#738295!important;font-size:9px}
 html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-toolbar-copy{min-width:0;font-size:9px}
 html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-toolbar-copy>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
