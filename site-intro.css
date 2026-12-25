@@ -87,3 +87,23 @@ body:not(.night) header nav button[data-popup="writersTable"]:focus-visible{outl
 body:not(.night) header nav button[data-popup="writersTable"]:active{background:#762b40;color:#fff8f1;transform:translateY(1px)}
 @media(hover:hover) and (pointer:fine){body:not(.night) header nav button[data-popup="writersTable"]:hover{color:#fff8f1;background:#762b40;border-color:#762b40;box-shadow:0 5px 16px #6c26332b;transform:translateY(-1px)}}
 @media(hover:none){body:not(.night) header nav button[data-popup="writersTable"]:hover{color:#762b40;background:#852e430d;transform:none}}
+
+
+.site-intro .club-motto {
+  position:absolute;
+  left:50%;
+  top:calc(100% + clamp(12px,2.4vh,24px));
+  width:max-content;
+  max-width:90vw;
+  color:#fff4e8;
+  font:500 clamp(13px,3.55vw,21px)/1.45 "Manrope Variable",system-ui,sans-serif;
+  text-align:center;
+  letter-spacing:.01em;
+  opacity:0;
+  transform:translate(-50%,7px);
+}
+.site-intro.is-ready .club-motto {
+  animation:club-motto-in .65s ease-out 1.95s forwards;
+}
+@keyframes club-motto-in {to{opacity:1;transform:translate(-50%,0)}}
+body:has(.site-intro){overflow:hidden}

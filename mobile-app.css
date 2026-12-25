@@ -2,7 +2,6 @@
 :root{--app-ink:#292132;--app-muted:#827788;--app-plum:#72547d;--app-pink:#dc94ac;--app-cream:#fbf7f0;--app-line:#eee6e9}
 html.shelfcare-app-mode,html.shelfcare-app-mode body{min-height:100%;height:100%;overflow:hidden}
 html.shelfcare-app-mode body{margin:0;background:radial-gradient(ellipse at 17% 12%,#ddd0e0 0,transparent 36%),radial-gradient(ellipse at 85% 85%,#dac5d5 0,transparent 43%),#bcaec3;color:var(--app-ink);font-family:Manrope,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-html.shelfcare-app-mode .site-intro{display:none!important}
 html.shelfcare-app-mode body>header,html.shelfcare-app-mode body>main{display:none!important}
 #app-shell{display:none}
 #app-shell[hidden]{display:none!important}
