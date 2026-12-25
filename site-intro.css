@@ -97,7 +97,7 @@ body:not(.night) header nav button[data-popup="writersTable"]:active{background:
   width:max-content;
   max-width:90vw;
   color:#fff4e8;
-  font:italic 400 clamp(20px,4.8vw,34px)/1.45 "Shelfcare Intro Script",sans-serif;
+  font:italic 400 clamp(16px,3.84vw,27.2px)/1.45 "Shelfcare Intro Script",sans-serif;
   text-align:center;
   letter-spacing:.01em;
   opacity:0;
