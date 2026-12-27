@@ -1,4 +1,4 @@
-import {esc, session} from './ui.js'
+import {esc, session, icon} from './ui.js'
 
 const api = document.querySelector('meta[name=meetings-api]')?.content || null
 const accountApi='https://shelfcare-accounts-preview.slatinakim9.workers.dev/v1/auth/me'
@@ -9,7 +9,8 @@ const title = 'Встречи'
 let data, active, screen='list', busy=false, timer, account, preparingPush=false
 const dialog = document.createElement('dialog')
 dialog.id='club-meetings'
-dialog.innerHTML='<header><button data-back>Назад</button><strong>Встречи</strong><button data-close aria-label="Закрыть">×</button></header><div role="status"></div><section></section>'
+dialog.setAttribute('aria-label','Встречи книжного клуба')
+dialog.innerHTML='<header><button data-back aria-label="Назад">'+icon('arrow-left',22)+'</button><div class="meeting-heading"><small>Shelf Care · клуб</small><strong>Встречи</strong></div><button data-close aria-label="Закрыть">'+icon('x',23)+'</button></header><div role="status" aria-live="polite"></div><section></section>'
 document.body.append(dialog)
 const content=dialog.querySelector('section')
 const status=dialog.querySelector('[role=status]')
@@ -88,7 +89,9 @@ function showAuthProblem(health){
 function open(view='list',id){
  active=id
  screen=view
+ dialog.dataset.screen=view
  if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
  dialog.querySelector('[data-back]').hidden=view==='list'
  dialog.querySelector('strong').textContent=({admin:'Панель администратора',inbox:'Уведомления',create:'Новая встреча',settings:'Уведомления'})[view]||title
  message('')
@@ -98,11 +101,37 @@ function open(view='list',id){
  timer=setInterval(()=>{if(!content.querySelector('form:focus-within,details[open],form[data-create],form[data-settings],[data-auth-required]')&&!document.hidden)refresh()},12000)
 }
 dialog.onclose=()=>clearInterval(timer)
+const glyph=(name,size=18)=>icon(({settings:'settings-2',users:'users-round',clock:'clock-3'})[name]||name,size)
+const fmtDatePart=(time,part)=>new Intl.DateTimeFormat('ru',{timeZone:'Europe/Minsk',[part]:part==='month'?'short':'numeric'}).format(time).replace(/\.$/,'')
+const dateTile=time=>Number.isFinite(time)?'<span class="event-date" aria-hidden="true"><b>'+esc(fmtDatePart(time,'day'))+'</b><small>'+esc(fmtDatePart(time,'month'))+'</small></span>':'<span class="event-date" aria-hidden="true">'+glyph('calendar-days',22)+'</span>'
+const pill=(text,tone='neutral',symbol='')=>'<span class="meeting-pill" data-tone="'+tone+'">'+(symbol?glyph(symbol,13):'')+esc(text)+'</span>'
+const empty=(symbol,head,body)=>'<div class="empty-state">'+glyph(symbol,27)+'<b>'+esc(head)+'</b>'+(body?'<p>'+esc(body)+'</p>':'')+'</div>'
+function eventStatus(m){
+ if(m.cancel)return pill('Отменена','red','x')
+ if(m.declined)return pill('Не смогу прийти','neutral')
+ if(m.sessions.some(g=>g.assigned))return pill('Вы записаны','green','check')
+ if(m.reservePosition)return pill('Лист ожидания · № '+m.reservePosition,'amber','clock')
+ if(m.sessions.some(g=>g.position))return pill('В очереди','amber','clock')
+ return pill('Выберите дату','neutral','calendar-days')
+}
+function eventCard(m,past=false){
+ const now=Date.now()
+ const dates=m.sessions.slice().sort((a,b)=>a.time-b.time)
+ const primary=dates.find(g=>g.assigned&&g.time>now)||dates.find(g=>g.time>now)||dates[dates.length-1]
+ const slots=dates.filter(g=>g.time>now)
+ const display=slots.length?slots:dates
+ return '<button class="event" data-event="'+esc(m.id)+'"><span class="event-top">'+dateTile(primary?.time)+'<span class="event-title"><b>'+esc(m.title)+'</b>'+eventStatus(m)+'</span>'+glyph('chevron-right',16)+'</span>'+
+  (past?'':'<span class="event-slots">'+display.slice(0,3).map(g=>{
+   const tone=g.assigned?'green':g.size>=m.capacity?'amber':'neutral'
+   const text=g.assigned?'Вы записаны':g.position?'Очередь № '+g.position:g.size>=m.capacity?'Мест нет':(m.capacity-g.size)+' свободно'
+   return '<span class="slot"><span class="slot-date">'+glyph('calendar-days',14)+esc(date(g.time))+'</span><small data-tone="'+tone+'">'+esc(text)+'</small></span>'
+  }).join('')+(display.length>3?'<small>Ещё '+(display.length-3)+' дат · откройте встречу</small>':'')+'</span>')+'</button>'
+}
 function dateField(value=''){
- return '<label>Дата<input type="date" name="dates" required min="'+iso(Date.now())+'" value="'+value+'"></label>'
+ return '<label>Дата встречи<input type="date" name="dates" required min="'+iso(Date.now())+'" value="'+value+'"></label>'
 }
 function locationForm(m,g){
- return '<form data-location="'+g.time+'"><label>Место встречи<textarea maxlength="800" required name="text" placeholder="Название, адрес, как найти вход">'+esc(g.place)+'</textarea></label><button class="main">Отправить адрес · '+g.size+' чел.</button></form>'
+ return '<form data-location="'+g.time+'"><label>Место встречи<textarea maxlength="800" required name="text" placeholder="Название, адрес, как найти вход">'+esc(g.place)+'</textarea></label><button class="main">'+glyph('map-pin')+'Отправить адрес · '+g.size+' чел.</button></form>'
 }
 function detail(m){
  const future=m.sessions.filter(g=>g.time>Date.now())
@@ -111,28 +140,28 @@ function detail(m){
  const cards=m.sessions.map(g=>{
   const full=g.size>=m.capacity
   const next=future.find(x=>x!==g&&x.size<m.capacity)
-  const info=g.assigned?'Вы записаны':g.position?'Очередь · место '+g.position:full?'Все места заняты':'Свободно '+(m.capacity-g.size)
-  const time='<b>'+date(g.time)+'</b><span>'+g.size+' из '+m.capacity+'</span>'
-  const actions=g.time<=Date.now()||m.cancel||locked?'':g.assigned||g.position?'<button data-op="leave">Отменить запись</button>':full?
-   '<p>На этот вечер все места заняты.</p><button data-wait="'+g.time+'">Встать в очередь на эту дату</button>'+(next?'<button data-jump="'+next.time+'">Посмотреть свободную дату · '+date(next.time)+'</button>':''):
-   '<button class="main" data-join="'+g.time+'">'+(chosen?'Перенести запись':'Смогу прийти')+'</button>'
-  return '<article id="date-'+g.time+'" class="'+(g.assigned?'selected':'')+'"><div class="line">'+time+'</div><progress max="'+m.capacity+'" value="'+g.size+'"></progress><small>'+info+'</small>'+ (g.place?'<p>'+esc(g.place)+'</p>':'<p>Адрес сообщим позже</p>')+
-   (m.organizer?'<small>В очереди · '+g.queue+'</small>':'')+actions+
-   (g.assigned&&!m.cancel?'<button data-calendar="'+g.time+'">В календарь</button>':'')+
+  const state=g.assigned?pill('Вы записаны','green','check'):g.position?pill('Очередь · место '+g.position,'amber','clock'):full?pill('Все места заняты','amber'):pill('Есть свободные места','green')
+  const calendar=g.assigned&&!m.cancel?'<button class="secondary" data-calendar="'+g.time+'">'+glyph('calendar-days')+'В календарь</button>':''
+  const actions=g.time<=Date.now()||m.cancel||locked?'':g.assigned||g.position?'<button class="tertiary" data-op="leave">Отменить запись</button>':full?
+   '<button class="secondary" data-wait="'+g.time+'">'+glyph('users')+'Встать в очередь на дату</button>'+(next?'<button class="tertiary" data-jump="'+next.time+'">Посмотреть другую дату · '+esc(date(next.time))+'</button>':''):
+   '<button class="main" data-join="'+g.time+'">'+glyph('check')+(chosen?'Перенести запись':'Записаться на эту дату')+'</button>'
+  return '<article id="date-'+g.time+'" class="date-card '+(g.assigned?'selected':'')+'"><div class="date-head">'+dateTile(g.time)+'<div class="date-copy"><b>'+esc(date(g.time))+'</b>'+state+'</div></div><div class="seat-summary"><div class="line"><small>Занято мест</small><small>'+g.size+' из '+m.capacity+'</small></div><progress aria-label="Занято мест" max="'+m.capacity+'" value="'+g.size+'"></progress></div><div class="place-line">'+glyph('map-pin',16)+'<p>'+(g.place?esc(g.place):'Адрес сообщим позже')+'</p></div>'+
+   (m.organizer?'<small>В очереди · '+g.queue+'</small>':'')+
+   (calendar||actions?'<div class="date-actions">'+calendar+actions+'</div>':'')+
    (m.organizer&&!m.cancel&&g.time>Date.now()?'<details><summary>Сообщить место встречи</summary>'+locationForm(m,g)+'</details>':'')+'</article>'
  }).join('')
  const allFull=future.length&&future.every(g=>g.size>=m.capacity)
- const wait=m.cancel||(locked&&!m.organizer)?'':'<article class="wait-list"><h3>Лист ожидания</h3>'+
-   '<small>Ждут · '+m.reserveCount+(m.organizer?' · из них только новую дату · '+m.reserve.filter(x=>x.mode==='new').length:'')+'</small>'+
-   (m.reservePosition?'<p><b>Ваше место · '+m.reservePosition+'</b><br>'+(m.reserveMode==='any'?'Первое свободное место на любой дате':'Только дополнительная дата')+'</p><button data-op="leave">Выйти из листа</button>':
-    chosen?.assigned?'':(!future.length?'':(allFull?'<p>Если освободится место, сначала попадёт читатель из очереди на этот день, затем первый из общего списка. При добавлении даты очередь общая.</p><button data-mode="any">Подойдёт любая дата</button>':'')+
-    (m.sessions.length<12?'<p>Не подходят эти дни? Когда организатор добавит дату, запишем по порядку и сообщим в разделе «Уведомления». Запись можно отменить.</p><button data-mode="new">Ждать только новую дату</button>':'')))+
-   (m.organizer&&m.sessions.length<12?'<details><summary>Добавить дату</summary><form data-append>'+dateField()+'<p>19:00 · до '+m.capacity+' мест. Сначала запишем читателей из листа ожидания.</p><button class="main">Открыть запись</button></form></details>':'')+'</article>'
- return '<h2>'+esc(m.title)+'</h2><p>'+esc(m.description)+'</p><p>19:00 · Минск · '+m.duration+' мин.</p>'+
- (m.cancel?'<b>Встреча отменена</b>':m.declined?'<b>Вы отметили, что не сможете прийти</b>':'')+cards+wait+
- (!m.cancel&&future.length&&!locked&&!m.declined?'<button data-op="decline">Не смогу прийти</button>':'')+
- (m.organizer&&!m.cancel&&future.length===m.sessions.length?'<p>Не смогут прийти · '+m.declinedCount+'</p><button data-op="cancel">Отменить встречу</button>':'')
+ const wait=m.cancel||(locked&&!m.organizer)?'':'<article class="wait-list"><div class="wait-head">'+glyph('users',21)+'<h3>Лист ожидания</h3></div>'+
+   '<small>Ждут · '+m.reserveCount+(m.organizer?' · только новую дату · '+m.reserve.filter(x=>x.mode==='new').length:'')+'</small>'+
+   (m.reservePosition?'<p><b>Ваше место · '+m.reservePosition+'</b><br>'+(m.reserveMode==='any'?'Первое свободное место на любой дате':'Только дополнительная дата')+'</p><button class="tertiary" data-op="leave">Выйти из листа</button>':
+    chosen?.assigned?'':(!future.length?'':(allFull?'<p>Если освободится место, сначала попадёт читатель из очереди на этот день, затем первый из общего списка.</p><button class="secondary" data-mode="any">Подойдёт любая дата</button>':'')+
+    (m.sessions.length<12?'<p>Не подходят эти дни? Когда организатор добавит дату, запишем по порядку и сообщим в «Уведомлениях».</p><button class="secondary" data-mode="new">Ждать только новую дату</button>':'')))+
+   (m.organizer&&m.sessions.length<12?'<details><summary>Добавить дату встречи</summary><form data-append>'+dateField()+'<p>19:00 · до '+m.capacity+' мест. Сначала запишем читателей из листа ожидания.</p><button class="main">'+glyph('plus')+'Открыть запись</button></form></details>':'')+'</article>'
+ const footer=(!m.cancel&&future.length&&!locked&&!m.declined?'<button class="tertiary" data-op="decline">Не смогу прийти на встречу</button>':'')+
+   (m.organizer&&!m.cancel&&future.length===m.sessions.length?'<p>Не смогут прийти · '+m.declinedCount+'</p><button class="danger" data-op="cancel">Отменить встречу для всех</button>':'')
+ return '<div class="meeting-intro"><span class="eyebrow">'+glyph('book-open',14)+'Книжный клуб</span><h2>'+esc(m.title)+'</h2>'+(m.description?'<p>'+esc(m.description)+'</p>':'')+'<div class="event-meta"><span class="meta-chip">'+glyph('clock',14)+'19:00 · '+m.duration+' мин.</span><span class="meta-chip">'+glyph('map-pin',14)+'Минск</span></div>'+eventStatus(m)+'</div><div class="meeting-group"><h3>Даты и запись</h3>'+cards+'</div>'+wait+(footer?'<div class="meeting-footer">'+footer+'</div>':'')
 }
+
 function pushControls(){
  const supported=channel?!!data.apns:!!data.vapid&&!!navigator.serviceWorker&&typeof Notification!=='undefined'&&!!window.PushManager
  if(supported)return '<label><input type="checkbox" name="enabled" '+(data.enabled?'checked':'')+'> Push для моего аккаунта</label><p>Push требует разрешения системы; выключение относится ко всему аккаунту. Уведомления о встречах остаются внутри приложения.</p>'
@@ -140,28 +169,32 @@ function pushControls(){
  return '<p><b>Push на телефон пока не подключён.</b> Уведомления о встречах, сообщения и объявления доступны в разделе «Уведомления» внутри приложения.</p>'
 }
 function render(force=false){
- if(!session()){content.innerHTML='<p>Войдите в клуб, чтобы выбрать дату встречи.</p><button class="main" data-login>Войти</button>';return}
- if(!api){content.innerHTML='<p>Сервис встреч ещё не подключён.</p>';return}
- if(!data){content.innerHTML='<p>Загружаем встречи…</p><button data-refresh>Обновить</button>';return}
+ if(!session()){content.innerHTML='<div class="meeting-intro"><span class="eyebrow">'+glyph('calendar-days',15)+'Книжный клуб</span><h2>Встречи с читателями</h2><p>Войдите в клуб, чтобы выбрать дату встречи, получать уведомления и сохранять запись.</p></div><button class="main" data-login>Войти в аккаунт</button>';return}
+ if(!api){content.innerHTML=empty('calendar-days','Сервис встреч ещё не подключён.','Проверьте подключение позднее.');return}
+ if(!data){content.innerHTML='<div class="meeting-intro"><span class="eyebrow">'+glyph('calendar-days',15)+'Расписание</span><h2>Загружаем встречи…</h2><p>Получаем актуальные даты и свободные места.</p></div><button class="secondary" data-refresh>Обновить</button>';return}
  // A background refresh must not erase a form after the user has started editing.
  if(!force&&((screen==='create'&&data.admin&&content.querySelector('[data-create]'))||(screen==='settings'&&content.querySelector('[data-settings]'))))return
- if((screen==='admin'||screen==='create')&&!data.admin){screen='list';active=undefined;dialog.querySelector('[data-back]').hidden=true;dialog.querySelector('strong').textContent=title}
+ if((screen==='admin'||screen==='create')&&!data.admin){screen='list';active=undefined;dialog.dataset.screen='list';dialog.querySelector('[data-back]').hidden=true;dialog.querySelector('strong').textContent=title}
  const unread=data.notices.filter(n=>!n.seen).length
- const heading='<div class="line"><button data-screen="inbox">Уведомления'+(unread?' · '+unread:'')+'</button><button data-screen="settings">Настройки</button></div>'
+ const heading='<div class="quick-grid"><button class="shortcut" data-screen="inbox"><span class="shortcut-icon">'+glyph('bell',21)+'</span><span class="shortcut-text"><b>Уведомления</b><small class="'+(unread?'unread-label':'')+'">'+(unread?'Новых: '+unread:'Нет новых')+'</small></span></button><button class="shortcut" data-screen="settings"><span class="shortcut-icon">'+glyph('settings',21)+'</span><span class="shortcut-text"><b>Настройки</b><small>Что получать</small></span></button></div>'
  if(screen==='create'&&data.admin){
-  content.innerHTML='<form data-create><label>Название книги или встречи<input name="title" required maxlength="150"></label><label>Описание<textarea name="description" maxlength="1000"></textarea></label><h3>19:00 · Минск</h3><div data-dates>'+dateField()+dateField()+'</div><button type="button" data-more>Добавить дату</button><button type="button" data-less>Убрать последнюю дату</button><p>До 11 участников на каждую дату. Адрес можно отправить позже.</p><button class="main">Опубликовать даты</button></form>'
+  content.innerHTML='<div class="meeting-intro"><span class="eyebrow">'+glyph('calendar-days',15)+'Управление клубом</span><h2>Новая встреча</h2><p>Укажите книгу и выберите даты. Место встречи можно сообщить отдельно.</p></div><form data-create><div class="form-card"><h3>О встрече</h3><label>Название книги или встречи<input name="title" required maxlength="150" placeholder="Например, «Честь»"></label><label>Описание<textarea name="description" maxlength="1000" placeholder="Что будем обсуждать"></textarea></label></div><div class="form-card"><h3>Даты</h3><div class="event-meta"><span class="meta-chip">'+glyph('clock',14)+'19:00 · Минск</span><span class="meta-chip">'+glyph('users',14)+'До 11 участников</span></div><div data-dates>'+dateField()+dateField()+'</div><div class="form-inline"><button class="secondary" type="button" data-more>'+glyph('plus',15)+'Добавить дату</button><button class="tertiary" type="button" data-less>Убрать дату</button></div><p>Лист ожидания работает автоматически. Адрес можно отправить позже.</p></div><button class="main">'+glyph('calendar-days')+'Опубликовать даты</button></form>'
  }else if(screen==='settings'){
-  content.innerHTML='<form data-settings>'+pushControls()+'<label><input type="checkbox" name="chat" '+(data.settings?.chat===0?'':'checked')+'> Сообщения чата</label><label><input type="checkbox" name="announcements" '+(data.settings?.announcements===0?'':'checked')+'> Объявления клуба</label><button class="main">Сохранить</button></form>'
+  content.innerHTML='<div class="meeting-intro"><span class="eyebrow">'+glyph('settings',15)+'Персональные настройки</span><h2>Уведомления</h2><p>Выберите, о каких событиях клуба вам сообщать.</p></div><form data-settings><div class="settings-card"><div class="settings-head">'+glyph('bell',20)+'<h3>Push на телефон</h3></div>'+pushControls()+'</div><div class="settings-card"><h3>Что получать</h3><label><input type="checkbox" name="chat" '+(data.settings?.chat===0?'':'checked')+'> Сообщения чата</label><label><input type="checkbox" name="announcements" '+(data.settings?.announcements===0?'':'checked')+'> Объявления клуба</label></div><button class="main">'+glyph('check')+'Сохранить настройки</button></form>'
  }else if(screen==='inbox'){
-  content.innerHTML=data.notices.map(n=>'<button class="notice" data-notice="'+esc(n.mid)+'">'+(!n.seen?'● ':'')+esc(n.body)+'</button>').join('')||'<p>Пока нет уведомлений</p>'
+  content.innerHTML='<div class="meeting-intro"><span class="eyebrow">'+glyph('bell',15)+'Личный центр</span><h2>Уведомления</h2><p>'+(unread?'Непрочитанных: '+unread:'Все уведомления прочитаны.')+'</p></div><div class="meeting-list">'+(data.notices.map(n=>'<button class="notice" data-unread="'+(!n.seen)+'" data-notice="'+esc(n.mid)+'"><span class="notice-icon">'+glyph(n.mid==='chat'?'bell':'calendar-days',20)+'</span><span class="notice-copy">'+(!n.seen?'<small>Новое</small>':'')+'<span>'+esc(n.body)+'</span></span>'+glyph('chevron-right',16)+'</button>').join('')||empty('bell','Пока нет уведомлений','Здесь появятся новые встречи, объявления и изменения записи.'))+'</div>'
  }else if(screen==='detail'&&event())content.innerHTML=detail(event())
  else{
-  const list=filter=>data.events.filter(filter).map(m=>'<button class="event" data-event="'+m.id+'"><b>'+esc(m.title)+'</b><small>'+m.sessions.map(g=>date(g.time)+' · '+g.size+'/'+m.capacity).join(' / ')+'</small><span>'+(m.cancel?'Отменена':m.declined?'Не смогу прийти':m.sessions.some(g=>g.assigned)?'Вы записаны':m.reservePosition?'В листе ожидания · № '+m.reservePosition:m.sessions.some(g=>g.position)?'В очереди':'19:00 · Минск')+'</span></button>').join('')
-  const upcoming=m=>!m.cancel&&m.sessions.some(g=>g.time>Date.now())
-  content.innerHTML=heading+(data.admin?'<button class="main" data-screen="create">Создать встречу</button><details '+(screen==='admin'?'open':'')+'><summary>Объявление для клуба</summary><form data-broadcast><label>Текст объявления<textarea required name="text" maxlength="800" placeholder="Напишите сообщение"></textarea></label><button class="main">Отправить участникам</button></form></details>':'')+
-  '<h3>Предстоящие</h3>'+(list(upcoming)||'<p>Нет предстоящих встреч</p>')+'<h3>Прошедшие и отменённые</h3>'+(list(m=>!upcoming(m))||'<p>Пока нет встреч</p>')
+  const future=m=>!m.cancel&&m.sessions.some(g=>g.time>Date.now())
+  const upcoming=data.events.filter(future).sort((a,b)=>Math.min(...a.sessions.filter(s=>s.time>Date.now()).map(s=>s.time))-Math.min(...b.sessions.filter(s=>s.time>Date.now()).map(s=>s.time)))
+  const past=data.events.filter(m=>!future(m)).sort((a,b)=>Math.max(...b.sessions.map(s=>s.time))-Math.max(...a.sessions.map(s=>s.time)))
+  const role=data.admin?'Организатор':'Участник'
+  const intro='<div class="meeting-intro"><div class="role-line"><span class="eyebrow">'+glyph('calendar-days',15)+'Расписание клуба</span><span class="meeting-role">'+glyph('users',13)+role+'</span></div><h2>Клубные встречи</h2><p>Выбирайте удобную дату, следите за записью и узнавайте, когда меняется место встречи.</p></div>'
+  const management=data.admin?'<div class="admin-tools"><div class="admin-title">'+glyph('settings',19)+'<h3>Управление встречами</h3></div><p>Создавайте встречи, добавляйте даты и отправляйте объявления.</p><button class="main" data-screen="create">'+glyph('plus',19)+'Создать встречу</button><details><summary>Объявление для клуба</summary><form data-broadcast><label>Текст объявления<textarea required name="text" maxlength="800" placeholder="Напишите сообщение"></textarea></label><button class="main">Отправить участникам</button></form></details></div>':''
+  content.innerHTML=intro+heading+management+'<div class="meeting-group"><div class="meeting-group-heading"><h3>Предстоящие встречи</h3><small>'+upcoming.length+'</small></div><div class="meeting-list">'+(upcoming.map(m=>eventCard(m)).join('')||empty('calendar-days','Нет предстоящих встреч','Когда появятся новые даты, они отобразятся здесь.'))+'</div></div><div class="meeting-group past-list"><div class="meeting-group-heading"><h3>Прошедшие и отменённые</h3><small>'+past.length+'</small></div><div class="meeting-list">'+(past.map(m=>eventCard(m,true)).join('')||empty('archive','Пока нет встреч','История встреч будет отображаться здесь.'))+'</div></div>'
  }
 }
+
 async function refresh(input={}){
  if(busy||!session()||!api)return
  const auth=session()

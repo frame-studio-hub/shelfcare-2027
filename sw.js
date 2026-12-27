@@ -1,9 +1,9 @@
 // Offline shell repair: required boot graph and best-effort secondary assets.
-const name = 'shelfcare-mobile-v3.4.4-30'
+const name = 'shelfcare-mobile-v3.4.5-31'
 const hasApp = true
 const required = [
   "./app.html",
-  "./app.js?v=release-30",
+  "./app.js?v=release-31",
   "./assets/AlegreyaSans-Italic.ttf",
   "./assets/bad-script-cyrillic-400-normal-BYMMm_td.woff",
   "./assets/bad-script-cyrillic-400-normal-DiCCMyg0.woff2",
@@ -15,7 +15,7 @@ const required = [
   "./assets/bad-script-latin-ext-400-normal-DjyfEC8y.woff2",
   "./assets/bad-script-vietnamese-400-normal-C5jSRoDx.woff",
   "./assets/bad-script-vietnamese-400-normal-MuYgymKV.woff2",
-  "./assets/club-phone.js?v=release-30",
+  "./assets/club-phone.js?v=release-31",
   "./assets/cormorant-garamond-cyrillic-600-italic-Bp4BYShX.woff2",
   "./assets/cormorant-garamond-cyrillic-600-italic-DP5iIMI9.woff",
   "./assets/cormorant-garamond-cyrillic-600-normal-C2atO-64.woff2",
@@ -36,7 +36,7 @@ const required = [
   "./assets/cormorant-garamond-vietnamese-600-italic-C3DTNE_9.woff2",
   "./assets/cormorant-garamond-vietnamese-600-normal-BoXdMtcr.woff2",
   "./assets/cormorant-garamond-vietnamese-600-normal-C4HEjEaf.woff",
-  "./assets/index-B8GcbIEf.js?v=release-30",
+  "./assets/index-B8GcbIEf.js?v=release-31",
   "./assets/index-BnayrW0b.css?v=timur-slider-1",
   "./assets/logo-DxoMsz4v.svg",
   "./assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2",
@@ -66,7 +66,7 @@ const required = [
   "./covers/0.webp",
   "./covers/2.webp",
   "./covers/3.webp",
-  "./dates.js",
+  "./dates.js?v=release-31",
   "./film-guide.css",
   "./film-guide.js?v=reader-trailer-2",
   "./glyphs.js",
@@ -77,8 +77,8 @@ const required = [
   "./media.js",
   "./meet-location-cleanup.js?v=city-only-1",
   "./meet-location.css",
-  "./meetings.css",
-  "./meetings.js?v=release-30",
+  "./meetings.css?v=release-31",
+  "./meetings.js?v=release-31",
   "./mobile-app-audio.js?v=app-quality-1",
   "./mobile-app-polish.css?v=app-quality-1",
   "./mobile-app.css?v=app-full-mobile-4",
@@ -103,6 +103,25 @@ const required = [
   "./writers-table.js?v=nav-fix-26"
 ]
 const optional = [
+  "./guest-covers/26.webp",
+  "./guest-covers/28.webp",
+  "./guest-covers/29.webp",
+  "./guest-covers/31.webp",
+  "./guest-covers/32.webp",
+  "./guest-covers/37.webp",
+  "./guest-covers/52.webp",
+  "./guest-covers/54.webp",
+  "./guest-covers/57.webp",
+  "./guest-covers/58.webp",
+  "./guest-covers/60.webp",
+  "./guest-covers/61.webp",
+  "./guest-covers/62.webp",
+  "./guest-covers/63.webp",
+  "./guest-covers/66.webp",
+  "./guest-covers/70.webp",
+  "./guest-covers/73.webp",
+  "./guest-covers/74.webp",
+  "./guest-covers/75.webp",
   "./archive/0.webp",
   "./archive/1.webp",
   "./archive/10.webp",
@@ -273,7 +292,7 @@ const allowedStatic = url => {
   if (known.has(url.href)) return true
   if (url.search || !safeStatic.test(url.pathname)) return false
   // Books are cached only after being opened. Other network/account endpoints are never stored.
-  try { return /^(?:texts\/\d+(?:-(?:ru|en))?\.json|(?:assets|covers|archive|authors|life|portraits|writers|creators|album)\/[\w./ -]+\.(?:json|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|otf))$/i.test(relativePath(url)) }
+  try { return /^(?:texts\/\d+(?:-(?:ru|en))?\.json|(?:assets|covers|guest-covers|archive|authors|life|portraits|writers|creators|album)\/[\w./ -]+\.(?:json|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|otf))$/i.test(relativePath(url)) }
   catch { return false }
 }
 const canStore = response => response.ok && !response.redirected &&
