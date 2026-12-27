@@ -365,7 +365,7 @@ function profile() {
       ['pop:writersTable', 'feather', 'Писательский стол'],
       ['full:shelf', 'globe-2', 'Полная версия сайта'],
       ['plus', 'sparkles', 'О Shelfcare Plus'],
-    ])}</div></div><p class="version">Shelfcare · 3.4.2</p>`
+    ])}</div></div><p class="version">Shelfcare · 3.4.3</p>`
   theme()
 }
 function tab(name) {

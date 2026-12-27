@@ -6,7 +6,7 @@ const channel = window.webkit?.messageHandlers?.notifications
 const date = time => new Intl.DateTimeFormat('ru', {timeZone:'Europe/Minsk',weekday:'short',day:'numeric',month:'long'}).format(time)
 const iso = time => new Date(time + 10800000).toISOString().slice(0,10)
 const title = 'Встречи'
-let data, active, screen='list', busy=false, timer, account
+let data, active, screen='list', busy=false, timer, account, preparingPush=false
 const dialog = document.createElement('dialog')
 dialog.id='club-meetings'
 dialog.innerHTML='<header><button data-back>Назад</button><strong>Встречи</strong><button data-close aria-label="Закрыть">×</button></header><div role="status"></div><section></section>'
@@ -14,6 +14,34 @@ document.body.append(dialog)
 const content=dialog.querySelector('section')
 const status=dialog.querySelector('[role=status]')
 const event=()=>data?.events.find(m=>m.id===active)
+let verifiedToken, lastPrefetch=0, prefetching=false, unreadCount=0
+const badgeStyle='[data-meeting-unread]{position:relative}[data-meeting-unread]:not([data-meeting-unread="0"])::after{content:attr(data-meeting-unread);position:absolute;right:-2px;top:-3px;background:#7b4eb2;color:#fff;min-width:15px;height:15px;padding:0 3px;border-radius:10px;font:700 10px/15px system-ui;text-align:center;pointer-events:none}'
+function publishCount(count){
+ unreadCount=Number(count)||0
+ document.querySelectorAll('[data-meeting-count]').forEach(x=>x.textContent=unreadCount||'')
+ const mobile=document.querySelector('#mobile')?.shadowRoot
+ for(const root of [document,mobile].filter(Boolean)){
+  if(!root.querySelector('#meeting-badge-style')){
+   const style=document.createElement('style');style.id='meeting-badge-style';style.textContent=badgeStyle
+   ;(root===document?document.head:root).append(style)
+  }
+  root.querySelectorAll('[data-open-meetings],[data-act=meetings]').forEach(button=>{
+   const label=unreadCount?'Встречи и уведомления · '+unreadCount+' новых':'Встречи и уведомления'
+   button.dataset.meetingUnread=unreadCount>99?'99+':String(unreadCount)
+   button.setAttribute('aria-label',label);button.title=label
+  })
+ }
+}
+async function prefetchMeetings(){
+ const auth=session()
+ if(!api||!auth?.token||auth.token!==verifiedToken||document.hidden||dialog.open||busy||prefetching||Date.now()-lastPrefetch<180000)return
+ lastPrefetch=Date.now();prefetching=true
+ try{
+  const next=await request()
+  if(!dialog.open&&session()?.token===auth.token&&next.uid===auth.user.id){data=next;account=next.uid;publishCount(next.notices.filter(n=>!n.seen).length)}
+ }catch(e){if(e.status===401&&verifiedToken===auth.token)verifiedToken=undefined}
+ finally{prefetching=false}
+}
 async function request(input={}){
  const auth=session()
  if(!auth?.token)throw Error('Войдите в аккаунт клуба')
@@ -64,7 +92,7 @@ function open(view='list',id){
  dialog.querySelector('[data-back]').hidden=view==='list'
  dialog.querySelector('strong').textContent=({admin:'Панель администратора',inbox:'Уведомления',create:'Новая встреча',settings:'Уведомления'})[view]||title
  message('')
- render()
+ render(true)
  refresh()
  clearInterval(timer)
  timer=setInterval(()=>{if(!content.querySelector('form:focus-within,details[open],form[data-create],form[data-settings],[data-auth-required]')&&!document.hidden)refresh()},12000)
@@ -105,16 +133,25 @@ function detail(m){
  (!m.cancel&&future.length&&!locked&&!m.declined?'<button data-op="decline">Не смогу прийти</button>':'')+
  (m.organizer&&!m.cancel&&future.length===m.sessions.length?'<p>Не смогут прийти · '+m.declinedCount+'</p><button data-op="cancel">Отменить встречу</button>':'')
 }
-function render(){
+function pushControls(){
+ const supported=channel?!!data.apns:!!data.vapid&&!!navigator.serviceWorker&&typeof Notification!=='undefined'&&!!window.PushManager
+ if(supported)return '<label><input type="checkbox" name="enabled" '+(data.enabled?'checked':'')+'> Push для моего аккаунта</label><p>Push требует разрешения системы; выключение относится ко всему аккаунту. Уведомления о встречах остаются внутри приложения.</p>'
+ if(channel?data.apns:data.vapid)return '<p>На этом устройстве Push недоступен. На iPhone откройте установленное приложение или добавьте сайт на экран «Домой».</p>'
+ return '<p><b>Push на телефон пока не подключён.</b> Уведомления о встречах, сообщения и объявления доступны в разделе «Уведомления» внутри приложения.</p>'
+}
+function render(force=false){
  if(!session()){content.innerHTML='<p>Войдите в клуб, чтобы выбрать дату встречи.</p><button class="main" data-login>Войти</button>';return}
  if(!api){content.innerHTML='<p>Сервис встреч ещё не подключён.</p>';return}
  if(!data){content.innerHTML='<p>Загружаем встречи…</p><button data-refresh>Обновить</button>';return}
+ // A background refresh must not erase a form after the user has started editing.
+ if(!force&&((screen==='create'&&data.admin&&content.querySelector('[data-create]'))||(screen==='settings'&&content.querySelector('[data-settings]'))))return
+ if((screen==='admin'||screen==='create')&&!data.admin){screen='list';active=undefined;dialog.querySelector('[data-back]').hidden=true;dialog.querySelector('strong').textContent=title}
  const unread=data.notices.filter(n=>!n.seen).length
  const heading='<div class="line"><button data-screen="inbox">Уведомления'+(unread?' · '+unread:'')+'</button><button data-screen="settings">Настройки</button></div>'
  if(screen==='create'&&data.admin){
   content.innerHTML='<form data-create><label>Название книги или встречи<input name="title" required maxlength="150"></label><label>Описание<textarea name="description" maxlength="1000"></textarea></label><h3>19:00 · Минск</h3><div data-dates>'+dateField()+dateField()+'</div><button type="button" data-more>Добавить дату</button><button type="button" data-less>Убрать последнюю дату</button><p>До 11 участников на каждую дату. Адрес можно отправить позже.</p><button class="main">Опубликовать даты</button></form>'
  }else if(screen==='settings'){
-  content.innerHTML='<form data-settings>'+(data.apns||data.vapid?'<label><input type="checkbox" name="enabled" '+(data.enabled?'checked':'')+'> Push на моих устройствах</label>':'<p>Уведомления доступны внутри приложения.</p>')+'<label><input type="checkbox" name="chat" '+(data.settings?.chat===0?'':'checked')+'> Сообщения чата</label><label><input type="checkbox" name="announcements" '+(data.settings?.announcements===0?'':'checked')+'> Объявления клуба</label><button class="main">Сохранить</button></form>'
+  content.innerHTML='<form data-settings>'+pushControls()+'<label><input type="checkbox" name="chat" '+(data.settings?.chat===0?'':'checked')+'> Сообщения чата</label><label><input type="checkbox" name="announcements" '+(data.settings?.announcements===0?'':'checked')+'> Объявления клуба</label><button class="main">Сохранить</button></form>'
  }else if(screen==='inbox'){
   content.innerHTML=data.notices.map(n=>'<button class="notice" data-notice="'+esc(n.mid)+'">'+(!n.seen?'● ':'')+esc(n.body)+'</button>').join('')||'<p>Пока нет уведомлений</p>'
  }else if(screen==='detail'&&event())content.innerHTML=detail(event())
@@ -136,12 +173,14 @@ async function refresh(input={}){
   data=next
   if(changed||input.op)render()
   message(input.op==='broadcast'||input.op==='location'?'Уведомление добавлено в клубе':input.op==='reserve'?'Вы в листе ожидания':input.op==='append'?'Дата добавлена':input.op==='join'?'Ваш выбор сохранён':'')
-  document.querySelectorAll('[data-meeting-count]').forEach(x=>x.textContent=data.notices.filter(n=>!n.seen).length||'')
+  publishCount(data.notices.filter(n=>!n.seen).length)
  }catch(e){
   if(session()?.token!==auth?.token){data=null;account=null;render();return}
   if(e.status===401||e.code==='account_unavailable'||e.status===503&&e.message==='Не удалось проверить сессию'){
    const health=e.code==='session_expired'?'invalid':await sessionHealth(auth)
    if(session()?.token!==auth?.token||health==='changed'){data=null;account=null;render();return}
+   if(health==='invalid')window.dispatchEvent(new Event('shelfcare:reauth-required'))
+   publishCount(0)
    showAuthProblem(health)
    return
   }
@@ -159,15 +198,17 @@ function change(op,extra={}){
 dialog.onclick=e=>{
  const b=e.target.closest('button')
  if(!b)return
- if(busy&&!( 'close' in b.dataset))return
  const d=b.dataset
+ // Fetching cannot disable local navigation, calendar export, or settings.
+ const local='close' in d||'back' in d||'login' in d||'refresh' in d||d.screen||d.event||d.calendar||d.jump||'more' in d||'less' in d||d.notice
+ if((busy||preparingPush)&&!local){message('Обновляем данные встречи. Повторите действие после загрузки.');return}
  if('close' in d)dialog.close()
  else if('back' in d)open()
  else if('login' in d){dialog.close();document.querySelector('[data-popup=account]')?.click()}
- else if('refresh' in d)refresh()
+ else if('refresh' in d){if(busy)message('Обновляем встречи…');else refresh()}
  else if(d.screen)open(d.screen)
  else if(d.event)open('detail',d.event)
- else if(d.notice){refresh({op:'read',id:d.notice});if(d.notice==='chat'){dialog.close();goChat()}else if(d.notice!=='club')open('detail',d.notice)}
+ else if(d.notice){markNotice(d.notice);if(d.notice==='chat'){dialog.close();goChat()}else if(d.notice!=='club')open('detail',d.notice)}
  else if(d.mode){
    if(!event().sessions.some(g=>g.position)||confirm('Заменить очередь на выбранный день общим листом ожидания?'))change('reserve',{mode:d.mode})
  }
@@ -185,9 +226,15 @@ dialog.onclick=e=>{
  else if('less' in d&&content.querySelectorAll('[name=dates]').length>1)content.querySelector('[data-dates]').lastElementChild.remove()
  else if(d.calendar)calendar(event(),Number(d.calendar))
 }
+async function markNotice(id){
+ const token=session()?.token
+ const deadline=Date.now()+13000
+ while(busy&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,100))
+ if(!busy&&token&&session()?.token===token)refresh({op:'read',id})
+}
 dialog.onsubmit=async e=>{
  e.preventDefault()
- if(busy)return
+ if(busy||preparingPush){message('Обновляем данные встречи. Повторите действие после загрузки.');return}
  const f=e.target,fields=new FormData(f)
  if('append' in f.dataset){
   await change('append',{date:fields.get('dates')})
@@ -195,11 +242,14 @@ dialog.onsubmit=async e=>{
   await refresh({op:'create',title:fields.get('title'),description:fields.get('description'),dates:fields.getAll('dates')})
   if(!status.textContent)open()
  }else if('settings' in f.dataset){
+  preparingPush=true
   try{
-   if(fields.has('enabled'))await enablePush()
-   await refresh({op:'prefs',enabled:fields.has('enabled'),chat:fields.has('chat'),announcements:fields.has('announcements')})
+   const hasToggle=!!f.querySelector('[name=enabled]')
+   if(hasToggle&&fields.has('enabled'))await enablePush()
+   // No checkbox on an unsupported platform does not disable an existing device.
+   await refresh({op:'prefs',enabled:hasToggle?fields.has('enabled'):!!data.enabled,chat:fields.has('chat'),announcements:fields.has('announcements')})
    if(!status.textContent)open()
-  }catch(e){message(e.message)}
+  }catch(e){message(e.message||'Не удалось настроить уведомления. Повторите позже.')}finally{preparingPush=false}
  }else{
   const text=fields.get('text').trim()
   if(!text)return
@@ -212,27 +262,59 @@ async function enablePush(){
  if(channel){
   if(!data.apns)throw Error('APNs ещё не подключён')
   const token=await channel.postMessage('register')
+  if(typeof token!=='string'||!token)throw Error('Не удалось зарегистрировать устройство. Повторите позже.')
   await request({op:'device',device:{kind:'apns',endpoint:'apns:'+token}})
   return
  }
  if(!data.vapid)throw Error('Web Push ещё не подключён')
- if(!navigator.serviceWorker||!window.PushManager)throw Error('На iPhone добавьте сайт на экран «Домой» и откройте его оттуда')
- if(await Notification.requestPermission()!=='granted')throw Error('Разрешите уведомления в настройках устройства')
- const registration=await navigator.serviceWorker.ready
- const sub=await registration.pushManager.getSubscription()||await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:data.vapid})
+ if(!navigator.serviceWorker||!window.PushManager||typeof Notification==='undefined')throw Error('На iPhone добавьте сайт на экран «Домой» и откройте его оттуда')
+ if(Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted')throw Error('Разрешите уведомления в настройках устройства')
+ let timeout
+ let registration
+ try{
+  registration=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Push пока недоступен. Перезапустите приложение и повторите.')),7000)})])
+ }finally{clearTimeout(timeout)}
+ const base64=String(data.vapid).replace(/-/g,'+').replace(/_/g,'/')
+ let key
+ try{key=Uint8Array.from(atob(base64.padEnd(Math.ceil(base64.length/4)*4,'=')),c=>c.charCodeAt(0))}catch{throw Error('Некорректная настройка Web Push на сервере')}
+ if(key.length!==65)throw Error('Некорректная настройка Web Push на сервере')
+ const sub=await registration.pushManager.getSubscription()||await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})
  await request({op:'device',device:sub.toJSON()})
 }
-function calendar(m,time){
- const place=m.sessions.find(g=>g.time===time).place
- if(channel){channel.postMessage({title:m.title,start:time,duration:m.duration,location:place,id:m.id}).catch(e=>message(e.message));return}
+async function calendar(m,time){
+ const g=m?.sessions.find(g=>g.time===time)
+ if(!g||!Number.isFinite(time)||!Number.isFinite(m.duration)){message('Дата встречи недоступна. Обновите сведения.');return}
+ const place=g.place||''
+ if(channel){
+  try{
+   const added=await channel.postMessage({title:m.title,start:time,duration:m.duration,location:place,id:m.id})
+   if(added===true)message('Событие добавлено в календарь')
+   else message('Проверьте календарь устройства.')
+  }catch(e){message(e?.message||'Не удалось добавить встречу в календарь')}
+  return
+ }
  const stamp=t=>new Date(t).toISOString().replace(/[-:]|\.\d{3}/g,'')
- const safe=s=>s.replace(/[\\,;]/g,'\\$&').replace(/\r?\n/g,'\\n')
- const doc=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Shelf Care//Club//RU','BEGIN:VEVENT','UID:'+m.id+'@shelfcare','DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(time),'DTEND:'+stamp(time+m.duration*60000),'SUMMARY:'+safe(m.title),'LOCATION:'+safe(place),'END:VEVENT','END:VCALENDAR'].join('\r\n')
+ const safe=s=>String(s??'').replace(/[\\,;]/g,'\\$&').replace(/\r\n|\r|\n/g,'\\n')
+ // RFC 5545 content lines use CRLF and fold at 75 UTF-8 octets.
+ const fold=line=>{
+  const encoder=new TextEncoder()
+  let result='',part='',bytes=0
+  for(const char of line){
+   const n=encoder.encode(char).length
+   if(bytes+n>75){result+=part+'\r\n';part=' ';bytes=1}
+   part+=char;bytes+=n
+  }
+  return result+part
+ }
+ const doc=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Shelf Care//Club//RU','BEGIN:VEVENT','UID:'+safe(m.id)+'@shelfcare','DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(time),'DTEND:'+stamp(time+m.duration*60000),'SUMMARY:'+safe(m.title),'LOCATION:'+safe(place),'END:VEVENT','END:VCALENDAR'].map(fold).join('\r\n')+'\r\n'
  const link=document.createElement('a')
- link.href=URL.createObjectURL(new Blob([doc],{type:'text/calendar'}))
- link.download='ShelfCare.ics'
- link.click()
- setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ link.href=URL.createObjectURL(new Blob([doc],{type:'text/calendar;charset=utf-8'}))
+ link.download='ShelfCare-'+iso(time)+'.ics'
+ link.hidden=true
+ document.body.append(link)
+ try{link.click();message('Файл календаря подготовлен. Откройте его в календаре устройства.')}
+ catch(e){message('Не удалось подготовить файл календаря. Повторите позже.')}
+ finally{link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
 }
 function goChat(){
  const tab=document.querySelector('#mobile')?.shadowRoot?.querySelector('[data-act="tab:chat"]')
@@ -245,9 +327,18 @@ function deepLink(id){
  else if(id)open('detail',id)
 }
 window.addEventListener('shelfcare:meeting',e=>open(e.detail||'list'))
-window.addEventListener('shelfcare:account',()=>{
- if(account!==session()?.user.id){data=null;account=null;if(dialog.open)open()}
+window.addEventListener('shelfcare:account',e=>{
+ const auth=session()
+ if(account!==auth?.user?.id){data=null;account=null;publishCount(0);if(dialog.open)open()}
+ if(auth?.token!==verifiedToken){verifiedToken=undefined;lastPrefetch=0}
+ const state=e.detail
+ if(auth?.token&&state?.user?.id===auth.user?.id&&Number.isFinite(state.lastSyncedAt)&&state.lastSyncedAt>0&&!state.needsReauth){
+  verifiedToken=auth.token;prefetchMeetings()
+ }else if(state?.needsReauth||!auth)verifiedToken=undefined
+ if(account===auth?.user?.id)publishCount(unreadCount)
 })
+window.addEventListener('focus',prefetchMeetings)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)prefetchMeetings()})
 window.addEventListener('shelfcare:push',e=>deepLink(e.detail))
 navigator.serviceWorker?.addEventListener('message',e=>deepLink(e.data?.mid))
 const mid=new URL(location.href).searchParams.get('meeting')
