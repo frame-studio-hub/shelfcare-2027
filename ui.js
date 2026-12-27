@@ -68,3 +68,19 @@ export function swipe(el, cb) {
     { passive: true },
   )
 }
+
+// Isolate device-only reading data by active account. Preserve the legacy guest keys.
+let readerIdentity
+window.addEventListener('shelfcare:account', e => {
+  const id = e.detail?.user?.id
+  readerIdentity = typeof id === 'string' && id ? id : null
+})
+export function readerLocalKey(name, verifiedId = readerIdentity) {
+  let id = verifiedId
+  if (id === undefined) {
+    const auth = session()
+    // Before the core publishes its verified identity, use only a well-formed cached session.
+    id = typeof auth?.token === 'string' && auth.token.length >= 32 && typeof auth?.user?.id === 'string' ? auth.user.id : null
+  }
+  return typeof id === 'string' && id ? name + '.account.' + encodeURIComponent(id) : name
+}

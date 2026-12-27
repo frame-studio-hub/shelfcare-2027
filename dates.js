@@ -1,3 +1,4 @@
+import { readerLocalKey, set } from './ui.js'
 // Each shelf has a separate shuffle bag. Keep recommendations outside the club catalogue.
 const groups = [
 `Вино из одуванчиков|Рэй Брэдбери|Лето в бутылке · Новые кеды · Двенадцать лет
@@ -90,9 +91,10 @@ export function guestBook(i) {
   return {...b,cover,mini:cover,id:i}
 }
 const wishKey='shelfcare.wishes.v1'
+export function writeWishes(value) { return set(readerLocalKey(wishKey), value) }
 export function readWishes() {
   try {
-    const value=JSON.parse(localStorage.getItem(wishKey)||'[]')
+    const value=JSON.parse(localStorage.getItem(readerLocalKey(wishKey))||'[]')
     return Array.isArray(value)?[...new Set(value.filter(t=>typeof t==='string' && t.trim()))]:[]
   } catch { return [] }
 }
@@ -100,6 +102,7 @@ export function offerGuest(dialog,book) {
   const actions=[...dialog.querySelectorAll('[data-book]')]
   for(const action of actions)action.removeAttribute('data-book')
   const reveal=dialog.querySelector('.reveal button'), prize=dialog.querySelector('.prize')
+  prize.querySelector('img')?.removeAttribute('data-mini')
   reveal.querySelector('strong').textContent=book.title
   const note=document.createElement('small')
   reveal.append(note)
@@ -119,7 +122,45 @@ export function offerGuest(dialog,book) {
   }
   for(const action of actions)action.onclick=()=>{
     const list=readWishes()
-    try{localStorage.setItem(wishKey,JSON.stringify(list.includes(book.title)?list.filter(t=>t!==book.title):[book.title,...list]));render()}
+    try{if(!writeWishes(list.includes(book.title)?list.filter(t=>t!==book.title):[book.title,...list]))throw Error('storage');render()}
     catch{note.textContent='Не удалось сохранить на устройстве'}
   }
+}
+
+// Shared wishlist view for the full public website and the phone wrapper.
+export function renderWishes(dialog) {
+  const holder=dialog?.querySelector('[data-wish-list]')
+  if(!holder)return
+  function draw() {
+    holder.replaceChildren()
+    const list=readWishes()
+    if(!list.length){
+      const empty=document.createElement('p')
+      empty.textContent='Список пока пуст. Найдите книгу в «Свидании вслепую».'
+      holder.append(empty)
+      return
+    }
+    for(const title of list){
+      const row=document.createElement('div')
+      row.className='wish-row'
+      const label=document.createElement('span')
+      label.textContent=title
+      const remove=document.createElement('button')
+      remove.type='button';remove.textContent='Убрать'
+      remove.setAttribute('aria-label','Убрать из списка желаний: '+title)
+      remove.onclick=()=>{
+        try { if(!writeWishes(readWishes().filter(t=>t!==title)))throw Error('storage');draw();holder.querySelector('button')?.focus() }
+        catch { const error=holder.querySelector('[role=status]')||document.createElement('p');error.setAttribute('role','status');error.textContent='Не удалось изменить список на устройстве.';holder.append(error) }
+      }
+      row.append(label,remove)
+      holder.append(row)
+    }
+  }
+  draw()
+  const onIdentity=()=>{if(holder.isConnected && dialog.open)draw()}
+  window.addEventListener('shelfcare:account',onIdentity)
+  const cleanup=new MutationObserver(()=>{
+    if(!holder.isConnected || !dialog.open){cleanup.disconnect();window.removeEventListener('shelfcare:account',onIdentity)}
+  })
+  cleanup.observe(dialog,{attributes:true,attributeFilter:['open'],childList:true,subtree:true})
 }

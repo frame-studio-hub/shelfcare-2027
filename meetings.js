@@ -1,6 +1,7 @@
 import {esc, session} from './ui.js'
 
 const api = document.querySelector('meta[name=meetings-api]')?.content || null
+const accountApi='https://shelfcare-accounts-preview.slatinakim9.workers.dev/v1/auth/me'
 const channel = window.webkit?.messageHandlers?.notifications
 const date = time => new Intl.DateTimeFormat('ru', {timeZone:'Europe/Minsk',weekday:'short',day:'numeric',month:'long'}).format(time)
 const iso = time => new Date(time + 10800000).toISOString().slice(0,10)
@@ -18,12 +19,44 @@ async function request(input={}){
  if(!auth?.token)throw Error('Войдите в аккаунт клуба')
  if(!api)throw Error('Сервис встреч ещё не подключён')
  const response=await fetch(api,{method:'POST',headers:{Authorization:'Bearer '+auth.token,'Content-Type':'application/json'},body:JSON.stringify(input),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)})
- const result=await response.json()
- if(!response.ok)throw Object.assign(Error(result.error||'Не удалось выполнить запрос'),{status:response.status})
  if(session()?.token!==auth.token)throw Error('Сеанс изменился')
+ let result
+ try{result=await response.json()}
+ catch{throw Object.assign(Error('Сервис встреч вернул неполный ответ. Повторите позже.'),{status:response.status})}
+ if(!response.ok)throw Object.assign(Error(typeof result?.error==='string'?result.error:'Не удалось выполнить запрос'),{status:response.status,code:result?.code})
  return result
 }
 function message(text){status.textContent=text;status.hidden=!text}
+// Older Workers collapse invalid sessions and upstream failures into the
+// same string. Probe our normal read-only Auth endpoint, through the native
+// URLSession bridge on Mac/iOS. Never log, display or persist the bearer.
+async function sessionHealth(auth){
+ if(!auth?.token)return 'invalid'
+ const signal=AbortSignal.timeout(6000)
+ try{
+  const response=await Promise.race([
+   fetch(accountApi,{method:'GET',headers:{Authorization:'Bearer '+auth.token,'Content-Type':'application/json'},cache:'no-store',credentials:'omit',signal}),
+   new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}))
+  ])
+  if(session()?.token!==auth.token)return 'changed'
+  if(response.status===401)return 'invalid'
+  if(!response.ok)return 'unknown'
+  const profile=await response.json()
+  return profile?.user?.id===auth.user?.id?'valid':'unknown'
+ }catch{return 'unknown'}
+}
+function showAuthProblem(health){
+ data=null
+ account=null
+ document.querySelectorAll('[data-meeting-count]').forEach(x=>x.textContent='')
+ if(health==='invalid'){
+  content.innerHTML='<p data-auth-required>Сеанс клуба больше не действителен. Откройте аккаунт и войдите повторно. Если открыт профиль, сначала нажмите «Выйти из аккаунта». Полка и записи сохраняются для следующего входа.</p><button class="main" data-login>Открыть аккаунт</button><button data-refresh>Проверить снова</button>'
+  message('Требуется повторный вход')
+ }else{
+  content.innerHTML='<p data-auth-unavailable>'+ (health==='valid'?'Вход в аккаунт действителен, но сервер встреч не смог его подтвердить. Повторный вход не требуется.':'Не удалось связаться с сервисом аккаунтов. Не выходите из аккаунта; проверьте подключение и повторите запрос.')+'</p><button class="main" data-refresh>Повторить</button><button data-login>Открыть аккаунт</button>'
+  message('Встречи временно недоступны')
+ }
+}
 function open(view='list',id){
  active=id
  screen=view
@@ -34,7 +67,7 @@ function open(view='list',id){
  render()
  refresh()
  clearInterval(timer)
- timer=setInterval(()=>{if(!content.querySelector('form:focus-within,details[open],form[data-create],form[data-settings]')&&!document.hidden)refresh()},12000)
+ timer=setInterval(()=>{if(!content.querySelector('form:focus-within,details[open],form[data-create],form[data-settings],[data-auth-required]')&&!document.hidden)refresh()},12000)
 }
 dialog.onclose=()=>clearInterval(timer)
 function dateField(value=''){
@@ -94,6 +127,7 @@ function render(){
 }
 async function refresh(input={}){
  if(busy||!session()||!api)return
+ const auth=session()
  busy=true
  try{
   const next=await request(input)
@@ -104,6 +138,13 @@ async function refresh(input={}){
   message(input.op==='broadcast'||input.op==='location'?'Уведомление добавлено в клубе':input.op==='reserve'?'Вы в листе ожидания':input.op==='append'?'Дата добавлена':input.op==='join'?'Ваш выбор сохранён':'')
   document.querySelectorAll('[data-meeting-count]').forEach(x=>x.textContent=data.notices.filter(n=>!n.seen).length||'')
  }catch(e){
+  if(session()?.token!==auth?.token){data=null;account=null;render();return}
+  if(e.status===401||e.code==='account_unavailable'||e.status===503&&e.message==='Не удалось проверить сессию'){
+   const health=e.code==='session_expired'?'invalid':await sessionHealth(auth)
+   if(session()?.token!==auth?.token||health==='changed'){data=null;account=null;render();return}
+   showAuthProblem(health)
+   return
+  }
   // After a conflicting edit, show the current seat rather than asking the user
   // to act on the same stale card again. Do not retry the mutation.
   if(e.status===409&&input.op){try{const current=await request();account=current.uid;data=current;render()}catch{}}

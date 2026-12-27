@@ -1,8 +1,8 @@
 import { authors } from './authors.js'
-import { readWishes } from './dates.js'
+import { readWishes, writeWishes } from './dates.js'
 import { setMobileTheme, toggleSavedBook } from './assets/club-phone.js?v=intro-restored-35'
 import { bookcase } from './bookcase.js'
-import { icon, button, esc, pref, set, personal, session, reduced } from './ui.js'
+import { icon, button, esc, pref, set, personal, session, reduced, readerLocalKey } from './ui.js'
 import { moments } from './moments.js'
 import { reader } from './reader.js'
 import { chat } from './chat.js'
@@ -41,9 +41,18 @@ let timer,
 const months = 'Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' ')
 // Original programme swaps the May and December second picks.
 const programme = [0, 1, 2, 3, 4, 5, 6, 7, 8, 22, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 9, 23]
-const status = () => pref('shelfcare.reader.2027', {}).status || {}
-const recent = () => pref('shelfcare.reader.recent.2027', []).filter((n) => books[n])
-const saved = () => pref('shelfcare-2027', [])
+const status = () => {
+  const value = pref('shelfcare.reader.2027', {})?.status
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? Object.fromEntries(Object.entries(value).filter(([id, state]) => /^\d+$/.test(id) && +id < 24 && [1,2,3].includes(state)))
+    : {}
+}
+const bookIds = (key) => {
+  const value = pref(key, [])
+  return Array.isArray(value) ? [...new Set(value.filter(n => Number.isInteger(n) && n >= 0 && n < 24))] : []
+}
+const recent = () => bookIds(readerLocalKey('shelfcare.reader.recent.2027')).filter((n) => books[n])
+const saved = () => bookIds('shelfcare-2027')
 function toast(text) {
   $('.toast').hidden = false
   $('.toast').textContent = text
@@ -162,7 +171,7 @@ const groups = [
     ],
   ],
 ]
-const closeTitle = (t) => `<div class="sheethead"><h2>${t}</h2>${button('close', 'x', 'Закрыть')}</div>`
+const closeTitle = (t) => `<div class="sheethead"><h2>${esc(t)}</h2>${button('close', 'x', 'Закрыть')}</div>`
 function club() {
   modal(
     closeTitle('Клуб Shelfcare') +
@@ -356,7 +365,7 @@ function profile() {
       ['pop:writersTable', 'feather', 'Писательский стол'],
       ['full:shelf', 'globe-2', 'Полная версия сайта'],
       ['plus', 'sparkles', 'О Shelfcare Plus'],
-    ])}</div></div><p class="version">Shelfcare · 3.4</p>`
+    ])}</div></div><p class="version">Shelfcare · 3.4.2</p>`
   theme()
 }
 function tab(name) {
@@ -399,11 +408,11 @@ function act(action, origin) {
       break
     case 'wishes': {
       const list = readWishes()
-      modal(button('close','x','Закрыть')+'<h2>Хочу прочитать</h2>'+(list.length?list.map((t,i)=>'<button class="row" data-act="forget:'+i+'"><span>'+esc(t)+'</span>Убрать</button>').join(''):'<p>Здесь будут книги, которые вы сохранили в «Свидании вслепую» на этом устройстве.</p>'))
+      modal(button('close','x','Закрыть')+'<h2 data-wish-sheet>Хочу прочитать</h2>'+(list.length?list.map((t,i)=>'<button class="row" data-act="forget:'+i+'"><span>'+esc(t)+'</span>Убрать</button>').join(''):'<p>Здесь будут книги, которые вы сохранили в «Свидании вслепую» на этом устройстве.</p>'))
       break
     }
     case 'forget':
-      set('shelfcare.wishes.v1',readWishes().filter((_,i)=>i!==+v))
+      if (!writeWishes(readWishes().filter((_,i)=>i!==+v))) toast('Не удалось изменить список желаний')
       act('wishes')
       break
     case 'club':
@@ -572,6 +581,7 @@ dialog.addEventListener('close', () => {
 })
 window.addEventListener('shelfcare:remote', refresh)
 window.addEventListener('shelfcare:account', () => {
+  if (sheet.open && sheet.querySelector('[data-wish-sheet]')) act('wishes')
   refresh()
   if (current === 'chat') room.account()
 })

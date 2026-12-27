@@ -38,7 +38,21 @@ export async function prepare(blob, kind) {
   })
   return { blob, wire: { kind, mimeType, dataBase64 } }
 }
+const attachmentTypes = {
+  image: ['image/jpeg', 'image/png', 'image/webp'],
+  voice: ['audio/mp4'],
+  video: ['video/mp4'],
+  videoNote: ['video/mp4'],
+  file: ['application/pdf', 'text/plain'],
+}
+export function validateAttachment(blob, kind) {
+  const allowed = Object.hasOwn(attachmentTypes, kind) && attachmentTypes[kind]
+  if (!blob || !Number.isInteger(blob.size) || blob.size < 1 || blob.size > limit ||
+      !allowed || !allowed.includes(String(blob.type).toLowerCase().split(';')[0]))
+    throw Error('Неподдерживаемый тип или размер вложения.')
+}
 export function display(blob, kind, url) {
+  if (!url.startsWith('blob:')) throw Error('Недопустимый адрес вложения.')
   if (kind === 'image') return `<img class="sentphoto" src="${url}" alt="Фото">`
   if (kind === 'voice') return `<audio controls preload="metadata" src="${url}"></audio>`
   if (kind === 'file')

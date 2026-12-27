@@ -1,5 +1,5 @@
 import { icon, button, esc, session, pref, set, reduced } from './ui.js'
-import { labels, capture, prepare, display } from './media.js'
+import { labels, capture, prepare, display, validateAttachment } from './media.js'
 
 const api = 'https://shelfcare-accounts-preview.slatinakim9.workers.dev/v1/chat/'
 const stamp = (v) => new Date(typeof v === 'number' && v < 1e12 ? v * 1000 : v)
@@ -227,17 +227,25 @@ export function chat(page, ui) {
     }
     async function request(path, method = 'GET', data) {
       if (signal.aborted || session()?.user?.id !== owner || local) throw Error('Сеанс завершён')
-      const resp = await fetch(api + path, {
-        method,
-        signal: AbortSignal.any([signal, AbortSignal.timeout(22000)]),
-        headers: {
-          Authorization: 'Bearer ' + auth.token,
-          ...(data ? { 'Content-Type': 'application/json' } : {}),
-        },
-        body: data ? JSON.stringify(data) : undefined,
-        credentials: 'omit',
-        cache: 'no-store',
-      })
+      let resp
+      try {
+        resp = await fetch(api + path, {
+          method,
+          signal: AbortSignal.any([signal, AbortSignal.timeout(22000)]),
+          headers: {
+            Authorization: 'Bearer ' + auth.token,
+            ...(data ? { 'Content-Type': 'application/json' } : {}),
+          },
+          body: data ? JSON.stringify(data) : undefined,
+          credentials: 'omit',
+          cache: 'no-store',
+        })
+      } catch (error) {
+        if (signal.aborted) throw error
+        throw Error(error?.name === 'TimeoutError'
+          ? 'Сервер чата не ответил вовремя. Повторите попытку.'
+          : 'Нет связи с чатом. Проверьте подключение к интернету.')
+      }
       if (path.startsWith('media/') && resp.ok) return resp.blob()
       const json = await resp.json().catch(() => ({}))
       if (!resp.ok)
@@ -316,7 +324,8 @@ export function chat(page, ui) {
         const result = await request(
           'messages?limit=40' + (past ? '&before=' + encodeURIComponent(before) : ''),
         )
-        if (signal.aborted || !Array.isArray(result.messages) || sending || mutating) return
+        if (signal.aborted || sending || mutating) return
+        if (!Array.isArray(result?.messages)) throw Error('Сервер чата вернул неполный ответ. Повторите попытку.')
         const batch = result.messages,
           first = !items.length,
           was = JSON.stringify(items)
@@ -847,6 +856,7 @@ export function chat(page, ui) {
           try {
             const blob = await request('media/' + encodeURIComponent(id))
             if (signal.aborted) return
+            validateAttachment(blob, kind)
             const html = display(blob, kind, store(blob))
             media.set(id, html)
             trigger.outerHTML = html
@@ -887,7 +897,7 @@ export function chat(page, ui) {
     enter,
     leave,
     account() {
-      if ((session()?.user.id || null) !== (channel?.owner || null)) {
+      if ((session()?.user?.id || null) !== (channel?.owner || null)) {
         preview = false
         enter()
       }
