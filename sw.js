@@ -1,9 +1,9 @@
 // Offline shell repair: required boot graph and best-effort secondary assets.
-const name = 'shelfcare-mobile-v3.4.3-28'
+const name = 'shelfcare-mobile-v3.4.4-30'
 const hasApp = true
 const required = [
   "./app.html",
-  "./app.js",
+  "./app.js?v=release-30",
   "./assets/AlegreyaSans-Italic.ttf",
   "./assets/bad-script-cyrillic-400-normal-BYMMm_td.woff",
   "./assets/bad-script-cyrillic-400-normal-DiCCMyg0.woff2",
@@ -15,7 +15,7 @@ const required = [
   "./assets/bad-script-latin-ext-400-normal-DjyfEC8y.woff2",
   "./assets/bad-script-vietnamese-400-normal-C5jSRoDx.woff",
   "./assets/bad-script-vietnamese-400-normal-MuYgymKV.woff2",
-  "./assets/club-phone.js?v=intro-restored-35",
+  "./assets/club-phone.js?v=release-30",
   "./assets/cormorant-garamond-cyrillic-600-italic-Bp4BYShX.woff2",
   "./assets/cormorant-garamond-cyrillic-600-italic-DP5iIMI9.woff",
   "./assets/cormorant-garamond-cyrillic-600-normal-C2atO-64.woff2",
@@ -36,7 +36,7 @@ const required = [
   "./assets/cormorant-garamond-vietnamese-600-italic-C3DTNE_9.woff2",
   "./assets/cormorant-garamond-vietnamese-600-normal-BoXdMtcr.woff2",
   "./assets/cormorant-garamond-vietnamese-600-normal-C4HEjEaf.woff",
-  "./assets/index-B8GcbIEf.js?v=intro-restored-35",
+  "./assets/index-B8GcbIEf.js?v=release-30",
   "./assets/index-BnayrW0b.css?v=timur-slider-1",
   "./assets/logo-DxoMsz4v.svg",
   "./assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2",
@@ -78,7 +78,7 @@ const required = [
   "./meet-location-cleanup.js?v=city-only-1",
   "./meet-location.css",
   "./meetings.css",
-  "./meetings.js",
+  "./meetings.js?v=release-30",
   "./mobile-app-audio.js?v=app-quality-1",
   "./mobile-app-polish.css?v=app-quality-1",
   "./mobile-app.css?v=app-full-mobile-4",

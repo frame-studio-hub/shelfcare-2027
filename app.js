@@ -1,6 +1,6 @@
 import { authors } from './authors.js'
 import { readWishes, writeWishes } from './dates.js'
-import { setMobileTheme, toggleSavedBook } from './assets/club-phone.js?v=intro-restored-35'
+import { setMobileTheme, toggleSavedBook } from './assets/club-phone.js?v=release-30'
 import { bookcase } from './bookcase.js'
 import { icon, button, esc, pref, set, personal, session, reduced, readerLocalKey } from './ui.js'
 import { moments } from './moments.js'
@@ -365,7 +365,7 @@ function profile() {
       ['pop:writersTable', 'feather', 'Писательский стол'],
       ['full:shelf', 'globe-2', 'Полная версия сайта'],
       ['plus', 'sparkles', 'О Shelfcare Plus'],
-    ])}</div></div><p class="version">Shelfcare · 3.4.3</p>`
+    ])}</div></div><p class="version">Shelfcare · 3.4.4</p>`
   theme()
 }
 function tab(name) {
