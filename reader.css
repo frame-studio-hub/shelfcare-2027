@@ -1,0 +1,555 @@
+html.handheld,
+html.handheld body {
+  overflow: hidden !important;
+  margin: 0 !important;
+  height: 100% !important;
+}
+.handheld body > header,
+.handheld body > main {
+  display: none !important;
+}
+html:not(.handheld) body {
+  padding-bottom: calc(68px + env(safe-area-inset-bottom)) !important;
+}
+html:not(.handheld) body > header {
+  margin-top: env(safe-area-inset-top) !important;
+}
+html body > .analytics-consent:not(:has([data-analytics-close])) {
+  display: none !important;
+}
+.handheld body > .analytics-consent {
+  z-index: 10000 !important;
+}
+html body dialog[open] {
+  overscroll-behavior: contain !important;
+}
+html body dialog[open]:not(.bookroom) {
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 18px) !important;
+}
+html body dialog[open]:not(.bookroom) :is(input, textarea, select) {
+  font-size: 16px !important;
+}
+html body dialog[open] > .close {
+  min-width: 42px !important;
+  min-height: 42px !important;
+}
+#app-camera-dialog,
+#app-plus-dialog {
+  margin: 0 !important;
+}
+#app-camera-dialog :is(small, p, .app-filter, button:not(.app-camera-close)),
+#app-plus-dialog :is(p, button) {
+  font-size: 13px !important;
+}
+#app-camera-dialog [hidden] {
+  display: none !important;
+}
+html body dialog.bookroom[open] {
+  --bg: #fcf1da !important;
+  --fg: #3d3026 !important;
+  --weak: #806958 !important;
+  --rule: #dfcfb4 !important;
+  --wash: #efdfc3 !important;
+  --roompad: clamp(16px, 5vw, 36px) !important;
+  position: fixed !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  max-height: none !important;
+  max-width: none !important;
+  transform: none !important;
+  overflow: hidden !important;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left) !important;
+  margin: 0 !important;
+  background: var(--bg) !important;
+  color: var(--fg) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  font:
+    550 14px/1.45 'Manrope Variable',
+    system-ui,
+    sans-serif !important;
+}
+html body dialog.bookroom[open][data-room-theme='dark'] {
+  --bg: #181821 !important;
+  --fg: #e4dfd9 !important;
+  --weak: #afa9bc !important;
+  --rule: #363340 !important;
+  --wash: #2d2b3b !important;
+  color-scheme: dark !important;
+}
+html body dialog.bookroom[open][data-room-theme='light'] {
+  --bg: #fff !important;
+  --fg: #1f2332 !important;
+  --weak: #6a6d7f !important;
+  --rule: #e4e6ed !important;
+  --wash: #f3f4f8 !important;
+}
+html body dialog.bookroom[open]::before,
+html body dialog.bookroom[open]::after {
+  display: none !important;
+}
+html body dialog.bookroom[open] > .close {
+  position: absolute !important;
+  inset: calc(6px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) auto auto !important;
+  z-index: 7 !important;
+  color: var(--fg) !important;
+  background: var(--wash) !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 50% !important;
+  width: 42px !important;
+  height: 42px !important;
+}
+html body dialog.bookroom[open] .room-inner {
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  max-width: 840px !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: auto !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+  color: var(--fg) !important;
+  background: none !important;
+}
+html body dialog.bookroom[open] .room-inner {
+  & [hidden],
+  & .room-title,
+  & .room-tip,
+  & .room-running,
+  & .room-format,
+  & .room-ornament,
+  & .room-source:empty {
+    display: none !important;
+  }
+  & button,
+  & select,
+  & input,
+  & textarea,
+  & a {
+    color: inherit !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    min-width: 0 !important;
+    background: none !important;
+    font: inherit !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    min-height: 40px !important;
+    border-radius: 12px !important;
+    padding: 5px 9px !important;
+  }
+  & svg {
+    width: 20px !important;
+    height: 20px !important;
+    flex: none !important;
+  }
+  & .room-bar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin: 0 !important;
+    padding: 0 62px 0 8px !important;
+    gap: 7px !important;
+    min-height: 54px !important;
+    border-bottom: 1px solid var(--rule) !important;
+    background: none !important;
+  }
+  & .room-bar strong {
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-size: 13px !important;
+  }
+  & .room-tabs {
+    display: flex !important;
+    flex: none !important;
+    gap: 2px !important;
+    padding: 2px !important;
+    background: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+  }
+  & .room-tabs button {
+    font-size: 12px !important;
+    min-height: 36px !important;
+    font-weight: 700 !important;
+  }
+  & button[aria-pressed='true'],
+  & button[aria-expanded='true'] {
+    background: var(--wash) !important;
+    color: var(--fg) !important;
+  }
+  & [data-room-back] {
+    display: grid !important;
+    place-items: center !important;
+    min-width: 40px !important;
+  }
+  & [data-room-back] span {
+    display: none !important;
+  }
+  & .room-read:not([hidden]) {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    flex: 1 !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    position: relative !important;
+    background: none !important;
+  }
+  & .room-tools,
+  & .room-controls {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-around !important;
+    gap: 0 !important;
+    flex: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+    border: 0 !important;
+  }
+  & .room-controls :is(button, a) {
+    display: grid !important;
+    place-items: center !important;
+    font-size: 0 !important;
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+  }
+  & .room-controls [hidden],
+  & .room-controls span {
+    display: none !important;
+  }
+  & .room-outline:not([hidden]) {
+    display: block !important;
+    font-size: 0 !important;
+    padding: 0 var(--roompad) !important;
+    margin: 0 !important;
+    flex: none !important;
+  }
+  & .room-outline select {
+    font-size: 13px !important;
+    color: var(--weak) !important;
+    font-weight: 680 !important;
+    min-height: 36px !important;
+    height: 36px !important;
+    width: 100% !important;
+    text-align: center !important;
+    max-width: none !important;
+    background: var(--wash) !important;
+  }
+  & .room-viewport {
+    width: 100% !important;
+    max-width: 730px !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    border: 0 !important;
+    overflow: auto !important;
+    scrollbar-width: none !important;
+    overscroll-behavior: contain !important;
+    padding: 22px var(--roompad) 36px !important;
+    background: none !important;
+    box-shadow: none !important;
+    touch-action: pan-y pinch-zoom !important;
+  }
+  & .room-text {
+    margin: 0 !important;
+    text-align: left !important;
+    letter-spacing: normal !important;
+    color: var(--fg) !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    user-select: text !important;
+    -webkit-user-select: text !important;
+  }
+  & .room-steps:not([hidden]),
+  & .room-progress:not([hidden]) {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 var(--roompad) !important;
+    gap: 10px !important;
+    flex: none !important;
+    border: 0 !important;
+    width: 100% !important;
+    color: var(--weak) !important;
+  }
+  & .room-steps:not([hidden]) {
+    border-top: 1px solid var(--rule) !important;
+  }
+  & .room-steps button {
+    min-width: 46px !important;
+    min-height: 44px !important;
+    display: grid !important;
+    place-items: center !important;
+  }
+  & .room-page-form,
+  & .room-page-form label {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    font-size: 13px !important;
+    margin: 0 !important;
+  }
+  & [data-room-page] {
+    font-size: 16px !important;
+    text-align: center !important;
+    padding: 0 !important;
+    width: 56px !important;
+    color: var(--fg) !important;
+  }
+  & .room-progress progress {
+    display: none !important;
+  }
+  & .room-progress input {
+    width: 100% !important;
+    min-height: 28px !important;
+    height: 28px !important;
+    accent-color: var(--weak) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  & .room-progress {
+    font-size: 12px !important;
+  }
+  & .room-panel:not([hidden]),
+  & .reading-drawer:not([hidden]),
+  & .room-lookup:not([hidden]) {
+    position: absolute !important;
+    inset: 45px 8px auto !important;
+    display: grid !important;
+    z-index: 6 !important;
+    gap: 10px !important;
+    border: 1px solid var(--rule) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 16px 40px #17102423 !important;
+    background: var(--bg) !important;
+    color: var(--fg) !important;
+    max-height: calc(100% - 55px) !important;
+    overflow: auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 15px !important;
+  }
+  & .room-lookup:not([hidden]) {
+    inset: auto 10px 12px !important;
+  }
+  & :is(.reading-drawer, .room-panel, .room-lookup) :is(select, input, button) {
+    background: var(--wash) !important;
+    color: var(--fg) !important;
+    font-size: 14px !important;
+  }
+  & .room-panel :is(input, select),
+  & .room-language select {
+    font-size: 16px !important;
+    max-width: 100% !important;
+  }
+  & .room-notes:not([hidden]) {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    min-height: 0 !important;
+    overflow: auto !important;
+  }
+  & .room-notes textarea {
+    width: 100% !important;
+    font-size: 18px !important;
+    line-height: 1.55 !important;
+    background: var(--wash) !important;
+    padding: 16px !important;
+    flex: 1 !important;
+  }
+  &.clean .room-outline,
+  &.clean .room-progress,
+  &.clean .room-controls > :not([data-room-fullscreen]) {
+    display: none !important;
+  }
+  &.clean .room-tools {
+    position: absolute !important;
+    top: 3px !important;
+    right: 5px !important;
+    width: 44px !important;
+    z-index: 2 !important;
+    background: var(--wash) !important;
+    border-radius: 50% !important;
+  }
+}
+@media (max-height: 500px) {
+  html body dialog.bookroom[open] .room-inner .room-outline {
+    display: none !important;
+  }
+  html body dialog.bookroom[open] .room-inner .room-progress {
+    display: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+html body dialog.bookroom[open] .room-inner [data-room-back] {
+  position: static !important;
+  inset: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  flex: none !important;
+}
+html body dialog.bookroom[open] .room-inner .room-controls [hidden] {
+  display: none !important;
+}
+html body dialog.bookroom[open] .room-inner .room-bar strong {
+  flex: 1 !important;
+}
+html body dialog.bookroom[open] .room-inner .room-controls a:not([hidden]) {
+  width: 44px !important;
+  margin: 0 !important;
+  position: static !important;
+  opacity: 1 !important;
+}
+html body dialog.bookroom[open] .room-inner .room-controls a svg {
+  display: block !important;
+}
+html body dialog.bookroom[open] .room-inner .room-source {
+  font-size: 13px !important;
+}
+html:not(.handheld) body #mobile[full] {
+  z-index: 1900;
+}
+html body dialog.bookroom[open] .room-inner .room-recordings-host details summary {
+  padding: 10px 0 !important;
+  font-weight: 720 !important;
+}
+html body dialog.bookroom[open] .room-inner .room-recordings-host audio {
+  max-width: 100% !important;
+}
+html body dialog.bookroom[open] .room-inner .room-language {
+  display: grid !important;
+  grid-template-columns: 1fr 1.4fr !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+html body dialog.bookroom[open] .room-inner .room-language-status {
+  grid-column: 1/-1 !important;
+  font-size: 12px !important;
+  color: var(--weak) !important;
+}
+html body dialog.bookroom[open] .room-inner .room-language[hidden] {
+  display: none !important;
+}
+html body dialog.film-guide[open] {
+  margin: auto !important;
+  position: fixed !important;
+  inset: 0 !important;
+  overflow-x: hidden !important;
+}
+html body dialog.film-guide[open] > .close {
+  display: none !important;
+}
+html body dialog.film-guide[open] .film-guide-top {
+  width: 100% !important;
+  padding: 9px 14px !important;
+}
+html body dialog.film-guide[open] .film-guide-top .close {
+  position: static !important;
+  min-height: 42px !important;
+  min-width: 42px !important;
+}
+html body dialog.film-guide[open] header.film-guide-hero {
+  position: relative !important;
+  inset: auto !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  height: auto !important;
+  min-height: 200px !important;
+}
+html body dialog.film-guide[open] .film-guide-content {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 18px !important;
+  overflow-wrap: anywhere !important;
+}
+html body dialog.album[open] {
+  overflow-x: clip !important;
+}
+html
+  body
+  dialog[open]
+  :is(.film-guide-hero-copy, .film-guide-note, .film-guide-section, .film-guide-footer) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+html body dialog.bookroom[open] .room-inner .room-selection {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+html body dialog.bookroom[open] .room-inner .room-lookup button {
+  flex: auto !important;
+}
+html body dialog.bookroom[open] .room-inner .room-lookup .room-excerpt {
+  max-height: 17dvh !important;
+  overflow: auto !important;
+}
+
+html body dialog.bookroom[open] .room-inner .page-marks { display:flex; flex-wrap:wrap; gap:5px }
+html body dialog.bookroom[open] .room-inner .page-marks:empty { display:none }
+html body dialog.bookroom[open] .room-inner .room-tabs { background:var(--wash) !important; border-radius:13px !important }
+html body dialog.bookroom[open] .room-inner .room-tabs button[aria-pressed=true] { background:var(--bg) !important; box-shadow:0 1px 4px #23180320 !important }
+html body dialog.bookroom[open] .room-inner .room-viewport { background:linear-gradient(var(--bg),transparent 9px) local !important }
+html body dialog.bookroom[open] .room-inner .room-progress input[type=range] { accent-color:var(--fg) }
+@media(prefers-reduced-motion:no-preference) {
+  html body dialog.bookroom[open] .room-inner :is(.reading-drawer,.room-panel):not([hidden]) { animation:reader-sheet .18s ease-out }
+  @keyframes reader-sheet { from { opacity:0; transform:translateY(-6px) } }
+}
+
+.room-viewport {touch-action:pan-y pinch-zoom}
+.room-viewport.turning,.turning * {-webkit-user-select:none!important;user-select:none!important}
+.leaf-stack {position:absolute;overflow:hidden;pointer-events:none;isolation:isolate;z-index:4;background:var(--bg)}
+.leaf-stack .paper-copy {pointer-events:none;box-sizing:border-box}
+.leaf-stack .paper-copy:nth-child(3) {background-color:var(--bg)!important}
+.leaf-fold,.leaf-shade {position:absolute;left:0;top:-8%;height:116%;transform-origin:0 50%;pointer-events:none}
+.leaf-shade {width:24%;background:linear-gradient(90deg,#160f0b,transparent)}
+.leaf-fold {overflow:hidden;background:var(--bg);border-radius:5% 0 0 5%;box-shadow:-4px 1px 10px #19110c2e}
+.leaf-fold .paper-copy {opacity:.08;top:7%!important}
+.leaf-fold::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#34231438,#fffbef4a 24%,#fff7da29 49%,#4e392334 88%,#31200e59 99%,#fff9dc91)}
+
+html body .catalog .archive-book {display:grid!important;grid-template-columns:clamp(48px,15vw,68px) minmax(0,1fr) auto;align-items:center;gap:12px}
+.archive-book .archive-jacket {display:block;width:clamp(48px,15vw,68px);height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:2px 6px 6px 2px;box-shadow:0 5px 12px #160e2233}
+.archive-book h3 {overflow-wrap:anywhere}
+.rendezvous .reveal small {display:block;font:600 13px/1.5 system-ui;margin-top:10px;color:inherit}
+html body dialog.bookroom[open] .room-inner .leaf-stack .paper-copy {background:var(--bg)!important}
+html body dialog.bookroom[open] .room-inner .leaf-stack .leaf-fold .paper-copy {top:7%!important}
+body[data-view=archive2026] > header,body[data-view=archive2026] .program-years {display:none!important}
+body[data-view=archive2026] .archive-program {padding-top:calc(12px + env(safe-area-inset-top))!important}
+@media (max-width:700px) {
+  .archive-program .archive-layout {display:flex!important;flex-direction:column!important}
+  .archive-program .archive-month-list {order:0!important;width:100%}
+  .archive-program .archive-ranking {order:1!important;width:100%}
+  .archive-program .archive-opening h1 {font-size:clamp(32px,9vw,46px)}
+  .archive-program .archive-months {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px}
+  .archive-program .archive-months button {padding:8px 0!important;font-size:12px;min-height:37px}
+}

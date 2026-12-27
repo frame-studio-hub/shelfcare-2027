@@ -1,0 +1,44 @@
+#club-meetings {
+ --ink:#292144; --panel:#fff; --base:#f9f6fc; --muted:#66597b; --tint:#eee6fa; --stroke:#e6dcef;
+ width:min(94vw,540px);max-width:100%;max-height:90dvh;padding:0;border:0;border-radius:26px;
+ background:var(--base);color:var(--ink);font:500 15px/1.5 "Manrope Variable",system-ui,sans-serif;
+ box-shadow:0 12px 70px #21153649;overscroll-behavior:contain;
+}
+body.night #club-meetings{--ink:#f8f2ff;--panel:#2b2543;--base:#1a1731;--muted:#cabeda;--tint:#42375d;--stroke:#4e4169;color-scheme:dark}
+#club-meetings::backdrop{background:#1b143c66;backdrop-filter:blur(6px)}
+#club-meetings *{box-sizing:border-box}
+#club-meetings header,#club-meetings .line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#club-meetings header{position:sticky;top:0;z-index:1;background:var(--base);padding:9px 16px;border-bottom:1px solid var(--stroke);min-height:60px}
+#club-meetings header strong{font-size:17px}
+#club-meetings header button{width:auto;padding:0 9px;background:none;border:0}
+#club-meetings [data-close]{font-size:26px}
+#club-meetings section{padding:18px 20px max(20px,env(safe-area-inset-bottom));display:grid;gap:12px;min-width:0}
+#club-meetings h2,#club-meetings h3,#club-meetings p{margin:0;color:inherit;letter-spacing:normal;text-transform:none;overflow-wrap:anywhere}
+#club-meetings h2{font:600 32px/1.1 'Cormorant Garamond',Georgia,serif}
+#club-meetings h3{font-size:17px;margin:12px 0 0}
+#club-meetings small,#club-meetings p{font-size:14px;color:var(--muted)}
+#club-meetings button,#club-meetings input:not([type=checkbox]),#club-meetings textarea{
+ width:100%;border:1px solid var(--stroke);border-radius:13px;background:var(--panel);
+ color:var(--ink);min-height:45px;padding:10px 13px;font:600 14px/1.4 "Manrope Variable",system-ui,sans-serif;
+ text-transform:none;letter-spacing:normal;white-space:normal;overflow-wrap:anywhere;box-shadow:none
+}
+#club-meetings button.main{background:#644493;color:#fff;border:0}
+#club-meetings button.event,#club-meetings button.notice{text-align:left;display:grid;gap:4px;padding:16px}
+#club-meetings article,#club-meetings details{border-radius:18px;background:var(--panel);border:1px solid var(--stroke);padding:16px;display:grid;gap:10px;scroll-margin-top:70px}
+#club-meetings article.selected{border-color:#9c80cd;background:var(--tint)}
+#club-meetings progress{height:6px;width:100%;accent-color:#8861bf}
+#club-meetings label,#club-meetings form,#club-meetings [data-dates]{display:grid;gap:9px;min-width:0}
+#club-meetings form{gap:14px}
+#club-meetings label:has(input[type=checkbox]){display:flex;align-items:center;min-height:44px}
+#club-meetings textarea,#club-meetings input:not([type=checkbox]){font-size:16px;min-width:0}
+#club-meetings textarea{min-height:95px;resize:vertical}
+#club-meetings summary{cursor:pointer;font-weight:700;padding:8px 0}
+#club-meetings [role=status]{padding:12px 20px;background:var(--tint);font-size:14px}
+#club-meetings [hidden]{display:none}
+#club-meetings [data-back]{font-size:13px}
+@media(max-width:540px){#club-meetings{width:100%;margin:auto auto 0;border-radius:24px 24px 0 0}#club-meetings section{padding-inline:15px}}
+@media(prefers-reduced-motion:no-preference){#club-meetings[open]{animation:meeting-entry .25s ease-out}@keyframes meeting-entry{from{opacity:0;transform:translateY(12px)}}}
+#club-meetings .wait-list {border:1px solid color-mix(in srgb,currentColor 16%,transparent);background:color-mix(in srgb,#a781c6 10%,transparent)}
+#club-meetings .wait-list h3{font-size:20px;letter-spacing:-.5px;margin:0 0 6px}
+#club-meetings .wait-list p{font-size:15px;line-height:1.52}
+#club-meetings .wait-list button {white-space:normal;height:auto;min-height:46px}

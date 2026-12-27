@@ -1,5 +1,5 @@
-const CACHE_NAME = 'shelfcare-shell-v48'
-const PRECACHE = [
+const name = 'shelfcare-mobile-v3.4-25'
+const files = [...[
   './mobile-app-audio.js?v=app-quality-1', './mobile-app-polish.css?v=app-quality-1', './audio/user-playlists.json',
   './mobile-app.js?v=app-full-mobile-4', './mobile-app.css?v=app-full-mobile-4',
   './', './index.html', './manifest.webmanifest', './mark.svg', './pwa-icon-192.png', './pwa-icon-512.png',
@@ -7,39 +7,102 @@ const PRECACHE = [
   './writers/coffee-notes.webp', './writers/just-write.webp', './writers/gift-book.webp',
   './writers/gift-wrapped-book.webp', './writers/gift-candle.webp',
   './assets/merch/shelfcare-datesby-01.webp', './assets/merch/shelfcare-datesby-02.webp'
+],
+ './app.html',
+  './meetings.js', './meetings.css', './ui.js', './glyphs.js',
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './mark.svg',
+  './club-logo.jpg',
+  './assets/logo-DxoMsz4v.svg',
+  './native.js',
+  './app.js',
+  './bookcase.js',
+  './authors.js',
+  './phone-intro.css?v=club-story-24',
+  './phone.css?v=club-story-4',
+  './assets/shelfcare-intro-pair.webp',
+  ...Array.from({length:24}, (_, i) => './authors/' + i + ([3,14,20].includes(i)?'.jpg':'.webp')),
+  './atelier.css?v=34','./dates.js','./leaf.js',
+  './assets/club-phone.js?v=timur-slider-1','./assets/index-BnayrW0b.css?v=timur-slider-1',
+  ...Array.from({length:22},(_,i)=>'./archive/'+i+'.webp'),
+  ...Array.from({length:24},(_,i)=>'./portraits/'+i+'.json'),
+  ...Array.from({length:48},(_,i)=>'./life/'+Math.floor(i/2)+'-'+(i%2)+'.webp'),
+  './chat.js',
+  './chat.css',
+  './ui.js',
+  './media.js',
+  './reader.css',
+  './reader.js',
+  './shell.css',
+  './audio.js',
+  './moments.js',
+  './glyphs.js',
+  './paper.svg',
+  './texts/index.json',
+  './audio/user-playlists.json',
+  ...Array.from({ length: 24 }, (_, i) => './covers/' + i + '.webp'),
 ]
-
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(PRECACHE)).then(() => self.skipWaiting()))
-})
-
-self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()))
-})
-
-self.addEventListener('fetch', event => {
-  const request = event.request
-  if (request.method !== 'GET') return
-  const url = new URL(request.url)
-  if (url.origin !== self.location.origin) return
-
-  if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).then(response => {
-      const copy = response.clone()
-      caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy))
-      return response
-    }).catch(() => caches.match('./index.html')))
+self.addEventListener('install', (e) =>
+  e.waitUntil(
+    caches
+      .open(name)
+      .then((c) => c.addAll([...new Set(files)]))
+      .then(() => self.skipWaiting()),
+  ),
+)
+self.addEventListener('activate', (e) =>
+  e.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys.filter((k) => k.startsWith('shelfcare-mobile-') && k !== name).map((k) => caches.delete(k)),
+        ),
+      )
+      .then(() => self.clients.claim()),
+  ),
+)
+self.addEventListener('fetch', (e) => {
+  const r = e.request,
+    url = new URL(r.url)
+  if (
+    r.method !== 'GET' ||
+    url.origin !== location.origin ||
+    r.headers.has('range') ||
+    url.pathname.endsWith('.mp4')
+  )
     return
-  }
-
-  event.respondWith(caches.match(request).then(cached => {
-    if (cached) return cached
-    return fetch(request).then(response => {
-      if (response.ok && (url.pathname.includes('/assets/') || /\.(?:css|js|svg|png|webp|woff2?)$/i.test(url.pathname))) {
-        const copy = response.clone()
-        caches.open(CACHE_NAME).then(cache => cache.put(request, copy))
+  e.respondWith(
+    (async () => {
+      const cache = await caches.open(name),
+        key = r.mode === 'navigate' ? (url.pathname.endsWith('/app.html') ? './app.html' : './index.html') : r
+      try {
+        const response = await fetch(r)
+        if (response.ok) await cache.put(key, response.clone()).catch(() => {})
+        return response
+      } catch {
+        return (await cache.match(key)) || Response.error()
       }
-      return response
-    })
+    })(),
+  )
+})
+
+self.addEventListener('push', event => {
+  const data = event.data?.json()
+  if (!data?.body) return
+  event.waitUntil(self.registration.showNotification('Shelf Care', {
+    body:data.body, data:{mid:data.mid}, icon:'./pwa-icon-192.png', tag:data.mid
   }))
+})
+self.addEventListener('notificationclick', event => {
+  event.notification.close()
+  const mid=event.notification.data.mid
+  event.waitUntil((async()=>{
+    const tabs=await self.clients.matchAll({type:'window',includeUncontrolled:true})
+    const tab=tabs.find(client=>client.url.startsWith(self.registration.scope))
+    if(tab){await tab.focus();tab.postMessage({mid})}
+    else await self.clients.openWindow('./?meeting='+encodeURIComponent(mid))
+  })())
 })

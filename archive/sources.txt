@@ -1,0 +1,3 @@
+Программа Shelfcare 2026. Миниатюры оригинальных изданий.
+0–19 и 21 — Open Library Covers, https://openlibrary.org/dev/docs/api/covers
+20 — Издательство АСТ, https://www.litres.ru/book/guzel-yahina/zuleyha-otkryvaet-glaza-9527389/

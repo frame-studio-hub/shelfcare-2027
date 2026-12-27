@@ -15,7 +15,12 @@
         url.searchParams.set('app', '1')
         history.replaceState(null, '', url)
       }
-      if (url.searchParams.get('app') === '1') document.documentElement.classList.add('shelfcare-app-mode')
+      if (url.searchParams.get('app') === '1') {
+        const target = new URL('./app.html', location.href)
+        target.search = url.search
+        target.hash = url.hash
+        location.replace(target.href)
+      }
     })()
   </script>
   <title>Shelfcare • Книжный клуб · 2026 и 2027</title>
