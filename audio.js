@@ -12,28 +12,30 @@ export function audioShelf(page, { head, toast, act, cover }) {
   const $ = (q) => page.querySelector(q)
   const time = (t) =>
     isFinite(t) ? Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') : '0:00'
+  const countTracks = n => n + ' ' + (n % 100 >= 11 && n % 100 <= 14 ? 'треков' : n % 10 === 1 ? 'трек' : [2,3,4].includes(n % 10) ? 'трека' : 'треков')
   function render() {
     const b = album && books[album.id]
     page.innerHTML =
       head('Аудио', album ? button('local', 'plus', 'Добавить аудиофайлы') : '') +
       `
     <input type="file" id="local" multiple accept="audio/*" hidden>
-    <div class="deck" hidden>
-      <b></b><small></small>
-      <input type="range" min="0" value="0" step=".1" aria-label="Перемотка">
+    <div class="deck" hidden role="region" aria-label="Аудиоплеер">
+      <small class="deck-label">Сейчас в плеере</small><b></b><small></small>
+      <input type="range" min="0" max="1" value="0" step=".1" aria-label="Позиция в аудиозаписи">
       <div class="timing"><span>0:00</span><span>0:00</span></div>
-      <div class="transport">${button('slow', 'timer', 'Выключить через 15 минут')}${button('prev', 'skip-back', 'Предыдущий трек')}${button('pause', 'play', 'Воспроизвести')}${button('next', 'skip-forward', 'Следующий трек')}<button data-act="speed">1×</button></div>
+      <div class="transport">${button('slow', 'timer', 'Выключить через 15 минут')}${button('prev', 'skip-back', 'Предыдущий трек')}${button('pause', 'play', 'Воспроизвести')}${button('next', 'skip-forward', 'Следующий трек')}<button data-act="speed" aria-label="Скорость воспроизведения: 1×" title="Изменить скорость">1×</button></div>
     </div>
     ${
       b
         ? `<button data-act="albums" class="back">${icon('chevron-left', 18)} Все плейлисты</button>
-    <button class="recordbook" data-act="info:${b.id}">${cover(b)}<span><h2>${esc(b.title)}</h2><small>${esc(b.author)}</small></span></button>
-    <button class="primary" data-act="local">${icon('plus', 18)} Добавить с устройства</button>
-    <p class="hint">Выберите свои аудиофайлы по названиям или в порядке треков. Они останутся на устройстве до закрытия приложения.</p>
-    <div class="group">${album.tracks.map((t, i) => `<button class="row" data-track="${i}"><small>${String(i + 1).padStart(2, '0')}</small><span>${esc(t.title)}<small>${esc(files.get(t.id)?.name || 'Выбрать файл')}</small></span>${icon(files.has(t.id) ? 'circle-play' : 'plus')}</button>`).join('')}</div>`
-        : `<div class="recordings"><div class="tag">Аудиокниги · English</div><h2>Слушать по главам</h2><p>Записи LibriVox в читалке</p>${[6, 10, 18].map((id) => `<button data-act="listen:${id}">${esc(books[id].title)} ${icon('arrow-up-right', 16)}</button>`).join('')}</div>
-    <div class="rowtitle"><h2>Плейлисты</h2><small>${lists.length} подборок</small></div>
-    <div class="albums">${lists.map((l) => `<button class="row" data-album="${l.id}">${cover(books[l.id])}<span>${esc(books[l.id].title)}<small>${l.tracks.length} треков</small></span>${icon('chevron-right')}</button>`).join('')}</div>`
+    <button class="recordbook" data-act="info:${b.id}" aria-label="О книге: ${esc(b.title)}">${cover(b)}<span><span class="tag">Плейлист · ${countTracks(album.tracks.length)}</span><h2>${esc(b.title)}</h2><small>${esc(b.author)}</small></span>${icon('chevron-right',16)}</button>
+    <button class="primary audio-import" data-act="local">${icon('plus', 18)} Выбрать аудиофайлы</button>
+    <p class="hint">Добавьте свои файлы по названиям или в порядке списка. Они останутся на устройстве до закрытия приложения.</p>
+    <div class="tracks" aria-label="Треки плейлиста">${album.tracks.map((t, i) => `<button class="row" data-track="${i}" data-ready="${files.has(t.id)}" aria-label="${files.has(t.id) ? 'Воспроизвести' : 'Выбрать файл для'}: ${esc(t.title)}"><small class="track-no">${String(i + 1).padStart(2, '0')}</small><span class="track-label">${esc(t.title)}<small>${esc(files.get(t.id)?.name || 'Нужен файл с устройства')}</small></span><span class="track-action" aria-hidden="true">${icon(files.has(t.id) ? 'circle-play' : 'plus')}</span></button>`).join('')}</div>`
+        : `<div class="recordings"><div class="tag">LibriVox · English</div><h2>Слушать по главам</h2><p>3 книги · английский язык</p>${[6, 10, 18].map((id) => `<button data-act="listen:${id}" aria-label="Слушать аудиокнигу: ${esc(books[id].title)}"><span>${esc(books[id].title)}</span>${icon('arrow-up-right', 16)}</button>`).join('')}</div>
+    <div class="rowtitle"><h2>Музыка к книгам</h2><small>${lists.length} подборок</small></div>
+    <p class="album-subtitle">Выберите книгу, затем свои аудиофайлы.</p>
+    <div class="albums">${lists.map((l) => `<button class="row" data-album="${l.id}">${cover(books[l.id])}<span>${esc(books[l.id].title)}<small>${countTracks(l.tracks.length)}<span class="album-meta">${esc(books[l.id].author)}</span></small></span>${icon('chevron-right')}</button>`).join('')}</div>`
     }
     `
     $('.deck input').oninput = (e) => {
@@ -66,11 +68,13 @@ export function audioShelf(page, { head, toast, act, cover }) {
     if (!track || !$('.deck')) return
     $('.deck').hidden = false
     $('.deck b').textContent = track.filename
-    $('.deck small').textContent = books[track.list.id].title
+    $('.deck > small:not(.deck-label)').textContent = books[track.list.id].title
     const pause = $('[data-act=pause]')
     pause.innerHTML = icon(player.paused ? 'play' : 'pause')
     pause.ariaLabel = player.paused ? 'Продолжить' : 'Пауза'
-    $('[data-act=speed]').textContent = player.playbackRate + '×'
+    const speed = $('[data-act=speed]')
+    speed.textContent = player.playbackRate + '×'
+    speed.ariaLabel = 'Скорость воспроизведения: ' + speed.textContent
     $('[data-act=slow]').ariaPressed = String(!!sleep)
     progress()
   }
@@ -94,6 +98,7 @@ export function audioShelf(page, { head, toast, act, cover }) {
     update()
   }
   function skip(dir) {
+    if (!track) return
     for (let i = track.i + dir; i >= 0 && i < track.list.tracks.length; i += dir) {
       if (files.has(track.list.tracks[i].id)) return play(track.list, i)
     }

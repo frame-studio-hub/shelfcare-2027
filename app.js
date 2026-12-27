@@ -1,12 +1,13 @@
 import { authors } from './authors.js'
-import { readWishes, writeWishes } from './dates.js?v=release-31'
-import { setMobileTheme, toggleSavedBook } from './assets/club-phone.js?v=release-31'
+import { readWishes, writeWishes } from './dates.js?v=release-33'
+import { setMobileTheme, toggleSavedBook } from './assets/club-phone.js?v=release-33'
 import { bookcase } from './bookcase.js'
 import { icon, button, esc, pref, set, personal, session, reduced, readerLocalKey } from './ui.js'
 import { moments } from './moments.js'
 import { reader } from './reader.js'
-import { chat } from './chat.js'
-import { audioShelf } from './audio.js'
+import { chat } from './chat.js?v=release-33'
+import { audioShelf } from './audio.js?v=release-33'
+import { createMobileThemeSwitch } from './mobile-theme.js?v=release-33'
 
 const host = document.querySelector('#mobile'),
   root = host.attachShadow({ mode: 'open' })
@@ -14,6 +15,7 @@ const $ = (q) => root.querySelector(q),
   all = (q) => [...root.querySelectorAll(q)]
 const doc = document.documentElement,
   dialog = document.querySelector('dialog')
+host.toggleAttribute('native-ios', location.origin === 'http://127.0.0.1:42813' && window.top === window.self && !!window.webkit?.messageHandlers?.club && !!window.webkit?.messageHandlers?.notifications)
 const tabs = [
   ['home', 'house', 'Главная'],
   ['shelf', 'library-big', 'Полка'],
@@ -21,7 +23,8 @@ const tabs = [
   ['chat', 'message-circle', 'Чат'],
   ['me', 'user-round', 'Профиль'],
 ]
-root.innerHTML = `<link rel="stylesheet" href="shell.css"><link rel="stylesheet" href="chat.css"><link rel="stylesheet" href="atelier.css?v=34">
+root.innerHTML = `<link rel="stylesheet" href="shell.css"><link rel="stylesheet" href="chat.css"><link rel="stylesheet" href="atelier.css?v=34"><link rel="stylesheet" href="mobile-ux.css?v=release-33"><link rel="stylesheet" href="mobile-communication.css?v=release-33">
+<link rel="stylesheet" href="mobile-dark-theme.css?v=release-33">
 <div class="layout"><div class="pages">${tabs.map(([id, , name]) => `<section class="page" id="${id}" aria-label="${name}" hidden></section>`).join('')}</div>
 <nav aria-label="Разделы"><img src="mark.svg" alt="Shelfcare">${tabs.map(([id, g, name]) => `<button data-act="tab:${id}"><span>${icon(g, 24)}</span>${name}</button>`).join('')}</nav>
 <div class="toast" hidden role="status"></div>
@@ -70,16 +73,26 @@ sheet.onclick = (e) => {
 function theme() {
   host.toggleAttribute('dark', pref('sc.night', false))
   const dark = host.hasAttribute('dark')
+  const logo = dark ? 'assets/logo-champagne.svg' : 'assets/logo-DxoMsz4v.svg'
+  for (const node of all('header img.brand')) {
+    if (node.getAttribute('src') !== logo) node.setAttribute('src', logo)
+  }
   const syncAppearance = () => window.webkit?.messageHandlers?.appearance?.postMessage(document.querySelector('[data-site-intro]') ? true : dark)
   syncAppearance()
   if (document.querySelector('[data-site-intro]')) { const observer = new MutationObserver(() => { if (!document.querySelector('[data-site-intro]')) { observer.disconnect(); syncAppearance() } }); observer.observe(document.body, {childList:true}) }
   if (document.body.classList.contains('night') !== dark) document.body.classList.toggle('night', dark)
-  document.querySelector('meta[name=theme-color]').content = dark ? '#17152d' : '#ede4fb'
+  document.querySelector('meta[name=theme-color]').content = dark ? '#17162e' : '#ede4fb'
   for (const node of all('[data-act=theme]')) {
     node.innerHTML = icon(dark ? 'sun' : 'moon')
     node.title = node.ariaLabel = dark ? 'Светлый режим' : 'Тёмный режим'
+    node.setAttribute('aria-pressed', String(dark))
   }
 }
+const switchTheme = createMobileThemeSwitch({
+  host, root, read: () => pref('sc.night', host.hasAttribute('dark')),
+  write: night => set('sc.night', night), render: theme, sync: setMobileTheme,
+  reducedMotion: reduced,
+})
 function site(action, value) {
   const trigger = document.createElement('button')
   trigger.hidden = true
@@ -263,6 +276,11 @@ function renderHome() {
   <button class="primary" data-act="read:${id}">${icon('book-open', 18)} ${pos ? 'Продолжить' : 'Читать'}</button></div>
   <button class="hero-art" data-act="info:${id}" aria-label="О книге">${cover(b)}</button>
   </div>
+  <div class="home-quick" role="group" aria-label="Быстрый доступ">
+    <button data-act="tab:shelf">${icon('library-big',22)}<span>Библиотека</span></button>
+    <button data-act="meetings">${icon('calendar-days',22)}<span>Встречи</span></button>
+    <button data-act="club">${icon('users-round',22)}<span>Клуб</span></button>
+  </div>
   <div class="homebooks">${titleRow('На полке', 'tab:shelf', 'Все книги')}<div class="rail">${rail.map((i) => tile(books[i])).join('')}</div></div>
   <div class="life">${titleRow('Жизнь клуба', 'club', 'Все разделы')}<div class="rail">${album.map(([a, img, title, tag]) => `<button class="photo" data-act="${a}"><img loading="lazy" src="${img}" alt=""><span><small>${tag}</small>${title}</span></button>`).join('')}</div></div>
   <div class="surprise"><button data-act="pop:blind"><span class="badge">${icon('sparkles')}</span><span>Свидание вслепую<small>Выбрать книгу по подсказкам</small></span>${icon('arrow-right')}</button></div>
@@ -271,33 +289,27 @@ function renderHome() {
 }
 function renderShelf() {
   $('#shelf').innerHTML =
-    head(wordmark, button('meetings','calendar-days','Встречи') + button('shelfsearch', 'search', 'Поиск и фильтры') + button('theme', 'moon', 'Сменить тему')) +
-    `<div class="shelf-tools" ${toolsOpen ? '' : 'hidden'}>` +
-    `
-  <label class="find">${icon('search', 20)}<input type="search" placeholder="Книга или автор" aria-label="Книга или автор" value="${esc(query)}"></label>
-  <div class="chips rail">${[
-    ['all', 'Все'],
-    ['recent', 'Недавние'],
-    ['reading', 'Читаю'],
-    ['saved', 'Закладки'],
-    ['en', 'English'],
-  ]
-    .map(([a, t]) => `<button data-act="filter:${a}">${t}</button>`)
-    .join(
-      '',
-    )}<select aria-label="Месяц"><option value="-1">Все месяцы</option>${months.map((m, i) => `<option value="${i}">${m}</option>`).join('')}</select></div>
-  </div>
-  <div id="spotlight"></div>
-  <div class="catalog-bar">
-    <h2>Все книги <span class="total"></span></h2>
-    <div class="shelf-tabs" role="group" aria-label="Вид полки">
-      ${[['case', null, 'Полка 3D'], ['grid', 'grid-2x2', 'Сетка'], ['list', 'list', 'Список']].map(([value,g,label]) =>
-        `<button data-act="mode:${value}" aria-label="${label}" title="${label}" aria-pressed="${mode === value}">${g ? icon(g,18) : '3D'}</button>`
-      ).join('')}
+    head('Библиотека', button('meetings','calendar-days','Встречи') + button('theme', 'moon', 'Сменить тему')) +
+    `<div class="shelf-searchbar">
+      <label class="find">${icon('search', 20)}<input type="search" placeholder="Книга или автор" aria-label="Книга или автор" value="${esc(query)}"></label>
+      <button class="filter-toggle" data-act="shelfsearch" aria-controls="shelf-filters">${icon('list-filter',20)}<span>Фильтры</span></button>
     </div>
-  </div>
-  <div id="results"></div>
-  <button class="archive-link" data-act="full:archive2026">${icon('archive',18)} Архив программы 2026 ${icon('chevron-right',16)}</button>`
+    <div class="shelf-tools" id="shelf-filters" ${toolsOpen ? '' : 'hidden'}>
+      <div class="chips" role="group" aria-label="Фильтр книг">${[
+        ['all', 'Все'], ['recent', 'Недавние'], ['reading', 'Читаю'], ['saved', 'Закладки'], ['en', 'English'],
+      ].map(([a,t]) => `<button data-act="filter:${a}">${t}</button>`).join('')}</div>
+      <label class="month-picker"><span>Месяц</span><select aria-label="Месяц"><option value="-1">Все месяцы</option>${months.map((m,i)=>`<option value="${i}">${m}</option>`).join('')}</select></label>
+    </div>
+    <div class="catalog-bar">
+      <div class="catalog-meta"><h2>Все книги <span class="total" aria-live="polite"></span></h2><button class="catalog-reset" data-act="reset" hidden>Сбросить</button></div>
+      <div class="shelf-tabs" role="group" aria-label="Вид полки">
+        ${[['case',null,'Полка 3D'],['grid','grid-2x2','Сетка'],['list','list','Список']].map(([value,g,label])=>
+          `<button data-act="mode:${value}" aria-label="${label}" title="${label}" aria-pressed="${mode===value}">${g ? icon(g,18) : ''}<span>${label}</span></button>`).join('')}
+      </div>
+    </div>
+    <div id="spotlight"></div>
+    <div id="results"></div>
+    <button class="archive-link" data-act="full:archive2026">${icon('archive',18)} Архив программы 2026 ${icon('chevron-right',16)}</button>`
   theme()
   $('[data-act=shelfsearch]').setAttribute('aria-expanded',String(toolsOpen))
   $('#shelf input').oninput = (e) => {
@@ -327,7 +339,9 @@ function results() {
   const narrowed = filter !== 'all' || month >= 0 || !!query.trim()
   $('.catalog-bar h2').firstChild.textContent = narrowed ? 'Подборка ' : 'Все книги '
   $('.total').textContent = rows.length
-  $('[data-act=shelfsearch]').classList.toggle('filtered', narrowed)
+  $('[data-act=shelfsearch]').classList.toggle('filtered', filter !== 'all' || month >= 0)
+  $('.catalog-reset').hidden = !narrowed
+  $('.catalog-bar').classList.toggle('narrowed', narrowed)
   $('#spotlight').replaceChildren()
   $('#results').className = mode
   $('#results').onclick = null
@@ -349,7 +363,11 @@ function profile() {
     head('Профиль', button('theme', 'moon', 'Сменить тему')) +
     `
     <button class="identity" data-act="pop:account"><img src="club-logo.jpg" alt=""><span>${esc(u?.displayName || u?.username || 'Войти в клуб')}<small>${u ? 'Мой аккаунт' : 'Чат и синхронизация чтения'}</small></span>${icon('chevron-right')}</button>
-    <button class="counters" data-act="pop:reader">${['В планах', 'Читаю', 'Прочитано'].map((t, i) => `<span><b>${counters.filter((n) => n === i + 1).length}</b><small>${t}</small></span>`).join('')}</button>
+    <div class="profile-reading"><div class="profile-section-title"><h2>Моё чтение</h2><span>2027</span></div><button class="counters" data-act="pop:reader" aria-label="Моя полка и прогресс">${['В планах', 'Читаю', 'Прочитано'].map((t, i) => `<span><b>${counters.filter((n) => n === i + 1).length}</b><small>${t}</small></span>`).join('')}</button>
+    </div><div class="profile-priority"><h3>Встречи клуба</h3>${group([
+      ['meetings', 'calendar-days', 'Встречи и уведомления', 'Календарь · приглашения · регистрация'],
+      ...(u?.isAdmin ? [['meetingadmin', 'bell', 'Управление встречами']] : []),
+    ])}</div>
     <div class="profilegrid"><div><h3>Моя библиотека</h3>${group([
       ['pop:reader', 'book-marked', 'Моя полка и оценки'],
       ['pop:saved', 'bookmark', 'Закладки', saved().length + ' из 24'],
@@ -358,14 +376,12 @@ function profile() {
       ['pop:recap', 'trophy', 'Итоги года'],
     ])}</div>
     <div><h3>Клуб</h3>${group([
-      ['meetings', 'calendar-days', 'Встречи и уведомления'],
-      ...(u?.isAdmin ? [['meetingadmin', 'bell', 'Управление встречами']] : []),
       ['club', 'library-big', 'Все разделы клуба'],
       ['photo', 'camera', 'Фотокарточка'],
       ['pop:writersTable', 'feather', 'Писательский стол'],
       ['full:shelf', 'globe-2', 'Полная версия сайта'],
       ['plus', 'sparkles', 'О Shelfcare Plus'],
-    ])}</div></div><p class="version">Shelfcare · 3.4.5</p>`
+    ])}</div></div><p class="version">Shelfcare · 3.4.7</p>`
   theme()
 }
 function tab(name) {
@@ -397,9 +413,7 @@ function act(action, origin) {
       tab(v)
       break
     case 'theme':
-      const night = !pref('sc.night', host.hasAttribute('dark'))
-      set('sc.night', night)
-      setMobileTheme(origin, night, theme)
+      switchTheme(origin)
       break
     case 'meetings':
     case 'meetingadmin':
@@ -495,7 +509,6 @@ function act(action, origin) {
       toolsOpen = !toolsOpen
       origin.setAttribute('aria-expanded',String(toolsOpen))
       $('#shelf .shelf-tools').hidden = !toolsOpen
-      if (toolsOpen) $('#shelf input').focus()
       break
     case 'bookcase':
       sheet.close()
@@ -585,9 +598,15 @@ window.addEventListener('shelfcare:account', () => {
   refresh()
   if (current === 'chat') room.account()
 })
-visualViewport?.addEventListener('resize', () => {
-  host.style.setProperty('--vh', visualViewport.height + 'px')
-})
+const syncViewport = () => {
+  const viewport = window.visualViewport
+  if (!viewport) return
+  host.style.setProperty('--vh', viewport.height + 'px')
+  host.toggleAttribute('keyboard', (doc.clientHeight - viewport.height) > 125)
+}
+window.visualViewport?.addEventListener('resize', syncViewport)
+window.addEventListener('orientationchange', syncViewport)
+syncViewport()
 moments(toast)
 reader(dialog, (quote) => {
   dialog.close()

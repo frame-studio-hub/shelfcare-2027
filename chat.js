@@ -103,7 +103,7 @@ export function chat(page, ui) {
     page.innerHTML =
       header(local ? 'Демочат · только на устройстве' : 'Подключение…') +
       `
-      <div class="lookup" hidden><input type="search" aria-label="Поиск по переписке" placeholder="Поиск в чате"><small></small>${controls('prev', 'chevron-up', 'Назад')}${controls('next', 'chevron-down', 'Вперёд')}${controls('cancelSearch', 'x', 'Закрыть поиск')}</div>
+      <div class="lookup" hidden><input type="search" aria-label="Поиск по переписке" placeholder="Поиск в чате"><small role="status" aria-live="polite" aria-label="Результаты поиска"></small>${controls('prev', 'chevron-up', 'Назад')}${controls('next', 'chevron-down', 'Вперёд')}${controls('cancelSearch', 'x', 'Закрыть поиск')}</div>
       <div class="feed" role="log" aria-label="Сообщения" aria-live="off"><button data-chat="older" hidden>Загрузить ещё</button><div class="messages"></div></div>
       <div class="foot">
       <button class="jump" data-chat="down" hidden aria-label="К последним">${icon('arrow-down')}<b></b></button>
@@ -272,7 +272,7 @@ export function chat(page, ui) {
         return book ? `<button class="book-message" data-chat="book" data-book="${book.id}"><img src="covers/${book.id}.webp" alt=""><span><small>На полке клуба</small><strong>${esc(book.title)}</strong>${esc(book.author)}</span>${icon('chevron-right',16)}</button>` : esc(line)
       }).join('\n')
       return `<article data-id="${esc(m.id)}" class="tone${color} ${mine ? 'mine' : ''} ${same ? 'grouped' : ''} ${last ? 'last' : ''}">
-      ${!mine ? `<div class="ava">${last ? face : ''}</div>` : ''}<div class="bubble" tabindex="0" role="group" aria-label="${esc(who)}">
+      ${!mine ? `<div class="ava">${last ? face : ''}</div>` : ''}<div class="bubble" tabindex="0" role="group" aria-keyshortcuts="Enter Space" aria-label="${esc(who)}">
       ${!mine && !same ? '<b>' + esc(who) + '</b>' : ''}
       ${source ? '<button class="quoted" data-chat="original">' + esc(source) + '</button>' : ''}
       ${file ? loaded || `<button class="download" data-chat="load">${icon('download', 17)} ${esc(labels[file.kind] || 'Файл')} · ${Math.ceil(file.sizeBytes / 1024)} КБ</button>` : ''}
@@ -667,7 +667,10 @@ export function chat(page, ui) {
       }
     }
     list.onkeydown = (e) => {
-      if (e.key === 'Enter' && e.target.matches('.bubble')) actions(match(e.target))
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.bubble')) {
+        e.preventDefault()
+        actions(match(e.target))
+      }
     }
     text.oninput = changed
     text.onkeydown = (e) => {
