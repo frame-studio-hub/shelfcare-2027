@@ -111,8 +111,14 @@ export function bookcase(container, strip, books, activeId, select, month, saved
     if (e.pointerId !== drag?.id) return
     const dx = e.clientX-drag.x, dy=e.clientY-drag.y
     if (!drag.active) {
-      if (Math.max(Math.abs(dx),Math.abs(dy))<2) return
-      if (Math.abs(dy)>Math.abs(dx)) {finish(e,true);return}
+      const ax = Math.abs(dx), ay = Math.abs(dy)
+      // A fingertip can drift vertically a few pixels before the user settles
+      // on a direction. Do not throw away a whole slow swipe on that noise.
+      // Leave native pan-y and pinch-zoom available until horizontal intent wins.
+      if (ax < 2 || ax <= ay * 1.15) {
+        if (ay >= 9 && ay > ax * 1.3) {suppress = true; finish(e,true)}
+        return
+      }
       stage.setPointerCapture(e.pointerId)
       drag.active = suppress = true
       stage.classList.add('moving')

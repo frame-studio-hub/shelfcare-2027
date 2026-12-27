@@ -31,7 +31,7 @@ const groups = [
 Мы|Евгений Замятин|Стеклянный город · Номера · Дневник
 1984|Джордж Оруэлл|Большой Брат · Новояз · Запретная память
 Остров сокровищ|Роберт Льюис Стивенсон|Трактир · Пират · Старая карта
-Гарри Поттер и философский камень|Дж. К. Роулинг|Письмо · Школа · Тайная комната
+Гарри Поттер и философский камень|Дж. К. Роулинг|Письмо из Хогвартса · Косой переулок · Шахматная доска
 Метро 2033|Дмитрий Глуховский|Тоннели · Москва · Последнее убежище
 Алиса в Стране чудес|Льюис Кэрролл|Белый кролик · Часы · Чаепитие
 Морской волк|Джек Лондон|Шхуна · Капитан · Воля
@@ -57,7 +57,7 @@ const groups = [
 Человек в футляре|Антон Чехов|Калоши · Учитель · Страх перемен
 Шинель|Николай Гоголь|Петербург · Чиновник · Обновка
 Скотный двор|Джордж Оруэлл|Ферма · Восстание · Семь заповедей
-Книжный вор|Маркус Зусак|Приёмная семья · Запретные страницы · Необычный рассказчик
+Старик и море|Эрнест Хемингуэй|Лодка в Гольфстриме · Восемьдесят четыре дня · Марлин
 Над пропастью во ржи|Джером Д. Сэлинджер|Нью-Йорк · Красная шапка · Побег из школы
 Чайка по имени Джонатан Ливингстон|Ричард Бах|Стая · Высота · Свобода`
 ]
@@ -68,22 +68,58 @@ export const guests = groups.flatMap((group,mood)=>group.split('\n').map(line=>{
 export function guestBook(i) {
   const b=guests[i-24]
   const color=['#935138','#3e304f','#214451','#802844','#254c44'][b.mood]
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450"><rect width="300" height="450" fill="'+color+'"/><rect x="14" y="14" width="272" height="422" stroke="#e3c187" fill="none"/><g fill="#ffebc8" text-anchor="middle" font-family="Georgia,serif"><text x="150" y="65" font-size="13" letter-spacing="4">SHELF CARE</text><text x="150" y="158" font-size="54">✦</text><foreignObject x="22" y="180" width="256" height="224"><div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;color:#ffebc8;font: bold 26px Georgia">'+b.title+'<div style="margin-top:18px;font:italic 19px Georgia">'+b.author+'</div></div></foreignObject></g></svg>'
+  // SVG <text> works in an <img> even in web views that suppress foreignObject.
+  const escape=s=>s.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'})[ch])
+  const lines=(value,limit)=>{
+    const rows=[]
+    for(const word of value.split(/\s+/)){
+      const last=rows.length-1
+      if(last>=0 && rows[last].length+word.length+1<=limit) rows[last]+=' '+word
+      else rows.push(word)
+    }
+    return rows
+  }
+  const title=lines(b.title,16), author=lines(b.author,21)
+  const titleLine=31, authorLine=22
+  const y=265-(title.length*titleLine+author.length*authorLine+18)/2
+  const block=(parts,first,step,size,style)=>parts.map((line,j)=>
+    '<text x="150" y="'+Math.round(first+step*j)+'" font-size="'+size+'" '+style+'>'+escape(line)+'</text>'
+  ).join('')
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450"><rect width="300" height="450" fill="'+color+'"/><rect x="14" y="14" width="272" height="422" stroke="#e3c187" fill="none"/><g fill="#ffebc8" text-anchor="middle" font-family="Georgia,serif"><text x="150" y="65" font-size="13" letter-spacing="4">SHELF CARE</text><text x="150" y="139" font-size="44">✦</text>'+block(title,y,titleLine,24,'font-weight="bold"')+block(author,y+title.length*titleLine+15,authorLine,18,'font-style="italic"')+'</g></svg>'
   const cover='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
   return {...b,cover,mini:cover,id:i}
 }
+const wishKey='shelfcare.wishes.v1'
+export function readWishes() {
+  try {
+    const value=JSON.parse(localStorage.getItem(wishKey)||'[]')
+    return Array.isArray(value)?[...new Set(value.filter(t=>typeof t==='string' && t.trim()))]:[]
+  } catch { return [] }
+}
 export function offerGuest(dialog,book) {
-  const actions=dialog.querySelectorAll('[data-book]')
+  const actions=[...dialog.querySelectorAll('[data-book]')]
   for(const action of actions)action.removeAttribute('data-book')
-  const key='shelfcare.wishes.v1'
-  const saved=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}}
+  const reveal=dialog.querySelector('.reveal button'), prize=dialog.querySelector('.prize')
+  reveal.querySelector('strong').textContent=book.title
   const note=document.createElement('small')
-  const render=()=>{note.textContent=saved().includes(book.title)?'В списке желаний ✓ · Убрать':'Вне программы · Хочу прочитать ＋'}
-  dialog.querySelector('.reveal button').append(note)
+  reveal.append(note)
+  const render=()=>{
+    const active=readWishes().includes(book.title)
+    note.textContent=active?'В списке желаний ✓ · Убрать':'Вне программы · Хочу прочитать ＋'
+    for(const action of actions){
+      action.setAttribute('aria-pressed',String(active))
+      action.setAttribute('aria-label',(active?'Убрать из списка желаний: ':'Хочу прочитать: ')+book.title)
+    }
+  }
   render()
+  // The shared unwrap animation resets the cover's label once it finishes.
+  if(prize.disabled){
+    const observer=new MutationObserver(()=>{if(!prize.disabled){render();observer.disconnect()}})
+    observer.observe(prize,{attributes:true,attributeFilter:['disabled']})
+  }
   for(const action of actions)action.onclick=()=>{
-    const list=saved()
-    try{localStorage.setItem(key,JSON.stringify(list.includes(book.title)?list.filter(t=>t!==book.title):[book.title,...list]));render()}
+    const list=readWishes()
+    try{localStorage.setItem(wishKey,JSON.stringify(list.includes(book.title)?list.filter(t=>t!==book.title):[book.title,...list]));render()}
     catch{note.textContent='Не удалось сохранить на устройстве'}
   }
 }

@@ -1,5 +1,6 @@
 import { authors } from './authors.js'
-import { setMobileTheme, toggleSavedBook } from './assets/club-phone.js?v=timur-slider-1'
+import { readWishes } from './dates.js'
+import { setMobileTheme, toggleSavedBook } from './assets/club-phone.js?v=intro-restored-35'
 import { bookcase } from './bookcase.js'
 import { icon, button, esc, pref, set, personal, session, reduced } from './ui.js'
 import { moments } from './moments.js'
@@ -140,7 +141,7 @@ const groups = [
     [
       ['bookcase', 'library-big', 'Полка 3D · 2027'],
       ['full:archive2026', 'archive', 'Архив 2026'],
-      ['full:summer', 'sun', 'Hot Girls Summer'],
+      ['full:summer', 'sun', 'Hot Girls’ Summer'],
       ['pop:map', 'map-pin', 'Книжная карта'],
       ['pop:blind', 'dice-5', 'Свидание вслепую'],
       ['wishes', 'bookmark', 'Хочу прочитать'],
@@ -215,6 +216,7 @@ function author(b) {
       <small>${String(i+1).padStart(2,'0')} / ${chapters.length} · ${c.context?'Контекст':c.source?'Биографический очерк':'Shelfcare'}</small>
       <h3>${esc(c.title)}</h3>${c.paragraphs.map(t=>`<p>${esc(t)}</p>`).join('')}
       ${c.source?`<div class="life-source">Википедия · ${link(c.source,c.origin)} · ${link(c.source+'?action=history','Авторы')} · ${link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}<br>Текст сокращён и разбит на главы.</div>`:''}
+      ${Array.isArray(c.references)&&c.references.length?`<div class="life-source">Источники: ${c.references.map(ref=>link(ref.url,ref.label||ref.url)).join(' · ')}</div>`:''}
       ${media(c.photo)}</section>`).join('')
   }
   story.onclick=e=>{
@@ -396,12 +398,12 @@ function act(action, origin) {
       window.dispatchEvent(new CustomEvent('shelfcare:meeting',{detail:a==='meetingadmin'?'admin':'list'}))
       break
     case 'wishes': {
-      const list = pref('shelfcare.wishes.v1', [])
+      const list = readWishes()
       modal(button('close','x','Закрыть')+'<h2>Хочу прочитать</h2>'+(list.length?list.map((t,i)=>'<button class="row" data-act="forget:'+i+'"><span>'+esc(t)+'</span>Убрать</button>').join(''):'<p>Здесь будут книги, которые вы сохранили в «Свидании вслепую» на этом устройстве.</p>'))
       break
     }
     case 'forget':
-      set('shelfcare.wishes.v1',pref('shelfcare.wishes.v1',[]).filter((_,i)=>i!==+v))
+      set('shelfcare.wishes.v1',readWishes().filter((_,i)=>i!==+v))
       act('wishes')
       break
     case 'club':

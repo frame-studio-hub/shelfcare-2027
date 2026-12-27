@@ -34,6 +34,25 @@ const WRITERS_COPY = `
   </div>`
 
 let writersDialog
+// Keep the header state in sync with the actual open navigation dialog.
+const mainNavDialog=document.querySelector('body > dialog:not([id])')
+function syncNavPopup(){
+  const section=writersDialog?.open?'writersTable':
+    mainNavDialog?.open&&mainNavDialog.classList.contains('library')?'reader':
+    mainNavDialog?.open&&mainNavDialog.classList.contains('about')?'about':null
+  const body=document.body
+  if(section){if(body.dataset.navPopup!==section)body.dataset.navPopup=section}
+  else if(body.hasAttribute('data-nav-popup'))delete body.dataset.navPopup
+  for(const button of document.querySelectorAll('header nav button[data-popup]')){
+    if(!['reader','about','writersTable'].includes(button.dataset.popup))continue
+    const value=String(button.dataset.popup===section)
+    if(button.getAttribute('aria-expanded')!==value)button.setAttribute('aria-expanded',value)
+    if(!button.hasAttribute('aria-haspopup'))button.setAttribute('aria-haspopup','dialog')
+  }
+}
+const navPopupObserver=new MutationObserver(syncNavPopup)
+if(mainNavDialog)navPopupObserver.observe(mainNavDialog,{attributes:true,attributeFilter:['class','open']})
+syncNavPopup()
 function getDialog(){
   if(writersDialog)return writersDialog
   writersDialog=document.createElement('dialog')
@@ -43,6 +62,7 @@ function getDialog(){
   writersDialog.querySelector('.wt-close').addEventListener('click',()=>writersDialog.close())
   writersDialog.addEventListener('click',event=>{if(event.target===writersDialog)writersDialog.close()})
   document.body.append(writersDialog)
+  navPopupObserver.observe(writersDialog,{attributes:true,attributeFilter:['open']})
   return writersDialog
 }
 function openWriters(){

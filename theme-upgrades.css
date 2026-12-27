@@ -140,7 +140,7 @@ body:not(.night)[data-view=list] .catalog .pair h3{color:#6a467f}
 body:not(.night)[data-view=list] .catalog .row{transition:background .22s ease,transform .22s ease}
 body:not(.night)[data-view=list] .catalog .row:hover{background:#fff7f4;transform:translateX(3px)}
 
-/* Hot Girls Summer gets a little more sun, paper texture and movement in both themes. */
+/* Hot Girls’ Summer gets a little more sun, paper texture and movement in both themes. */
 body[data-view=summer]{
   --summer-coral:#c76861;
   --summer-plum:#673d70;
@@ -246,4 +246,63 @@ body.night[data-view=summer] .summer-month:hover{background:#35253b;border-color
   body[data-view=summer] .summer-plan:before,
   body[data-view=summer] .summer-plan:after,
   body:not(.night)[data-view=shelf] .stage:after{animation:none!important}
+}
+
+/* Navigation selection belongs to the current view or open section. */
+body:not(.night)[data-view] header nav button[data-popup="writersTable"]{
+  color:#664361;
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:9px;
+  box-shadow:none;
+}
+body:not(.night)[data-view] header nav button[data-popup="writersTable"]:focus:not(:focus-visible){
+  box-shadow:none;
+}
+@media(hover:hover) and (pointer:fine){
+  body:not(.night)[data-view] header nav button[data-popup="writersTable"]:not([aria-expanded=true]):hover{
+    color:#763d5f;
+    background:#fff9f4b8;
+    border-color:transparent;
+    box-shadow:0 5px 15px #6f417e12;
+    transform:translateY(-1px);
+  }
+}
+/* A modal section replaces the page's visual selection until it is closed.
+   aria-current on the underlying page remains true for navigation semantics. */
+body[data-nav-popup][data-view] header nav button[data-view][aria-pressed=true]{
+  color:inherit;
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+}
+body[data-nav-popup][data-view] header nav button[data-view][aria-pressed=true]::before,
+body[data-nav-popup][data-view] header nav button[data-view][aria-pressed=true]::after{
+  display:none;
+}
+body:not(.night)[data-nav-popup][data-view] header nav button[data-popup][aria-expanded=true],
+body:not(.night)[data-nav-popup][data-view] header nav button[data-popup][aria-expanded=true]:hover,
+body:not(.night)[data-nav-popup][data-view] header nav button[data-popup][aria-expanded=true]:focus:not(:focus-visible){
+  color:#69448b;
+  background:#76518b0c;
+  border:1px solid #76518b45;
+  border-radius:9px;
+  box-shadow:none;
+}
+body.night[data-nav-popup][data-view] header nav button[data-popup][aria-expanded=true],
+body.night[data-nav-popup][data-view] header nav button[data-popup][aria-expanded=true]:hover{
+  color:#f2d6ae;
+  background:#e4c38c14;
+  border:1px solid #f0d2a622;
+  border-radius:9px;
+  box-shadow:none;
+}
+body.night[data-nav-popup][data-view] header nav button[data-popup][aria-expanded=true]::before{
+  content:"";
+  background:var(--sc-gold,#f2d6ae);
+  border-radius:50%;
+  flex:0 0 5px;
+  width:5px;
+  height:5px;
+  display:block;
 }

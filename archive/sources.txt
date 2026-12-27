@@ -1,3 +1,4 @@
-Программа Shelfcare 2026. Миниатюры оригинальных изданий.
-0–19 и 21 — Open Library Covers, https://openlibrary.org/dev/docs/api/covers
-20 — Издательство АСТ, https://www.litres.ru/book/guzel-yahina/zuleyha-otkryvaet-glaza-9527389/
+Программа Shelfcare 2026. Миниатюры обложек изданий, не полноразмерные страницы книг.
+0–16, 18–19 и 21: Open Library Covers, https://openlibrary.org/dev/docs/api/covers
+17: Ю Несбё, «Полиция», 2014; Иностранка, серия «Лекарство от скуки». ISBN 978-5-389-07526-9. Карточка издателя: https://azbooka.ru/books/politsiya-hz42 . Обложка: https://cdn.azbooka.ru/cv/w1100/a353bf55-bc9a-4ee3-a6a7-5041217b1c3d.jpg . В приложении только миниатюра для идентификации книги; указание источника не является лицензией на иное использование.
+20: Гузель Яхина, «Зулейха открывает глаза», АСТ: https://www.litres.ru/book/guzel-yahina/zuleyha-otkryvaet-glaza-9527389/

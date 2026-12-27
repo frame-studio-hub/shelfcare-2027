@@ -73,7 +73,15 @@
    ],
    "source": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B5%D0%BC%2C_%D0%A1%D1%82%D0%B0%D0%BD%D0%B8%D1%81%D0%BB%D0%B0%D0%B2",
    "origin": "Лем, Станислав",
-   "context": false
+   "context": false,
+   "photo": {
+    "file": "7-1.webp",
+    "link": "https://commons.wikimedia.org/wiki/File:Lviv._Pidvalna_Street._People_with_armbands._Great_Synagogue_behind_Arsenal.jpg",
+    "credit": "Unknown author Unknown author",
+    "license": "Public domain",
+    "licenseURL": "",
+    "caption": "Львов времён оккупации: улица Подвальная, на заднем плане Большая синагога. Это городской архивный снимок, а не фотография Лема."
+   }
   },
   {
    "title": "В годы оккупации · 2",
@@ -235,15 +243,7 @@
    ],
    "source": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B5%D0%BC%2C_%D0%A1%D1%82%D0%B0%D0%BD%D0%B8%D1%81%D0%BB%D0%B0%D0%B2",
    "origin": "Лем, Станислав",
-   "context": false,
-   "photo": {
-    "file": "7-1.webp",
-    "link": "https://commons.wikimedia.org/wiki/File:Lviv._Pidvalna_Street._People_with_armbands._Great_Synagogue_behind_Arsenal.jpg",
-    "credit": "Unknown author Unknown author",
-    "license": "Public domain",
-    "licenseURL": "",
-    "caption": "Львов, улица Подвальная, 1941 год. Снимок города во время войны."
-   }
+   "context": false
   },
   {
    "title": "Мудрец из Кракова · 3",

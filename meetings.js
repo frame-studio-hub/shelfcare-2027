@@ -19,7 +19,7 @@ async function request(input={}){
  if(!api)throw Error('Сервис встреч ещё не подключён')
  const response=await fetch(api,{method:'POST',headers:{Authorization:'Bearer '+auth.token,'Content-Type':'application/json'},body:JSON.stringify(input),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)})
  const result=await response.json()
- if(!response.ok)throw Error(result.error||'Не удалось выполнить запрос')
+ if(!response.ok)throw Object.assign(Error(result.error||'Не удалось выполнить запрос'),{status:response.status})
  if(session()?.token!==auth.token)throw Error('Сеанс изменился')
  return result
 }
@@ -53,7 +53,7 @@ function detail(m){
   const info=g.assigned?'Вы записаны':g.position?'Очередь · место '+g.position:full?'Все места заняты':'Свободно '+(m.capacity-g.size)
   const time='<b>'+date(g.time)+'</b><span>'+g.size+' из '+m.capacity+'</span>'
   const actions=g.time<=Date.now()||m.cancel||locked?'':g.assigned||g.position?'<button data-op="leave">Отменить запись</button>':full?
-   '<p>К сожалению, на эту дату уже набрано максимальное количество участников.</p>'+(next?'<button data-jump="'+next.time+'">Посмотрите другую дату · '+date(next.time)+'</button>':'<button data-wait="'+g.time+'">Встать в очередь</button>'):
+   '<p>На этот вечер все места заняты.</p><button data-wait="'+g.time+'">Встать в очередь на эту дату</button>'+(next?'<button data-jump="'+next.time+'">Посмотреть свободную дату · '+date(next.time)+'</button>':''):
    '<button class="main" data-join="'+g.time+'">'+(chosen?'Перенести запись':'Смогу прийти')+'</button>'
   return '<article id="date-'+g.time+'" class="'+(g.assigned?'selected':'')+'"><div class="line">'+time+'</div><progress max="'+m.capacity+'" value="'+g.size+'"></progress><small>'+info+'</small>'+ (g.place?'<p>'+esc(g.place)+'</p>':'<p>Адрес сообщим позже</p>')+
    (m.organizer?'<small>В очереди · '+g.queue+'</small>':'')+actions+
@@ -61,7 +61,7 @@ function detail(m){
    (m.organizer&&!m.cancel&&g.time>Date.now()?'<details><summary>Сообщить место встречи</summary>'+locationForm(m,g)+'</details>':'')+'</article>'
  }).join('')
  const allFull=future.length&&future.every(g=>g.size>=m.capacity)
- const wait=m.cancel||locked?'':'<article class="wait-list"><h3>Лист ожидания</h3>'+
+ const wait=m.cancel||(locked&&!m.organizer)?'':'<article class="wait-list"><h3>Лист ожидания</h3>'+
    '<small>Ждут · '+m.reserveCount+(m.organizer?' · из них только новую дату · '+m.reserve.filter(x=>x.mode==='new').length:'')+'</small>'+
    (m.reservePosition?'<p><b>Ваше место · '+m.reservePosition+'</b><br>'+(m.reserveMode==='any'?'Первое свободное место на любой дате':'Только дополнительная дата')+'</p><button data-op="leave">Выйти из листа</button>':
     chosen?.assigned?'':(!future.length?'':(allFull?'<p>Если освободится место, сначала попадёт читатель из очереди на этот день, затем первый из общего списка. При добавлении даты очередь общая.</p><button data-mode="any">Подойдёт любая дата</button>':'')+
@@ -103,7 +103,12 @@ async function refresh(input={}){
   if(changed||input.op)render()
   message(input.op==='broadcast'||input.op==='location'?'Уведомление добавлено в клубе':input.op==='reserve'?'Вы в листе ожидания':input.op==='append'?'Дата добавлена':input.op==='join'?'Ваш выбор сохранён':'')
   document.querySelectorAll('[data-meeting-count]').forEach(x=>x.textContent=data.notices.filter(n=>!n.seen).length||'')
- }catch(e){message(e.message);if(!data)content.innerHTML='<button data-refresh>Повторить</button>'}
+ }catch(e){
+  // After a conflicting edit, show the current seat rather than asking the user
+  // to act on the same stale card again. Do not retry the mutation.
+  if(e.status===409&&input.op){try{const current=await request();account=current.uid;data=current;render()}catch{}}
+  message(e.message);if(!data)content.innerHTML='<button data-refresh>Повторить</button>'
+ }
  finally{busy=false}
 }
 function change(op,extra={}){
@@ -126,10 +131,14 @@ dialog.onclick=e=>{
    if(!event().sessions.some(g=>g.position)||confirm('Заменить очередь на выбранный день общим листом ожидания?'))change('reserve',{mode:d.mode})
  }
  else if(d.join||d.wait){
-   if((event().reservePosition||d.wait&&event().sessions.some(g=>g.assigned))&&!confirm('Текущая запись или место в листе ожидания будет заменено. Продолжить?'))return
+   if((event().reservePosition||d.wait&&event().sessions.some(g=>g.assigned||g.position))&&!confirm('Текущая запись или место в листе ожидания будет заменено. Продолжить?'))return
    change('join',{start:Number(d.join||d.wait),wait:!!d.wait})
  }
- else if(d.op){if(d.op!=='cancel'||confirm('Отменить встречу для всех участников?'))change(d.op)}
+ else if(d.op==='leave'){
+   const m=event(), g=m.sessions.find(s=>s.assigned||s.position)
+   const expected=g?{kind:g.assigned?'seat':'wait',start:g.time}:{kind:'reserve',mode:m.reserveMode}
+   change('leave',{expected})
+ }else if(d.op){if(d.op!=='cancel'||confirm('Отменить встречу для всех участников?'))change(d.op)}
  else if(d.jump){const card=content.querySelector('#date-'+d.jump);card.scrollIntoView({block:'center',behavior:'smooth'});card.querySelector('button').focus({preventScroll:true})}
  else if('more' in d&&content.querySelectorAll('[name=dates]').length<12)content.querySelector('[data-dates]').insertAdjacentHTML('beforeend',dateField())
  else if('less' in d&&content.querySelectorAll('[name=dates]').length>1)content.querySelector('[data-dates]').lastElementChild.remove()

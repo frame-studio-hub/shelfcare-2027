@@ -12,7 +12,7 @@
   <script src="./native.js"></script>
   <script>document.documentElement.classList.add("handheld")</script>
   <title>Shelfcare • Книжный клуб · 2026 и 2027</title>
-  <meta name="description" content="Книжный клуб Shelfcare: программы 2026 и 2027 годов, личный топ-3, летний сезон Hot Girls Summer и наши встречи.">
+  <meta name="description" content="Книжный клуб Shelfcare: программы 2026 и 2027 годов, личный топ-3, летний сезон Hot Girls’ Summer и наши встречи.">
   <link rel="icon" href="./mark.svg">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./pwa-icon-192.png">
@@ -21,15 +21,15 @@
   <style>html{background:#19132d}.site-intro{z-index:9999;isolation:isolate;background:#19132d;place-items:center;display:grid;position:fixed;inset:0;overflow:hidden}.site-intro__brand{opacity:0;width:min(69vw,410px)}.site-intro__brand svg{width:100%;height:auto;display:block}@media (prefers-reduced-motion:reduce){.site-intro{display:none}}</style>
   <noscript><style>.site-intro{display:none}</style></noscript>
 
-  <script type="module" crossorigin src="./assets/club-phone.js?v=timur-slider-1"></script>
+  <script type="module" crossorigin src="./assets/club-phone.js?v=intro-restored-35"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BnayrW0b.css?v=timur-slider-1">
   <link rel="stylesheet" href="./writers-table.css">
   <link rel="stylesheet" href="./watch-links.css">
   <link rel="stylesheet" href="./film-guide.css">
   <link rel="stylesheet" href="./club-actions.css">
   <link rel="stylesheet" href="./meet-location.css">
-  <link rel="stylesheet" href="./phone-intro.css?v=club-story-24">
-  <link rel="stylesheet" href="./theme-upgrades.css?v=intro-sequence-5">
+  <link rel="stylesheet" href="./phone-intro.css?v=intro-restored-35" onerror="document.documentElement.dataset.introStylesFailed='1'">
+  <link rel="stylesheet" href="./theme-upgrades.css?v=nav-fix-26">
   <link rel="stylesheet" href="./phone.css?v=club-story-4">
   <link rel="stylesheet" href="./reader.css">
   <link rel="stylesheet" href="./meetings.css">
@@ -45,14 +45,14 @@
     <nav aria-label="Разделы клуба">
       <button data-view="shelf">Книги 2027</button>
       <button data-view="archive2026" aria-label="Программа 2026">2026</button>
-      <button data-view="summer"><i data-lucide="sun"></i>Hot Girls Summer</button>
+      <button data-view="summer"><i data-lucide="sun"></i>Hot Girls’ Summer</button>
       <button data-popup="reader">Моя полка</button>
       <button data-popup="about">О клубе и встречах</button>
       <button data-popup="writersTable">Писательский стол</button>
     </nav>
     <div class="actions">
       <button class="icon night-switch" data-night aria-pressed="true" aria-label="Вернуть дневной свет" title="Вернуть дневной свет"><i data-lucide="moon"></i></button>
-      <button class="icon summer-link" data-view="summer" aria-label="Hot Girls Summer" title="Hot Girls Summer"><i data-lucide="sun"></i></button>
+      <button class="icon summer-link" data-view="summer" aria-label="Hot Girls’ Summer" title="Hot Girls’ Summer"><i data-lucide="sun"></i></button>
       <button class="icon" title="Поиск книг" aria-label="Поиск книг" data-popup="search"><i data-lucide="search"></i></button>
       <button class="icon" title="Мои закладки" aria-label="Мои закладки" data-popup="saved"><i data-lucide="bookmark"></i></button>
       <a class="primary join" href="https://www.instagram.com/shelfcare.by/" target="_blank" rel="noopener">Вступить в клуб <i data-lucide="arrow-up-right"></i></a>
@@ -135,23 +135,44 @@
   <script>
     (() => {
       const intro = document.querySelector('[data-site-intro]')
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!intro) return
+      const motion = matchMedia('(prefers-reduced-motion: reduce)')
+      if (motion.matches || document.documentElement.dataset.introStylesFailed) {
         intro.remove()
         return
       }
+      let fallback, watchdog, readyTimer
+      const finish = () => {
+        clearTimeout(fallback)
+        clearTimeout(watchdog)
+        clearTimeout(readyTimer)
+        motion.removeEventListener?.('change', preferenceChanged)
+        readyObserver.disconnect()
+        intro.remove()
+      }
+      const preferenceChanged = () => { if (motion.matches) finish() }
+      motion.addEventListener?.('change', preferenceChanged)
+      intro.addEventListener('animationend', event => {
+        if (event.target === intro && event.animationName === 'sc-intro-restored-finish' && event.elapsedTime >= 7.4) finish()
+      })
+      // Use a single ready timeline even when the main module fails to load.
+      const readyObserver = new MutationObserver(() => {
+        if (intro.classList.contains('is-ready')) {
+          readyObserver.disconnect()
+          clearTimeout(watchdog)
+          readyTimer = setTimeout(finish, 7800)
+        }
+      })
+      readyObserver.observe(intro, {attributes:true,attributeFilter:['class']})
       intro.dataset.visibleAt = String(performance.now())
       intro.classList.add('is-visible')
-      // The shelf normally starts the animation. Slow module downloads must not hide the motto.
-      setTimeout(() => {
-        if (intro.isConnected && !intro.classList.contains('is-ready')) {
-          intro.classList.add('is-ready')
-          setTimeout(() => intro.remove(), 5500)
-        }
+      fallback = setTimeout(() => {
+        if (intro.isConnected && !intro.classList.contains('is-ready')) intro.classList.add('is-ready')
       }, 1800)
-      setTimeout(() => intro.remove(), 11000)
+      watchdog = setTimeout(finish, 10300)
     })()
   </script>
-  <script type="module" src="./writers-table.js"></script>
+  <script type="module" src="./writers-table.js?v=nav-fix-26"></script>
   <script type="module" src="./watch-links.js"></script>
   <script type="module" src="./film-guide.js?v=reader-trailer-2"></script>
   <script type="module" src="./meet-location-cleanup.js?v=city-only-1"></script>
