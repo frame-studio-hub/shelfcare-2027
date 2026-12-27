@@ -1,5 +1,5 @@
 // Offline shell repair: required boot graph and best-effort secondary assets.
-const name = 'shelfcare-mobile-v3.4.7-33'
+const name = 'shelfcare-mobile-v3.4.9-35'
 const hasApp = true
 const required = [
   "./app.html",
@@ -102,6 +102,8 @@ const required = [
   "./texts/index.json",
   "./theme-upgrades.css?v=nav-fix-26",
   "./ui.js",
+  "./quiz.js?v=release-35",
+  "./quiz.css?v=release-35",
   "./watch-links.css",
   "./watch-links.js",
   "./writers-table.css",
