@@ -31,6 +31,9 @@ html.shelfcare-app-mode #app-shell:not([hidden]){position:fixed;inset:0;z-index:
 @media(max-width:365px){.app-main{padding-inline:16px}.app-feature{grid-template-columns:minmax(0,1fr) 113px}.app-feature h2{font-size:25px}.app-cover-main{right:25px;width:70px;height:101px}.app-cover-secondary{width:60px;height:87px}.app-feature-caption{right:28px}.app-feature-caption-secondary{right:4px}.app-camera-promo{grid-template-columns:33px minmax(0,1fr);gap:8px}.app-text-button{grid-column:2;justify-self:start;padding-top:0}}
 @media(min-width:541px) and (max-height:650px){.app-device{height:calc(100dvh - 20px);min-height:530px}.app-main{padding-top:15px}.app-intro-copy{margin:8px 0 14px}.app-section-heading{margin-top:17px}.app-quick-card{min-height:92px}}
 @media(prefers-reduced-motion:reduce){.app-quick-card{transition:none}}
+
+.app-book-list{display:none}
+
 /* Isolate the new shell from broad legacy theme rules and the book-title swash helper. */
 html.shelfcare-app-mode body.night:not([data-view="summer"]) .app-topbar{background:#fbf7f0ed!important;color:#292132!important}
 html.shelfcare-app-mode .app-brand,html.shelfcare-app-mode .app-brand>span{color:#292132!important}
@@ -40,6 +43,8 @@ html.shelfcare-app-mode .app-page h1 .swash,html.shelfcare-app-mode .app-feature
 html.shelfcare-app-mode .app-bottom-nav .app-nav-item,html.shelfcare-app-mode .app-bottom-nav .app-nav-item.is-active{color:#75577e!important}
 html.shelfcare-app-mode .app-bottom-nav .app-nav-item:not(.is-active){color:#a79aa7!important}
 html.shelfcare-app-mode .app-bottom-nav .app-nav-item svg{color:inherit!important}
+/* The site-wide nav underline does not belong in the app's five-item bottom bar. */
+html.shelfcare-app-mode .app-bottom-nav .app-nav-item::after{display:none!important;content:none!important}
 /* Keep the bottom bar calm: the active state is plum, never the site's gold focus glow. */
 html.shelfcare-app-mode body.night .app-bottom-nav :is(.app-nav-item,.app-nav-camera){-webkit-tap-highlight-color:transparent}
 html.shelfcare-app-mode body.night .app-bottom-nav .app-nav-item:focus-visible{outline:2px solid #d9ccdf!important;outline-offset:2px!important;box-shadow:none!important}
@@ -135,3 +140,99 @@ html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-guest small{colo
   html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-message{max-width:91%}
   html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-composer{padding-inline:8px}
 }
+
+
+/* Mobile app: mount the real website bookshelf and keep its original interactions intact. */
+.app-original-shelf-mount{
+  margin:18px -18px 0;
+  padding:18px 0 0;
+  overflow:hidden;
+  color:#f7ecd9;
+  background:#17162e;
+  border-radius:20px;
+  box-shadow:0 14px 36px rgba(35,24,48,.14);
+}
+.app-original-shelf-mount .intro{padding:12px 16px 0;text-align:center}
+.app-original-shelf-mount .app-search{margin:14px 14px 16px}
+.app-original-shelf-mount .intro h1{font-size:clamp(34px,8vw,48px);line-height:1.04}
+.app-original-shelf-mount .club-lead{max-width:290px;margin:9px auto 0;font-size:11px;line-height:1.5;color:#c9bdd2}
+.app-original-shelf-mount .months{
+  display:flex;justify-content:flex-start;gap:4px;
+  width:100%;max-width:100%;margin:14px 0 0;padding:6px 12px;
+  overflow-x:auto;scrollbar-width:none;white-space:nowrap;
+}
+.app-original-shelf-mount .months::-webkit-scrollbar{display:none}
+.app-original-shelf-mount .months button{flex:0 0 auto;font-size:10px;padding:8px 11px}
+.app-original-shelf-mount .shelf{display:flex;flex-direction:column;min-height:0}
+.app-original-shelf-mount .stage{flex:none;width:100%;height:clamp(210px,62vw,320px);min-height:210px;overflow:hidden}
+.app-original-shelf-mount .books{inset:0 0 6px;touch-action:pan-x pan-y}
+.app-original-shelf-mount .controlbar{
+  display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto;
+  gap:10px;height:auto;min-height:0;max-height:none;padding:14px 14px 18px;
+}
+.app-original-shelf-mount .counter{justify-self:center}
+.app-original-shelf-mount .selection{width:100%;max-width:100%;gap:8px}
+.app-original-shelf-mount .caption{min-width:0}
+.app-original-shelf-mount .modes{justify-self:center}
+.app-original-shelf-mount .catalog{padding:0 14px 18px;color:#f7ecd9;background:#17162e}
+.app-books-page[data-searching="true"] .app-original-shelf-mount{display:none}
+.app-books-page[data-searching="true"] .app-book-list{display:block}
+@media(min-width:541px){
+  .app-original-shelf-mount{margin-inline:-24px}
+  .app-original-shelf-mount .stage{height:280px}
+  .app-original-shelf-mount .controlbar{grid-template-columns:1fr minmax(0,1fr);grid-template-rows:auto auto}
+  .app-original-shelf-mount .selection{grid-column:1/-1;grid-row:1}
+  .app-original-shelf-mount .counter{grid-column:1;grid-row:2;justify-self:start}
+  .app-original-shelf-mount .modes{grid-column:2;grid-row:2;justify-self:end}
+}
+@media(prefers-reduced-motion:reduce){
+  .app-original-shelf-mount *{scroll-behavior:auto!important}
+}
+
+/* Book-specific audio playlists use the same cream, plum and cover artwork as the app. */
+.app-audio-page .app-audio-count{margin:2px 0 10px;color:var(--app-muted);font-size:9px;font-weight:800;letter-spacing:1.15px}
+.app-audio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.app-audio-book{display:flex;min-width:0;align-items:center;gap:10px;padding:8px;border:1px solid var(--app-line);border-radius:15px;background:#fffdfa;color:var(--app-ink);text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.app-audio-book:active{transform:scale(.985)}
+.app-audio-book[aria-pressed="true"]{border-color:var(--app-plum);background:#f2eaf2}
+.app-audio-cover{flex:0 0 45px;width:45px;height:60px;object-fit:cover;border-radius:6px;box-shadow:0 3px 8px #33263e1c}
+.app-audio-book-copy{display:grid;min-width:0;gap:5px}
+.app-audio-book-copy strong{overflow:hidden;font:600 11px/1.2 Manrope,system-ui,sans-serif;text-overflow:ellipsis}
+.app-audio-book-copy small{color:var(--app-muted);font-size:9px}
+.app-audio-detail{margin-top:22px;padding-bottom:12px;scroll-margin:12px}
+.app-audio-detail[hidden]{display:none!important}
+.app-audio-detail-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 10px}
+.app-audio-detail-heading h2{margin:0;color:var(--app-ink);font:500 25px/1.1 "Playfair Display",Georgia,serif}
+.app-audio-detail-heading p{margin:5px 0 0;color:var(--app-muted);font-size:10px}
+.app-audio-track-list{overflow:hidden;padding:0 12px;border:1px solid var(--app-line);border-radius:17px;background:#fffdfa}
+.app-audio-track{display:flex;width:100%;min-height:57px;align-items:center;gap:11px;padding:8px 0;border:0;border-bottom:1px solid #eee8e9;background:transparent;color:var(--app-ink);text-align:left;cursor:pointer}
+.app-audio-track:last-child{border-bottom:0}
+.app-track-play-icon{display:grid;flex:0 0 34px;width:34px;height:34px;place-items:center;border-radius:50%;background:#f0e9f2;color:var(--app-plum);font-size:12px;font-weight:800}
+.app-audio-track.is-playing .app-track-play-icon{background:var(--app-plum);color:white}
+.app-track-copy{display:grid;min-width:0;gap:3px}
+.app-track-copy strong{font-size:11px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.app-track-copy small{color:var(--app-muted);font-size:8px;font-weight:800;letter-spacing:.7px}
+.app-audio-player{position:sticky;z-index:3;bottom:0;margin:10px -2px 0;padding:10px 11px 9px;border:1px solid #e8dfe8;border-radius:17px;background:#fffefaed;box-shadow:0 9px 25px #38284312;backdrop-filter:blur(16px)}
+.app-audio-player[hidden]{display:none!important}
+.app-player-top{display:flex;align-items:center;gap:9px}
+.app-player-cover{width:37px;height:45px;object-fit:cover;border-radius:5px}
+.app-player-copy{display:grid;flex:1;min-width:0;gap:3px}
+.app-player-title{overflow:hidden;color:var(--app-ink);font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.app-player-status{color:var(--app-muted);font-size:8px}
+.app-player-toggle{display:grid;width:36px;height:36px;place-items:center;border:0;border-radius:50%;background:var(--app-plum);color:white;font-size:12px;cursor:pointer}
+.app-player-controls{display:flex;align-items:center;gap:7px;margin-top:5px}
+.app-player-skip{width:28px;height:25px;border:0;background:transparent;color:var(--app-plum);font-size:22px;line-height:1;cursor:pointer}
+.app-player-range{flex:1;min-width:0;height:4px;accent-color:var(--app-plum)}
+.app-player-times{display:flex;justify-content:space-between;padding:1px 35px 0;color:var(--app-muted);font-size:8px}
+.app-audio-error{margin:0 0 8px;padding:8px 10px;border:1px solid #e7cbd0;border-radius:10px;background:#fff4f3;color:#8f4c58;font-size:10px;line-height:1.4}
+.app-chat-launch-card{display:grid;grid-template-columns:43px minmax(0,1fr);align-items:center;gap:12px;padding:15px;border:1px solid var(--app-line);border-radius:19px;background:#fffdfa}
+.app-chat-launch-mark{display:grid;width:42px;height:42px;place-items:center;border-radius:14px;background:#f0e9f2;color:var(--app-plum);font-size:19px}
+.app-chat-launch-card>div{display:grid;gap:5px}
+.app-chat-launch-card strong{font-size:12px}
+.app-chat-launch-card small{color:var(--app-muted);font-size:9px;line-height:1.45}
+.app-chat-launch-card .app-primary{grid-column:1/-1;justify-self:start;margin-top:3px}
+.app-nav-camera.is-active{color:var(--app-plum)}
+.app-nav-camera.is-active>span{box-shadow:0 5px 18px #795d814a,0 0 0 2px #e9ddeb}
+.app-nav-camera.is-active small{font-weight:800}
+@media(max-width:390px){.app-audio-grid{gap:7px}.app-audio-book{gap:7px;padding:7px}.app-audio-cover{flex-basis:39px;width:39px;height:53px}.app-audio-book-copy strong{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.app-audio-book{transition:none}}

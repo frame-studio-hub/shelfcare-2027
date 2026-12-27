@@ -36,13 +36,19 @@ if (appShell && new URLSearchParams(location.search).get('app') === '1') {
     pageLinks.forEach(link => {
       const active = link.dataset.appPageLink === name
       link.classList.toggle('is-active', active)
-      if (active && link.classList.contains('app-nav-item')) link.setAttribute('aria-current', 'page')
-      else if (link.classList.contains('app-nav-item')) link.removeAttribute('aria-current')
+      if (active) link.setAttribute('aria-current', 'page')
+      else link.removeAttribute('aria-current')
     })
     appMain.scrollTop = 0
+    if (name === 'books') requestAnimationFrame(() => window.dispatchEvent(new Event('resize')))
+    window.dispatchEvent(new CustomEvent('shelfcare:app-page', { detail: { name } }))
   }
 
-  pageLinks.forEach(link => link.addEventListener('click', () => showPage(link.dataset.appPageLink)))
+  pageLinks.forEach(link => link.addEventListener('click', () => {
+    const name = link.dataset.appPageLink
+    showPage(name)
+    if (name === 'chat') popupTrigger('chat')
+  }))
 
   const popupTrigger = name => {
     const button = document.querySelector(`[data-popup="${CSS.escape(name)}"]`)
@@ -78,9 +84,16 @@ if (appShell && new URLSearchParams(location.search).get('app') === '1') {
     }
     const openBook = event.target.closest('[data-open-book]')
     if (openBook) {
+      const bookID = openBook.dataset.openBook
+      if (['1', '2', '3', '4', '5', '6', '7', '10', '11'].includes(bookID)) {
+        event.preventDefault()
+        event.stopPropagation()
+        window.ShelfcareAudio?.open(bookID)
+        return
+      }
       const url = new URL(location.href)
       url.searchParams.set('app', '1')
-      url.searchParams.set('book', openBook.dataset.openBook)
+      url.searchParams.set('book', bookID)
       location.assign(url.href)
       return
     }
@@ -218,7 +231,13 @@ if (appShell && new URLSearchParams(location.search).get('app') === '1') {
       arrow.textContent = '↗'
       copy.append(month, title, author)
       row.append(cover, copy, arrow)
-      row.addEventListener('click', () => {
+      row.addEventListener('click', event => {
+        if (['1', '2', '3', '4', '5', '6', '7', '10', '11'].includes(String(book.id))) {
+          event.preventDefault()
+          event.stopPropagation()
+          window.ShelfcareAudio?.open(String(book.id))
+          return
+        }
         const url = new URL(location.href)
         url.searchParams.set('app', '1')
         url.searchParams.set('book', String(book.id))
@@ -228,7 +247,11 @@ if (appShell && new URLSearchParams(location.search).get('app') === '1') {
     }
   }
 
-  search.addEventListener('input', renderBooks)
+  const booksPage = document.querySelector('.app-books-page')
+  search.addEventListener('input', () => {
+    booksPage.dataset.searching = search.value.trim() ? 'true' : 'false'
+    renderBooks()
+  })
   fetch('./texts/index.json').then(response => {
     if (!response.ok) throw new Error('Каталог недоступен')
     return response.json()
@@ -241,6 +264,25 @@ if (appShell && new URLSearchParams(location.search).get('app') === '1') {
   }).catch(() => {
     list.innerHTML = '<p class="app-loading">Не получилось загрузить каталог. Проверь подключение и обнови страницу.</p>'
   })
+
+  document.querySelectorAll('[data-app-page-link]').forEach(link => {
+    if (link.dataset.appPageLink === 'profile') link.setAttribute('aria-label', 'Открыть профиль')
+  })
+
+  // Reuse the live website components instead of drawing a second, approximate shelf.
+  // Moving these exact nodes preserves the original 3D shelf, book data, month navigation,
+  // transitions, voting, spoiler prompts, ratings and the complete book reader.
+  const originalShelfMount = document.querySelector('[data-original-shelf-mount]')
+  const originalIntro = document.querySelector('body > main > .intro')
+  const originalSearch = document.querySelector('.app-search')
+  const originalShelf = document.querySelector('body > main > .shelf')
+  const originalCatalog = document.querySelector('body > main > .catalog')
+
+  if (originalShelfMount && originalIntro && originalSearch && originalShelf && originalCatalog) {
+    originalShelfMount.append(originalIntro, originalSearch, originalShelf, originalCatalog)
+  } else {
+    showToast('Не удалось подключить оригинальную книжную полку. Обнови страницу.')
+  }
 
   document.querySelectorAll('[data-app-page-link]').forEach(link => {
     if (link.dataset.appPageLink === 'profile') link.setAttribute('aria-label', 'Открыть профиль')

@@ -1,0 +1,617 @@
+{
+  "version": 1,
+  "books": [
+    {
+      "id": "1",
+      "title": "Верные враги",
+      "author": "Ольга Громыко",
+      "cover": "covers/1.webp",
+      "tracks": [
+        {
+          "id": "1-01",
+          "title": "Dark Horror Music — Mystic Ambient",
+          "asset": "sc-1-01.m4a"
+        },
+        {
+          "id": "1-02",
+          "title": "Technoid Mutant — Ambient Deepness Mystic Spaces",
+          "asset": "sc-1-02.mp3"
+        },
+        {
+          "id": "1-03",
+          "title": "Chris Cornel — You Know My Name",
+          "asset": "sc-1-03.m4a"
+        },
+        {
+          "id": "1-04",
+          "title": "Whithe — Ambient",
+          "asset": "sc-1-04.m4a"
+        },
+        {
+          "id": "1-05",
+          "title": "Howard Shore — The Lord Of The Rings",
+          "asset": "sc-1-05.m4a"
+        },
+        {
+          "id": "1-06",
+          "title": "ルシファー泣く — Castle",
+          "asset": "sc-1-06.m4a"
+        },
+        {
+          "id": "1-07",
+          "title": "Nick Cave & The Bad Seeds — Red right hand",
+          "asset": "sc-1-07.m4a"
+        },
+        {
+          "id": "1-08",
+          "title": "Dark Horror Music — Mystic Ambient Slowed Tik Tok Remix",
+          "asset": "sc-1-08.m4a"
+        },
+        {
+          "id": "1-09",
+          "title": "Ambient — Ambient Music with Nature Sounds",
+          "asset": "sc-1-09.m4a"
+        },
+        {
+          "id": "1-10",
+          "title": "Ambient — Ambient Music with Nature Sounds",
+          "asset": "sc-1-10.m4a"
+        },
+        {
+          "id": "1-11",
+          "title": "Тэйлор Свифт — Bad Blod",
+          "asset": "sc-1-11.m4a"
+        },
+        {
+          "id": "1-12",
+          "title": "The Lord of the Rings — Rivendell Evenstar Theme",
+          "asset": "sc-1-12.m4a"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Крёстный отец",
+      "author": "Марио Пьюзо",
+      "cover": "covers/4.webp",
+      "tracks": [
+        {
+          "id": "4-01",
+          "title": "Фрэнк Синатра — My way",
+          "asset": "sc-4-01.m4a"
+        },
+        {
+          "id": "4-02",
+          "title": "Ennio Maricone — Once upon a time in America",
+          "asset": "sc-4-02.m4a"
+        },
+        {
+          "id": "4-03",
+          "title": "Benny Goodman — Sing Sing Sing",
+          "asset": "sc-4-03.m4a"
+        },
+        {
+          "id": "4-04",
+          "title": "Элла Фицжеральд и Луи Армстронг — Summertime",
+          "asset": "sc-4-04.m4a"
+        },
+        {
+          "id": "4-05",
+          "title": "Billie Holiday — God Blessthe Child",
+          "asset": "sc-4-05.m4a"
+        },
+        {
+          "id": "4-06",
+          "title": "The Godfather — Love theme",
+          "asset": "sc-4-06.m4a"
+        },
+        {
+          "id": "4-07",
+          "title": "Dean Martin — Ain't That A Kick In The Head",
+          "asset": "sc-4-07.m4a"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Честь",
+      "author": "Трити Умригар",
+      "cover": "covers/2.webp",
+      "tracks": [
+        {
+          "id": "2-01",
+          "title": "Jay Jay Lofi — Indian Peace",
+          "asset": "sc-2-01.m4a"
+        },
+        {
+          "id": "2-02",
+          "title": "Midnight vibes — This is what Indian Lofi sounds like 1 hour mix",
+          "asset": "sc-2-02.m4a"
+        },
+        {
+          "id": "2-03",
+          "title": "Медитативная музыка — Индийские мотивы",
+          "asset": "sc-2-03.m4a"
+        },
+        {
+          "id": "2-04",
+          "title": "Lana Del Ray — Young and Beuatiful",
+          "asset": "sc-2-04.m4a"
+        },
+        {
+          "id": "2-05",
+          "title": "Lana Del Rey — Ride",
+          "asset": "sc-2-05.mp3"
+        },
+        {
+          "id": "2-06",
+          "title": "Radiohead — All I Need",
+          "asset": "sc-2-06.m4a"
+        },
+        {
+          "id": "2-07",
+          "title": "Сhill Atma — Indian Lofi Aesthetic songs with Bollywood vibes www",
+          "asset": "sc-2-07.mp3"
+        },
+        {
+          "id": "2-08",
+          "title": "Radiohead — No Surprises",
+          "asset": "sc-2-08.m4a"
+        },
+        {
+          "id": "2-09",
+          "title": "Альфред Корто, Жак Тибо, Пабло Казальс — Гайдн Фортепианное трио",
+          "asset": "sc-2-09.mp3"
+        },
+        {
+          "id": "2-10",
+          "title": "Lana Del Ray — Born To Die",
+          "asset": "sc-2-10.m4a"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Я исповедуюсь",
+      "author": "Жауме Кабре",
+      "cover": "covers/3.webp",
+      "tracks": [
+        {
+          "id": "3-01",
+          "title": "Nick Cave & The Bad Seeds — Into My Arms",
+          "asset": "sc-3-01.m4a"
+        },
+        {
+          "id": "3-02",
+          "title": "Sigur Rós — Sæglópur",
+          "asset": "sc-3-02.m4a"
+        },
+        {
+          "id": "3-03",
+          "title": "Oasis — Wonderwall",
+          "asset": "sc-3-03.m4a"
+        },
+        {
+          "id": "3-04",
+          "title": "The National - I Need My Girl 79675579",
+          "asset": "sc-3-04.mp3"
+        },
+        {
+          "id": "3-05",
+          "title": "Björk — Joga",
+          "asset": "sc-3-05.m4a"
+        },
+        {
+          "id": "3-06",
+          "title": "Frank Ocean - Ivy",
+          "asset": "sc-3-06.mp3"
+        },
+        {
+          "id": "3-07",
+          "title": "Stevie Wonder — Isn't She Lovely",
+          "asset": "sc-3-07.m4a"
+        },
+        {
+          "id": "3-08",
+          "title": "Radiohead — Creep (original)",
+          "asset": "sc-3-08.m4a"
+        },
+        {
+          "id": "3-09",
+          "title": "Tommy Dorsey, Axel Stordahl, Frank Sinatra — I'll Be Seeing You",
+          "asset": "sc-3-09.m4a"
+        },
+        {
+          "id": "3-10",
+          "title": "byork — all is full of love",
+          "asset": "sc-3-10.m4a"
+        },
+        {
+          "id": "3-11",
+          "title": "Rufus Wainwright — Hallelujah (www.lightaudio.ru) (1)",
+          "asset": "sc-3-11.m4a"
+        },
+        {
+          "id": "3-12",
+          "title": "Radiohead — Fake Plastic Tree",
+          "asset": "sc-3-12.m4a"
+        },
+        {
+          "id": "3-13",
+          "title": "Sigur Rós — Glósóli",
+          "asset": "sc-3-13.mp3"
+        },
+        {
+          "id": "3-14",
+          "title": "Nino Rota, Carlo Savina — The Godfather Waltz",
+          "asset": "sc-3-14.m4a"
+        },
+        {
+          "id": "3-15",
+          "title": "Radiohead — The Eraser",
+          "asset": "sc-3-15.m4a"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Рассказчица",
+      "author": "Джоди Пиколт",
+      "cover": "covers/5.webp",
+      "tracks": [
+        {
+          "id": "5-01",
+          "title": "ᅠ ᅠᅠᅠ ᅠ — when the party's over",
+          "asset": "sc-5-01.m4a"
+        },
+        {
+          "id": "5-02",
+          "title": "Alanis Morissette — Thank U",
+          "asset": "sc-5-02.mp3"
+        },
+        {
+          "id": "5-03",
+          "title": "Carrie Underwood — Jesus, Take The Wheel 078 2006",
+          "asset": "sc-5-03.m4a"
+        },
+        {
+          "id": "5-04",
+          "title": "christina perri — A Thousand Years",
+          "asset": "sc-5-04.m4a"
+        },
+        {
+          "id": "5-05",
+          "title": "ed shiran — photograph",
+          "asset": "sc-5-05.m4a"
+        },
+        {
+          "id": "5-06",
+          "title": "Elke Brooks — Somebody's Angel",
+          "asset": "sc-5-06.m4a"
+        },
+        {
+          "id": "5-07",
+          "title": "Fiona Apple — 05 - Paper Bag",
+          "asset": "sc-5-07.m4a"
+        },
+        {
+          "id": "5-08",
+          "title": "Lana dey Rey — Young and Beautiful",
+          "asset": "sc-5-08.m4a"
+        },
+        {
+          "id": "5-09",
+          "title": "Michael Bubble — Home",
+          "asset": "sc-5-09.m4a"
+        },
+        {
+          "id": "5-10",
+          "title": "Sara Bareilles — Gravity",
+          "asset": "sc-5-10.m4a"
+        },
+        {
+          "id": "5-11",
+          "title": "Taylor Swift — All To Well",
+          "asset": "sc-5-11.m4a"
+        },
+        {
+          "id": "5-12",
+          "title": "Деми Ловато — Skyscraper",
+          "asset": "sc-5-12.m4a"
+        },
+        {
+          "id": "5-13",
+          "title": "Джеф Бакли — Hallelujah",
+          "asset": "sc-5-13.m4a"
+        },
+        {
+          "id": "5-14",
+          "title": "The Night We Met",
+          "asset": "sc-5-14.m4a"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Жерминаль",
+      "author": "Эмиль Золя",
+      "cover": "covers/6.webp",
+      "tracks": [
+        {
+          "id": "6-01",
+          "title": "Bob Dylan — The Time They Are A Changin'",
+          "asset": "sc-6-01.m4a"
+        },
+        {
+          "id": "6-02",
+          "title": "Bruce Springsteen — 04 - The River",
+          "asset": "sc-6-02.m4a"
+        },
+        {
+          "id": "6-03",
+          "title": "Ed Sheeran — Castle on the Hill",
+          "asset": "sc-6-03.m4a"
+        },
+        {
+          "id": "6-04",
+          "title": "Halsey - sorry 78408752",
+          "asset": "sc-6-04.mp3"
+        },
+        {
+          "id": "6-05",
+          "title": "John Lennon — Working Class Hero",
+          "asset": "sc-6-05.m4a"
+        },
+        {
+          "id": "6-06",
+          "title": "Johnny Paycheck — Take This Job and Shove It",
+          "asset": "sc-6-06.mp3"
+        },
+        {
+          "id": "6-07",
+          "title": "Kate Perry — Rise (original)",
+          "asset": "sc-6-07.m4a"
+        },
+        {
+          "id": "6-08",
+          "title": "Pink Floyd — Another Brick In The Wall part 2 1979",
+          "asset": "sc-6-08.m4a"
+        },
+        {
+          "id": "6-09",
+          "title": "Rick Braun — Walk On The Wild Side",
+          "asset": "sc-6-09.m4a"
+        },
+        {
+          "id": "6-10",
+          "title": "Ryan Adams — Gimme Something Good",
+          "asset": "sc-6-10.mp3"
+        },
+        {
+          "id": "6-11",
+          "title": "System of a Down — B.Y.O.D",
+          "asset": "sc-6-11.m4a"
+        },
+        {
+          "id": "6-12",
+          "title": "Tom Petty — I Won't Back Down",
+          "asset": "sc-6-12.m4a"
+        },
+        {
+          "id": "6-13",
+          "title": "Гарри Нилссон — Everybody's Talkin'",
+          "asset": "sc-6-13.mp3"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Невидимые женщины",
+      "author": "Кэролайн Криадо Перес",
+      "cover": "covers/11.webp",
+      "tracks": [
+        {
+          "id": "11-01",
+          "title": "Fiona Apple — I Want You To Love Me",
+          "asset": "sc-11-01.mp3"
+        },
+        {
+          "id": "11-02",
+          "title": "Halsey — I am not a woman, I'm a god",
+          "asset": "sc-11-02.mp3"
+        },
+        {
+          "id": "11-03",
+          "title": "Lana Del Rey — Ride",
+          "asset": "sc-11-03.m4a"
+        },
+        {
+          "id": "11-04",
+          "title": "little-mix-little-me",
+          "asset": "sc-11-04.mp3"
+        },
+        {
+          "id": "11-05",
+          "title": "mitski — nobody",
+          "asset": "sc-11-05.m4a"
+        },
+        {
+          "id": "11-06",
+          "title": "Sia — Elastic Heart",
+          "asset": "sc-11-06.m4a"
+        },
+        {
+          "id": "11-07",
+          "title": "Тэйлор Свифт — Shake It Off",
+          "asset": "sc-11-07.m4a"
+        },
+        {
+          "id": "11-08",
+          "title": "Холзи — New Americana",
+          "asset": "sc-11-08.m4a"
+        },
+        {
+          "id": "11-09",
+          "title": "Эми Уэйнхауз — You Know I'm No Good",
+          "asset": "sc-11-09.m4a"
+        },
+        {
+          "id": "11-10",
+          "title": "ᴋʜᴀsᴇɴ — Therefore I Am",
+          "asset": "sc-11-10.m4a"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Жёлтые обои",
+      "author": "Шарлотта Перкинс Гилман",
+      "cover": "covers/10.webp",
+      "tracks": [
+        {
+          "id": "10-01",
+          "title": "Billi — When the party's over",
+          "asset": "sc-10-01.m4a"
+        },
+        {
+          "id": "10-02",
+          "title": "Bjork — Pagan Poetry",
+          "asset": "sc-10-02.m4a"
+        },
+        {
+          "id": "10-03",
+          "title": "Courtney Barnett - Depreston",
+          "asset": "sc-10-03.mp3"
+        },
+        {
+          "id": "10-04",
+          "title": "Emili Sande — Heaven",
+          "asset": "sc-10-04.m4a"
+        },
+        {
+          "id": "10-05",
+          "title": "Fiona Apple — 05 - Paper Bag (www.lightaudio.ru) (1)",
+          "asset": "sc-10-05.m4a"
+        },
+        {
+          "id": "10-06",
+          "title": "Katy Parry — Roar",
+          "asset": "sc-10-06.m4a"
+        },
+        {
+          "id": "10-07",
+          "title": "Lana Del Ray — West Coast",
+          "asset": "sc-10-07.m4a"
+        },
+        {
+          "id": "10-08",
+          "title": "Lizzo — Good as Hell",
+          "asset": "sc-10-08.m4a"
+        },
+        {
+          "id": "10-09",
+          "title": "Loni Lovato — Confident",
+          "asset": "sc-10-09.m4a"
+        },
+        {
+          "id": "10-10",
+          "title": "Mary J. Blige — Just Fine",
+          "asset": "sc-10-10.m4a"
+        },
+        {
+          "id": "10-11",
+          "title": "Micheal Kiwanuka — Cold little heart",
+          "asset": "sc-10-11.m4a"
+        },
+        {
+          "id": "10-12",
+          "title": "Mitski Miyawaki — Lonesome Love",
+          "asset": "sc-10-12.m4a"
+        },
+        {
+          "id": "10-13",
+          "title": "Morrissey — Everyday is Like Sunday 1988",
+          "asset": "sc-10-13.mp3"
+        },
+        {
+          "id": "10-14",
+          "title": "Sara Bareilles — Stay",
+          "asset": "sc-10-14.m4a"
+        },
+        {
+          "id": "10-15",
+          "title": "tom-odell-another-love",
+          "asset": "sc-10-15.mp3"
+        },
+        {
+          "id": "10-16",
+          "title": "Бейонсе — Run the world",
+          "asset": "sc-10-16.m4a"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Солярис",
+      "author": "Станислав Лем",
+      "cover": "covers/7.webp",
+      "tracks": [
+        {
+          "id": "7-01",
+          "title": "Distant Future — Hesitate",
+          "asset": "sc-7-01.mp3"
+        },
+        {
+          "id": "7-02",
+          "title": "Ennio Morricone - The Ecstasy Of Gold",
+          "asset": "sc-7-02.mp3"
+        },
+        {
+          "id": "7-03",
+          "title": "Jon Hopkins - Emerald Rush",
+          "asset": "sc-7-03.mp3"
+        },
+        {
+          "id": "7-04",
+          "title": "Kaney West — Lost in the World",
+          "asset": "sc-7-04.mp3"
+        },
+        {
+          "id": "7-05",
+          "title": "Klaus Schulze - Bayreuth Return",
+          "asset": "sc-7-05.mp3"
+        },
+        {
+          "id": "7-06",
+          "title": "Klaus Schulze - Bayreuth Return",
+          "asset": "sc-7-06.mp3"
+        },
+        {
+          "id": "7-07",
+          "title": "Massimo Valli - Senso unico",
+          "asset": "sc-7-07.m4a"
+        },
+        {
+          "id": "7-08",
+          "title": "muse-starlight",
+          "asset": "sc-7-08.mp3"
+        },
+        {
+          "id": "7-09",
+          "title": "Nils Frahm — says",
+          "asset": "sc-7-09.m4a"
+        },
+        {
+          "id": "7-10",
+          "title": "Philip Glass — Einstein on the Beach Act I",
+          "asset": "sc-7-10.m4a"
+        },
+        {
+          "id": "7-11",
+          "title": "Pink Floyd - The Great Gig In The Sky",
+          "asset": "sc-7-11.mp3"
+        }
+      ]
+    }
+  ]
+}

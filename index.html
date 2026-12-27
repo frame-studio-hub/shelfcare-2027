@@ -2,13 +2,22 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#17162e">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Shelfcare">
-  <script>if(new URLSearchParams(location.search).get('app')==='1')document.documentElement.classList.add('shelfcare-app-mode')</script>
+  <script>
+    (() => {
+      const url = new URL(location.href)
+      if (!url.searchParams.has('app') && !url.searchParams.has('view') && !url.searchParams.has('book') && matchMedia('(max-width: 540px)').matches) {
+        url.searchParams.set('app', '1')
+        history.replaceState(null, '', url)
+      }
+      if (url.searchParams.get('app') === '1') document.documentElement.classList.add('shelfcare-app-mode')
+    })()
+  </script>
   <title>Shelfcare • Книжный клуб · 2026 и 2027</title>
   <meta name="description" content="Книжный клуб Shelfcare: программы 2026 и 2027 годов, личный топ-3, летний сезон Hot Girls Summer и наши встречи.">
   <link rel="icon" href="./mark.svg">
@@ -28,7 +37,8 @@
   <link rel="stylesheet" href="./meet-location.css">
   <link rel="stylesheet" href="./site-intro.css?v=club-story-8">
   <link rel="stylesheet" href="./theme-upgrades.css?v=intro-sequence-5">
-  <link rel="stylesheet" href="./mobile-app.css?v=club-story-4">
+  <link rel="stylesheet" href="./mobile-app.css?v=app-full-mobile-4">
+  <link rel="stylesheet" href="./mobile-app-polish.css?v=app-quality-1">
 </head>
 <body class="night">
   <header>
@@ -89,9 +99,6 @@
     <div class="app-device">
       <header class="app-topbar">
         <a class="app-brand" href="?app=1" aria-label="Shelfcare — главная"><img src="./mark.svg" alt=""><span>Shelfcare<small>книжный клуб</small></span></a>
-        <button class="app-round-button" data-app-page-link="profile" aria-label="Профиль">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5.2 7-5.2s6.3 1.8 7 5.2"/></svg>
-        </button>
       </header>
       <main class="app-main">
         <section class="app-page app-home" data-app-page="home">
@@ -132,11 +139,29 @@
         </section>
 
         <section class="app-page app-books-page" data-app-page="books" hidden>
-          <p class="app-eyebrow">ПОЛКА КЛУБА</p><h1>Выбирай<br><em>свою историю.</em></h1>
           <label class="app-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="Название или автор" aria-label="Найти книгу"><kbd>⌕</kbd></label>
-          <div class="app-books-meta"><span>Программа Shelfcare · 2027</span><button data-open-popup="search">Расширенный поиск ↗</button></div>
+          <div class="app-original-shelf-mount" data-original-shelf-mount></div>
           <div class="app-book-list" aria-live="polite"><p class="app-loading">Собираю книжную полку…</p></div>
           <button class="app-archive-link" data-open-view="archive2026">Посмотреть архив программы 2026 <span>→</span></button>
+        </section>
+
+        <section class="app-page app-audio-page" data-app-page="audio" hidden>
+          <p class="app-eyebrow">СЛУШАЙ И ЧИТАЙ</p>
+          <h1>Плейлист<br><em>к каждой книге.</em></h1>
+          <p class="app-intro-copy">Музыка, которую клуб собрал для чтения. Выбери книгу и включай свой саундтрек.</p>
+          <div class="app-audio-books" aria-label="Плейлисты по книгам" aria-live="polite"><p class="app-loading">Загружаю плейлисты…</p></div>
+          <section class="app-audio-detail" hidden aria-live="polite"></section>
+        </section>
+
+        <section class="app-page app-chat-page" data-app-page="chat" hidden>
+          <p class="app-eyebrow">РАЗГОВОРЫ КЛУБА</p>
+          <h1>Книги лучше<br><em>обсуждать вместе.</em></h1>
+          <p class="app-intro-copy">Открой общий чат, чтобы поговорить о прочитанном и встретиться с участниками Shelfcare.</p>
+          <div class="app-chat-launch-card">
+            <span class="app-chat-launch-mark" aria-hidden="true">✳</span>
+            <div><strong>Общий книжный чат</strong><small>Сообщения, фотографии, голосовые и видеокружки</small></div>
+            <button type="button" class="app-primary" data-open-popup="chat">Открыть чат <span>↗</span></button>
+          </div>
         </section>
 
         <section class="app-page app-profile-page" data-app-page="profile" hidden>
@@ -154,9 +179,9 @@
       </main>
       <nav class="app-bottom-nav" aria-label="Основная навигация приложения">
         <button class="app-nav-item is-active" data-app-page-link="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Главная</span></button>
-        <button class="app-nav-item" data-app-page-link="books"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 4.5v15A2.5 2.5 0 0 1 6.5 17H20M8 7h8M8 10h6"/></svg><span>Книги</span></button>
-        <button class="app-nav-camera" data-open-camera aria-label="Создать фотокарточку"><span><svg viewBox="0 0 24 24"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.5"/></svg></span><small>Момент</small></button>
-        <button class="app-nav-item" data-open-popup="chat"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-9.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg><span>Чат</span></button>
+        <button class="app-nav-item" data-app-page-link="books"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 4.5v15A2.5 2.5 0 0 1 6.5 17H20M8 7h8M8 10h6"/></svg><span>Полка</span></button>
+        <button class="app-nav-camera" data-app-page-link="audio" aria-label="Открыть плейлисты"><span><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><small>Аудио</small></button>
+        <button class="app-nav-item" data-app-page-link="chat"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-9.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg><span>Чат</span></button>
         <button class="app-nav-item" data-app-page-link="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5.2 7-5.2s6.3 1.8 7 5.2"/></svg><span>Профиль</span></button>
       </nav>
     </div>
@@ -226,6 +251,7 @@
   <script type="module" src="./watch-links.js"></script>
   <script type="module" src="./film-guide.js?v=reader-trailer-2"></script>
   <script type="module" src="./meet-location-cleanup.js?v=city-only-1"></script>
-  <script type="module" src="./mobile-app.js?v=app-preview-4"></script>
+  <script type="module" src="./mobile-app.js?v=app-full-mobile-4"></script>
+  <script type="module" src="./mobile-app-audio.js?v=app-quality-1"></script>
 </body>
 </html>

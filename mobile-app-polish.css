@@ -1,0 +1,492 @@
+/* Shared mobile polish: larger reading type, clear controls and restrained motion. */
+html.shelfcare-app-mode body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.app-device {
+  color-scheme: light;
+  border-color: #fff;
+  border-radius: 34px;
+  box-shadow: 0 30px 90px #33263e42, 0 3px 12px #37294020;
+}
+
+.app-topbar {
+  flex-basis: 76px;
+  padding-inline: 24px;
+  border-bottom-color: #e9e1e6;
+}
+
+.app-brand { gap: 11px; }
+.app-brand img { width: 36px; height: 36px; }
+.app-brand > span { font-size: 22px; letter-spacing: -.65px; }
+.app-brand small { font-size: 9px; letter-spacing: 1.55px; }
+.app-round-button { width: 44px; height: 44px; }
+
+.app-main {
+  padding: 27px 24px 32px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.app-main::-webkit-scrollbar { display: none; }
+.app-page:not([hidden]) { animation: app-page-arrive 220ms cubic-bezier(.2,.7,.25,1) both; }
+.app-eyebrow { margin-bottom: 10px; font-size: 10px; letter-spacing: 1.55px; }
+.app-page h1 { font-size: clamp(37px, 9vw, 46px); line-height: 1.02; letter-spacing: -1.35px; }
+.app-intro-copy { max-width: 370px; margin: 15px 0 24px; font-size: 14px; line-height: 1.6; }
+
+.app-feature {
+  min-height: 244px;
+  border-radius: 22px;
+  box-shadow: 0 14px 34px #704e6a14;
+}
+.app-feature-copy { padding: 20px 0 19px 18px; }
+.app-pill { gap: 7px; padding: 6px 9px; font-size: 9px; letter-spacing: .65px; }
+.app-feature-month { margin: 18px 0 7px; font-size: 10px; letter-spacing: 1px; }
+.app-feature h2 { font-size: 30px; line-height: 1; letter-spacing: -.7px; }
+.app-feature h2 em { font-size: 19px; }
+.app-feature-copy > p:not(.app-feature-month) { max-width: 195px; margin: 10px 0 15px; font-size: 12px; line-height: 1.5; }
+.app-primary { min-height: 44px; gap: 10px; padding-inline: 16px; border-radius: 13px; font-size: 13px; box-shadow: 0 6px 16px #6d4e7926; }
+.app-primary span { font-size: 16px; }
+.app-cover-main { top: 43px; right: 31px; width: 84px; height: 121px; }
+.app-cover-secondary { right: -2px; bottom: 30px; width: 72px; height: 104px; }
+
+.app-section-heading { margin: 28px 0 13px; }
+.app-section-heading .app-eyebrow { margin-bottom: 5px; }
+.app-section-heading h2 { font-size: 27px; }
+.app-heading-flower { font-size: 26px; }
+.app-quick-grid { gap: 12px; }
+.app-quick-card {
+  min-height: 126px;
+  padding: 15px 14px;
+  border-radius: 17px;
+  box-shadow: 0 4px 14px #3d2c3a0a;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+.app-quick-icon { width: 33px; height: 33px; margin-bottom: 10px; border-radius: 11px; }
+.app-quick-card strong { font-size: 13px; line-height: 1.3; }
+.app-quick-card small { margin-top: 5px; font-size: 11px; line-height: 1.45; }
+.app-quick-arrow { top: 14px; right: 14px; font-size: 14px; }
+.app-camera-promo { grid-template-columns: 42px minmax(0, 1fr) auto; gap: 12px; margin-top: 17px; padding: 15px; border-radius: 18px; }
+.app-camera-glyph { width: 40px; height: 40px; border-radius: 13px; }
+.app-camera-promo .app-eyebrow { margin-bottom: 5px; font-size: 9px; }
+.app-camera-promo h3 { font-size: 15px; }
+.app-camera-promo p:not(.app-eyebrow) { margin-top: 5px; font-size: 12px; line-height: 1.45; }
+.app-text-button { align-self: center; min-height: 40px; padding: 7px 2px; font-size: 12px; }
+.app-premium-note { gap: 11px; margin-top: 15px; padding: 14px; border-radius: 16px; }
+.app-premium-note > span { font-size: 19px; }
+.app-premium-note strong { font-size: 12px; }
+.app-premium-note small { margin-top: 5px; font-size: 11px; line-height: 1.5; }
+.app-footer { padding-top: 18px; font-size: 13px; }
+
+.app-bottom-nav {
+  box-sizing: border-box;
+  flex: 0 0 calc(82px + env(safe-area-inset-bottom));
+  align-items: center;
+  padding: 8px 10px max(8px, env(safe-area-inset-bottom));
+  border-top-color: #e9e1e6;
+  box-shadow: 0 -7px 24px #4432480a;
+}
+.app-nav-item {
+  min-height: 54px;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 2px 3px;
+  border-radius: 16px;
+  font-size: 11px;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.app-nav-item svg { width: 22px; height: 22px; }
+.app-nav-item.is-active { background: #f3ebf2; }
+.app-nav-camera { gap: 3px; margin-top: -19px; min-height: 60px; font-size: 11px; }
+.app-nav-camera > span { width: 54px; height: 54px; border-radius: 19px; }
+.app-nav-camera svg { width: 25px; height: 25px; }
+
+.app-search { min-height: 52px; height: 52px; margin: 20px 0 18px; padding-inline: 15px; border-radius: 15px; }
+.app-search input { font-size: 16px; }
+.app-search kbd { font-size: 20px; }
+.app-books-meta { margin-bottom: 13px; font-size: 11px; }
+.app-books-meta button { min-height: 40px; padding-inline: 8px; font-size: 12px; }
+.app-book-list { gap: 10px; }
+.app-book-row { min-height: 86px; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 13px; padding: 10px 12px; border-radius: 16px; }
+.app-book-row img { width: 50px; height: 68px; border-radius: 7px; }
+.app-book-row-copy small { margin-bottom: 5px; font-size: 9px; letter-spacing: .75px; }
+.app-book-row-copy strong { font-size: 15px; line-height: 1.25; }
+.app-book-row-copy span { margin-top: 5px; font-size: 12px; }
+.app-book-arrow { padding: 8px 2px 8px 8px; font-size: 17px; }
+.app-loading { padding: 24px 16px; font-size: 14px; line-height: 1.5; }
+.app-archive-link { min-height: 48px; margin-top: 15px; font-size: 12px; }
+
+.app-profile-card { grid-template-columns: 52px minmax(0, 1fr); gap: 13px; margin-top: 21px; padding: 17px 15px; border-radius: 19px; }
+.app-profile-avatar { width: 50px; height: 50px; border-radius: 17px; }
+.app-profile-card strong { font-size: 14px; }
+.app-profile-card small { margin-top: 5px; font-size: 12px; }
+.app-profile-actions { gap: 4px; margin: 17px 0; }
+.app-profile-row { min-height: 62px; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 11px; padding: 10px 5px; }
+.app-profile-row-icon { width: 38px; height: 38px; border-radius: 12px; }
+.app-profile-row strong { font-size: 13px; }
+.app-profile-row small { margin-top: 4px; font-size: 11px; line-height: 1.4; }
+.app-plus-card { gap: 14px; min-height: 160px; margin-top: 18px; padding: 20px 17px; border-radius: 20px; }
+.app-plus-mark { width: 39px; height: 39px; border-radius: 13px; }
+.app-plus-card .app-eyebrow { margin-bottom: 6px; font-size: 9px; }
+.app-plus-card h2 { font-size: 23px; }
+.app-plus-card p:not(.app-eyebrow) { margin: 9px 0; font-size: 12px; line-height: 1.5; }
+.app-plus-card button { min-height: 40px; font-size: 12px; }
+
+.app-camera-dialog, .app-plus-dialog { padding: 25px; border-radius: 26px; }
+.app-camera-close { top: 14px; right: 14px; width: 44px; height: 44px; font-size: 24px; }
+.app-camera-heading h2, .app-plus-dialog h2 { font-size: 32px; line-height: 1.04; }
+.app-camera-heading > p:last-child, .app-plus-dialog > p { font-size: 13px; line-height: 1.55; }
+.app-photo-empty strong { font-size: 15px; }
+.app-photo-empty small { font-size: 12px; }
+.app-filter-row { gap: 6px; margin: 15px 0; }
+.app-filter { min-height: 76px; gap: 6px; padding: 6px 3px; font-size: 11px; }
+.app-filter-swatch { width: 100%; max-width: 58px; height: 46px; }
+.app-photo-actions button { min-height: 46px; font-size: 13px; }
+.app-photo-footnote { font-size: 11px; line-height: 1.5; }
+.app-plus-dialog { max-width: 380px; }
+.app-plus-disclaimer { padding: 12px; font-size: 12px !important; }
+.app-plus-ok { min-height: 44px; font-size: 13px; }
+#app-toast { bottom: calc(102px + env(safe-area-inset-bottom)); padding: 13px 16px; border-radius: 15px; font-size: 13px; }
+
+/* A more readable audio shelf while keeping every playlist one tap away. */
+.app-audio-page .app-audio-count { margin: 3px 0 13px; font-size: 11px; letter-spacing: 1px; }
+.app-audio-grid { grid-template-columns: 1fr; gap: 10px; }
+.app-audio-book { min-height: 82px; gap: 13px; padding: 10px 12px; border-radius: 17px; }
+.app-audio-cover { flex-basis: 50px; width: 50px; height: 66px; border-radius: 7px; }
+.app-audio-book-copy { gap: 6px; }
+.app-audio-book-copy strong { font-size: 15px; line-height: 1.25; }
+.app-audio-book-copy small { font-size: 12px; }
+.app-audio-detail { margin-top: 25px; padding-bottom: 18px; scroll-margin: 18px; }
+.app-audio-detail-heading { margin-bottom: 13px; }
+.app-audio-detail-heading h2 { font-size: 29px; line-height: 1.12; }
+.app-audio-detail-heading p { margin-top: 6px; font-size: 13px; line-height: 1.45; }
+.app-audio-track-list { padding-inline: 14px; border-radius: 19px; }
+.app-audio-track { min-height: 66px; gap: 13px; padding-block: 10px; }
+.app-track-play-icon { flex-basis: 40px; width: 40px; height: 40px; font-size: 13px; }
+.app-track-copy { gap: 4px; }
+.app-track-copy strong { font-size: 14px; line-height: 1.4; }
+.app-track-copy small { font-size: 10px; letter-spacing: .65px; }
+.app-audio-player { bottom: 8px; margin-top: 12px; padding: 13px 14px 12px; border-radius: 20px; }
+.app-player-cover { width: 42px; height: 52px; border-radius: 7px; }
+.app-player-copy { gap: 4px; }
+.app-player-title { font-size: 13px; }
+.app-player-status { font-size: 11px; }
+.app-player-toggle { width: 44px; height: 44px; font-size: 14px; }
+.app-player-controls { gap: 10px; margin-top: 8px; }
+.app-player-skip { width: 36px; height: 36px; font-size: 24px; }
+.app-player-range { height: 6px; }
+.app-player-times { padding: 3px 44px 0; font-size: 10px; }
+.app-audio-error { margin-bottom: 10px; padding: 11px 12px; border-radius: 13px; font-size: 13px; }
+
+.app-chat-launch-card { grid-template-columns: 48px minmax(0, 1fr); gap: 13px; padding: 17px; border-radius: 21px; }
+.app-chat-launch-mark { width: 46px; height: 46px; border-radius: 15px; }
+.app-chat-launch-card strong { font-size: 15px; }
+.app-chat-launch-card small { font-size: 12px; line-height: 1.5; }
+
+/* Keep the club chat legible and visually part of Shelfcare. */
+html.shelfcare-app-mode body.night dialog.panel.club-chat[open] {
+  border-color: #e9e1e6 !important;
+  border-radius: 28px !important;
+  background: #f7f4f3 !important;
+  color: var(--app-ink) !important;
+  box-shadow: 0 24px 70px #21172930 !important;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-heading {
+  min-height: 78px;
+  gap: 13px;
+  padding: 13px 62px 13px 17px;
+  border-bottom-color: #eee8eb;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-room-mark {
+  width: 48px;
+  height: 48px;
+  background: #f0e8f0 !important;
+  color: var(--app-plum) !important;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-room-mark > span { color: var(--app-plum) !important; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-kicker { color: #947d91 !important; font-size: 10px; letter-spacing: .8px; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-heading h2 { margin: 3px 0 2px; font-size: 19px; letter-spacing: -.3px; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-heading p { font-size: 11px; line-height: 1.4; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-heading p i { width: 7px; height: 7px; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat > .close {
+  inset-block-start: 16px !important;
+  inset-inline-end: 14px !important;
+  width: 44px;
+  height: 44px;
+  background: #f6f1f5 !important;
+  color: #735979 !important;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-toolbar {
+  min-height: 46px;
+  padding: 5px 14px;
+  font-size: 12px;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-toolbar-copy { font-size: 12px; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-join {
+  min-height: 38px;
+  padding-inline: 12px;
+  border-color: #e2d7e3;
+  background: #f8f2f8 !important;
+  color: var(--app-plum) !important;
+  font-size: 11px;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-join-arrow { color: var(--app-plum) !important; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-toolbar-actions > button {
+  width: 40px;
+  height: 40px;
+  background: #f4eff4 !important;
+  color: var(--app-plum) !important;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-history {
+  padding: 18px 15px 24px;
+  background-color: #f3eff2 !important;
+  background-image: radial-gradient(#72547d0c .7px, transparent .7px) !important;
+  background-size: 18px 18px !important;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-date { margin: 15px 0 12px; font-size: 11px; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-date > span {
+  padding: 6px 12px;
+  border-color: #e8e0e7;
+  background: #fffdfa;
+  color: #806f80;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-message { max-width: 86%; gap: 8px; margin: 4px 0; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-avatar {
+  width: 32px;
+  height: 32px;
+  background: #ede3ef;
+  color: var(--app-plum);
+  font-size: 11px;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-bubble,
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-message.is-own .chat-bubble {
+  padding: 10px 13px 7px;
+  border: 1px solid #ebe5e9;
+  border-radius: 18px 18px 18px 5px;
+  background: #fffdfa !important;
+  color: #302837 !important;
+  box-shadow: 0 2px 5px #34283a0c !important;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-message.is-own .chat-bubble {
+  border-color: #e6d9e8;
+  border-radius: 18px 18px 5px 18px;
+  background: #eee5ef !important;
+  color: #302837 !important;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-author { margin-bottom: 3px; color: var(--app-plum) !important; font-size: 11px; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-message.is-own .chat-author { color: #88658c !important; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-bubble p { font-size: 14px; line-height: 1.5; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-bubble footer { gap: 5px; margin-top: 5px; color: #897e8b !important; font-size: 10px; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-delivered { color: #80618a !important; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-edited { color: #887b89 !important; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-actions { gap: 4px; opacity: .9; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-actions button { min-width: 34px; min-height: 34px; color: #76667a !important; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-empty {
+  max-width: 300px;
+  margin: 38px auto;
+  padding: 24px;
+  border-color: #e8e0e7;
+  border-radius: 21px;
+  background: #fffdfa;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-empty > span { color: var(--app-plum); }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-empty b { color: #302837; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-empty p { color: #776d7c; font-size: 13px; line-height: 1.55; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-jump {
+  right: 15px;
+  bottom: 15px;
+  min-height: 42px;
+  padding-inline: 15px;
+  border-color: #e3d8e4;
+  background: #fffdfa !important;
+  color: var(--app-plum) !important;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-status {
+  min-height: 30px;
+  padding: 5px 15px;
+  color: #827786 !important;
+  font-size: 10px;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-status:before { background: #69a785; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-error { margin: 7px 12px; padding: 10px 12px; border-radius: 13px; font-size: 12px; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-composer {
+  grid-template-columns: minmax(0, 1fr) 48px;
+  gap: 9px;
+  padding: 10px 13px max(12px, env(safe-area-inset-bottom));
+  border-top-color: #eee8eb;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-suggestions { gap: 8px; padding-bottom: 3px; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-suggestions button {
+  min-height: 38px;
+  padding-inline: 12px;
+  border-color: #e6dfe7;
+  background: #fbf8fb !important;
+  color: #75677a !important;
+  font-size: 11px;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-composer textarea {
+  min-height: 46px;
+  max-height: 132px;
+  padding: 12px 15px;
+  border-color: #e7dfe7 !important;
+  border-radius: 24px;
+  background: #f9f6f8 !important;
+  color: #302837 !important;
+  font-size: 16px;
+  line-height: 1.4;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-composer textarea::placeholder { color: #928796; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-composer textarea:focus {
+  border-color: #bca9bf !important;
+  background: #fffdfa !important;
+  box-shadow: 0 0 0 3px #72547d16 !important;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-send {
+  width: 46px;
+  height: 46px;
+  background: var(--app-plum) !important;
+  color: #fff !important;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-composer-meta { padding-inline: 6px; color: #928796 !important; font-size: 10px; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-guest {
+  max-width: 360px;
+  padding: 28px 24px;
+  border-color: #e9e1e6;
+  border-radius: 26px;
+  color: var(--app-ink);
+  box-shadow: 0 18px 42px #30263712;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-guest-mark { background: #f0e8f0; color: var(--app-plum); }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-guest h2 { font-size: 25px; line-height: 1.15; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-guest h2 em { color: var(--app-plum); }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-guest p { color: #766b7b; font-size: 14px; line-height: 1.6; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-enter {
+  min-height: 46px;
+  background: var(--app-plum) !important;
+  font-size: 13px;
+}
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-register { color: var(--app-plum) !important; font-size: 13px; }
+html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-guest small { color: #897e8b; font-size: 11px; }
+
+html.shelfcare-app-mode :is(button, a, input, textarea, select):focus-visible {
+  outline: 3px solid #bda9c0 !important;
+  outline-offset: 3px !important;
+}
+html.shelfcare-app-mode :is(button, .app-book-row, .app-audio-book) { touch-action: manipulation; }
+html.shelfcare-app-mode button:active { transform: scale(.985); }
+
+@media (hover: hover) {
+  .app-book-row:hover, .app-audio-book:hover { border-color: #cbb8cc; background: #fff; }
+  .app-nav-item:hover { background: #f7f2f6; }
+}
+
+@media (max-width: 540px) {
+  .app-topbar { flex-basis: calc(68px + env(safe-area-inset-top)); padding-inline: 20px; }
+  .app-main { padding: 24px 20px 30px; }
+  .app-bottom-nav { flex-basis: calc(80px + env(safe-area-inset-bottom)); }
+  .app-feature { grid-template-columns: minmax(0, 1fr) 128px; min-height: 238px; }
+  .app-feature-copy { padding-left: 15px; }
+  .app-cover-main { right: 26px; width: 78px; height: 112px; }
+  .app-cover-secondary { right: -3px; width: 67px; height: 97px; }
+  .app-original-shelf-mount { margin: 20px -14px 0; border-radius: 22px; }
+  .app-original-shelf-mount .intro { padding: 14px 16px 0; }
+  .app-original-shelf-mount .intro h1 { font-size: clamp(34px, 9vw, 42px); line-height: 1.04; }
+  .app-original-shelf-mount .club-lead { max-width: 330px; margin-top: 10px; font-size: 13px; line-height: 1.55; }
+  .app-original-shelf-mount .months { gap: 6px; margin-top: 16px; padding: 6px 12px 10px; }
+  .app-original-shelf-mount .months button { min-height: 42px; padding: 8px 12px; font-size: 12px; }
+  .app-original-shelf-mount .stage { height: clamp(248px, 68vw, 320px); min-height: 248px; }
+  .app-original-shelf-mount .controlbar { gap: 12px; padding: 16px 15px 20px; }
+  .app-original-shelf-mount .selection { gap: 10px; }
+  .app-original-shelf-mount .catalog { padding-inline: 15px; }
+  html.shelfcare-app-mode body.night dialog.panel.club-chat[open] { inset: 0 !important; border: 0 !important; border-radius: 0 !important; }
+  html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-heading {
+    min-height: calc(70px + env(safe-area-inset-top));
+    padding: calc(10px + env(safe-area-inset-top)) 58px 10px 14px;
+  }
+  html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-history { padding: 14px 11px 20px; }
+  html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-message { max-width: 90%; }
+  html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-composer { padding-inline: 10px; }
+}
+
+@media (max-width: 380px) {
+  .app-main { padding-inline: 16px; }
+  .app-topbar { padding-inline: 16px; }
+  .app-brand > span { font-size: 20px; }
+  .app-feature { grid-template-columns: minmax(0, 1fr) 108px; min-height: 226px; }
+  .app-feature-copy { padding-left: 13px; }
+  .app-feature h2 { font-size: 27px; }
+  .app-feature h2 em { font-size: 17px; }
+  .app-cover-main { right: 22px; width: 68px; height: 98px; }
+  .app-cover-secondary { right: -5px; width: 58px; height: 84px; }
+  .app-feature-copy > p:not(.app-feature-month) { max-width: 165px; font-size: 11px; }
+  .app-primary { padding-inline: 12px; font-size: 12px; }
+  .app-quick-grid { gap: 9px; }
+  .app-quick-card { padding: 13px 11px; }
+  .app-camera-promo { grid-template-columns: 38px minmax(0, 1fr); gap: 10px; }
+  .app-text-button { grid-column: 2; justify-self: start; }
+  .app-nav-item { font-size: 10px; }
+  .app-original-shelf-mount { margin-inline: -12px; }
+  .app-original-shelf-mount .stage { height: 248px; }
+}
+
+@media (max-width: 540px) {
+  html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-heading { min-height: calc(66px + env(safe-area-inset-top)); }
+  html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-toolbar { min-height: 42px; }
+  html.shelfcare-app-mode body.night dialog.panel.club-chat .chat-history { padding-inline: 9px; }
+}
+
+@keyframes app-page-arrive {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.shelfcare-app-mode *,
+  html.shelfcare-app-mode *::before,
+  html.shelfcare-app-mode *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.app-audio-page:has(.app-audio-detail:not([hidden])) > :is(.app-eyebrow, h1, .app-intro-copy) { display: none; }
+.app-audio-books[hidden] { display: none !important; }
+.app-audio-page .app-audio-detail { margin-top: 0; }
+.app-audio-back {
+  min-height: 44px;
+  margin: 0 0 13px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: #f2eaf2;
+  color: var(--app-plum);
+  font: 700 13px Manrope, system-ui, sans-serif;
+  cursor: pointer;
+}
+.app-audio-detail-heading { display: block; }
+.app-track-options {
+  display: grid;
+  gap: 9px;
+  margin: 14px 0;
+  padding: 16px;
+  border: 1px solid var(--app-line);
+  border-radius: 18px;
+  background: #fffdfa;
+}
+.app-track-options strong { color: var(--app-ink); font-size: 15px; }
+.app-track-options p { margin: 0 0 3px; color: var(--app-muted); font-size: 13px; line-height: 1.5; }
+.app-track-options .app-primary { position: relative; justify-self: start; cursor: pointer; }
+.app-track-options .app-primary:focus-within { outline: 3px solid #bda9c0; outline-offset: 3px; }
+.app-track-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.app-track-service {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  color: var(--app-plum);
+  font: 700 13px Manrope, system-ui, sans-serif;
+  text-decoration: none;
+}
