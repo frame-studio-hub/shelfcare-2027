@@ -1,9 +1,9 @@
 // Offline shell repair: required boot graph and best-effort secondary assets.
-const name = 'shelfcare-mobile-v3.4.9-35'
+const name = 'shelfcare-mobile-v3.4.10-36'
 const hasApp = true
 const required = [
   "./app.html",
-  "./app.js?v=release-33",
+  "./app.js?v=release-36-theme",
   "./assets/AlegreyaSans-Italic.ttf",
   "./assets/bad-script-cyrillic-400-normal-BYMMm_td.woff",
   "./assets/bad-script-cyrillic-400-normal-DiCCMyg0.woff2",
@@ -15,7 +15,7 @@ const required = [
   "./assets/bad-script-latin-ext-400-normal-DjyfEC8y.woff2",
   "./assets/bad-script-vietnamese-400-normal-C5jSRoDx.woff",
   "./assets/bad-script-vietnamese-400-normal-MuYgymKV.woff2",
-  "./assets/club-phone.js?v=release-33",
+  "./assets/club-phone.js?v=release-36-theme",
   "./assets/cormorant-garamond-cyrillic-600-italic-Bp4BYShX.woff2",
   "./assets/cormorant-garamond-cyrillic-600-italic-DP5iIMI9.woff",
   "./assets/cormorant-garamond-cyrillic-600-normal-C2atO-64.woff2",
@@ -36,7 +36,7 @@ const required = [
   "./assets/cormorant-garamond-vietnamese-600-italic-C3DTNE_9.woff2",
   "./assets/cormorant-garamond-vietnamese-600-normal-BoXdMtcr.woff2",
   "./assets/cormorant-garamond-vietnamese-600-normal-C4HEjEaf.woff",
-  "./assets/index-B8GcbIEf.js?v=release-33",
+  "./assets/index-B8GcbIEf.js?v=release-36-theme",
   "./assets/index-BnayrW0b.css?v=timur-slider-1",
   "./assets/logo-DxoMsz4v.svg",
   "./assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2",
@@ -97,17 +97,17 @@ const required = [
   "./mobile-ux.css?v=release-33",
   "./assets/logo-champagne.svg",
   "./mobile-dark-theme.css?v=release-33",
-  "./mobile-theme.js?v=release-33",
+  "./mobile-theme.js?v=release-36-theme",
   "./site-intro.css?v=intro-restored-35",
   "./texts/index.json",
   "./theme-upgrades.css?v=nav-fix-26",
   "./ui.js",
-  "./quiz.js?v=release-35",
-  "./quiz.css?v=release-35",
+  "./quiz.js?v=release-36",
+  "./quiz.css?v=release-36",
   "./watch-links.css",
   "./watch-links.js",
-  "./writers-table.css",
-  "./writers-table.js?v=nav-fix-26"
+  "./writers-table.css?v=writer-desk-v1",
+  "./writers-table.js?v=writer-desk-v1"
 ]
 const optional = [
   "./guest-covers/26.webp",

@@ -37,7 +37,7 @@ export function createMobileThemeSwitch({host,root,read,write,render,sync,reduce
   // synchronous account status event. Retain only its on-screen geometry.
   const rect=origin?.getBoundingClientRect?.()||{x:innerWidth*.9,y:innerHeight*.12,left:innerWidth*.9,top:innerHeight*.12,width:1,height:1}
   const anchor={closest:()=>null,getBoundingClientRect:()=>rect}
-  const fallback=()=>!reducedMotion()&&!host.hasAttribute('full')&&typeof document.startViewTransition!=='function'
+  const fallback=()=>!reducedMotion()&&!host.hasAttribute('full')&&(typeof document.startViewTransition!=='function'||matchMedia('(max-width:700px)').matches||(/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Edg|OPR/.test(navigator.userAgent)))
   clearWave()
   if(fallback()){
    host.setAttribute('theme-changing','')

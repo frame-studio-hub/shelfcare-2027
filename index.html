@@ -12,10 +12,8 @@
   <script>
     (() => {
       const url = new URL(location.href)
-      if (!url.searchParams.has('app') && !url.searchParams.has('view') && !url.searchParams.has('book') && matchMedia('(max-width: 540px)').matches) {
-        url.searchParams.set('app', '1')
-        history.replaceState(null, '', url)
-      }
+      // A normal web URL always opens the responsive public website, even on phones.
+      // Installed PWA / explicit app=1 still enters the separate app.
       if (url.searchParams.get('app') === '1') {
         const target = new URL('./app.html', location.href)
         target.search = url.search
@@ -34,11 +32,11 @@
   <style>html{background:#19132d}.site-intro{z-index:9999;isolation:isolate;background:#19132d;place-items:center;display:grid;position:fixed;inset:0;overflow:hidden}.site-intro__brand{opacity:0;width:min(69vw,410px)}.site-intro__brand svg{width:100%;height:auto;display:block}@media (prefers-reduced-motion:reduce){.site-intro{display:none}}</style>
   <noscript><style>.site-intro{display:none}</style></noscript>
 
-  <link rel="stylesheet" href="./quiz.css?v=release-35">
-  <script type="module" src="./quiz.js?v=release-35"></script>
-  <script type="module" crossorigin src="./assets/index-B8GcbIEf.js?v=release-33"></script>
+  <link rel="stylesheet" href="./quiz.css?v=release-36">
+  <script type="module" src="./quiz.js?v=release-36"></script>
+  <script type="module" crossorigin src="./assets/index-B8GcbIEf.js?v=release-36-theme"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BnayrW0b.css?v=timur-slider-1">
-  <link rel="stylesheet" href="./writers-table.css">
+  <link rel="stylesheet" href="./writers-table.css?v=writer-desk-v1">
   <link rel="stylesheet" href="./watch-links.css">
   <link rel="stylesheet" href="./film-guide.css">
   <link rel="stylesheet" href="./club-actions.css">
@@ -46,8 +44,6 @@
   <link rel="stylesheet" href="./meetings.css?v=release-33">
   <link rel="stylesheet" href="./site-intro.css?v=intro-restored-35" onerror="document.documentElement.dataset.introStylesFailed='1'">
   <link rel="stylesheet" href="./theme-upgrades.css?v=nav-fix-26">
-  <link rel="stylesheet" href="./mobile-app.css?v=app-full-mobile-4">
-  <link rel="stylesheet" href="./mobile-app-polish.css?v=app-quality-1">
 </head>
 <body class="night">
   <header>
@@ -105,113 +101,6 @@
     <section class="catalog" hidden></section>
   </main>
   <dialog></dialog>
-  <div id="app-shell" hidden aria-label="Shelfcare — мобильное приложение">
-    <div class="app-device">
-      <header class="app-topbar">
-        <a class="app-brand" href="?app=1" aria-label="Shelfcare — главная"><img src="./mark.svg" alt=""><span>Shelfcare<small>книжный клуб</small></span></a>
-      </header>
-      <main class="app-main">
-        <section class="app-page app-home" data-app-page="home">
-          <p class="app-eyebrow">ТВОЯ КНИЖНАЯ ПАУЗА</p>
-          <h1>Истории,<br><em>которые рядом.</em></h1>
-          <p class="app-intro-copy">Читай, встречайся, сохраняй моменты — Shelfcare теперь удобнее в телефоне.</p>
-
-          <section class="app-feature" aria-label="Февральская подборка">
-            <div class="app-feature-copy">
-              <span class="app-pill"><i></i> ПОДБОРКА КЛУБА</span>
-              <p class="app-feature-month">ФЕВРАЛЬ · 2 КНИГИ</p>
-              <h2>Честь<br><em>и другие истории</em></h2>
-              <p>Две книги месяца — открыть, читать и обсуждать вместе.</p>
-              <button class="app-primary" data-open-book="2">Открыть подборку <span>↗</span></button>
-            </div>
-            <div class="app-feature-books" aria-hidden="true">
-              <img class="app-cover-main" src="./covers/2.webp" alt="">
-              <img class="app-cover-secondary" src="./covers/3.webp" alt="">
-              <span class="app-cover-spark">✳</span>
-            </div>
-            <div class="app-feature-caption"><strong>Честь</strong><span>Трити Умригар</span></div>
-            <div class="app-feature-caption app-feature-caption-secondary"><strong>Я исповедуюсь</strong><span>Жауме Кабре</span></div>
-          </section>
-
-          <div class="app-section-heading"><div><p class="app-eyebrow">БОЛЬШЕ, ЧЕМ ЧТЕНИЕ</p><h2>Твоя Shelfcare</h2></div><span class="app-heading-flower">✳</span></div>
-          <div class="app-quick-grid">
-            <button class="app-quick-card app-quick-meet" data-open-popup="about"><span class="app-quick-icon">⌁</span><strong>Книжные встречи</strong><small>Минск</small><span class="app-quick-arrow">↗</span></button>
-            <button class="app-quick-card app-quick-blind" data-open-popup="blind"><span class="app-quick-icon">✦</span><strong>Свидание вслепую</strong><small>Пусть книга выберет тебя</small><span class="app-quick-arrow">↗</span></button>
-          </div>
-
-          <section class="app-camera-promo">
-            <div class="app-camera-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
-            <div><p class="app-eyebrow">МАЛЕНЬКИЕ МОМЕНТЫ</p><h3>Сохрани атмосферу чтения</h3><p>Снимок, мягкий фильтр — и готовая карточка.</p></div>
-            <button class="app-text-button" data-open-camera>Попробовать <span>→</span></button>
-          </section>
-          <div class="app-premium-note"><span>✧</span><div><strong>Shelfcare Plus — идея в разработке</strong><small>Подписку и оплату подключим отдельно, когда будут готовы сервер и платёжная система.</small></div></div>
-          <footer class="app-footer">Сделано для тех, кто любит читать не в одиночку <span>♥</span></footer>
-        </section>
-
-        <section class="app-page app-books-page" data-app-page="books" hidden>
-          <label class="app-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="Название или автор" aria-label="Найти книгу"><kbd>⌕</kbd></label>
-          <div class="app-original-shelf-mount" data-original-shelf-mount></div>
-          <div class="app-book-list" aria-live="polite"><p class="app-loading">Собираю книжную полку…</p></div>
-          <button class="app-archive-link" data-open-view="archive2026">Посмотреть архив программы 2026 <span>→</span></button>
-        </section>
-
-        <section class="app-page app-audio-page" data-app-page="audio" hidden>
-          <p class="app-eyebrow">СЛУШАЙ И ЧИТАЙ</p>
-          <h1>Плейлист<br><em>к каждой книге.</em></h1>
-          <p class="app-intro-copy">Музыка, которую клуб собрал для чтения. Выбери книгу и включай свой саундтрек.</p>
-          <div class="app-audio-books" aria-label="Плейлисты по книгам" aria-live="polite"><p class="app-loading">Загружаю плейлисты…</p></div>
-          <section class="app-audio-detail" hidden aria-live="polite"></section>
-        </section>
-
-        <section class="app-page app-chat-page" data-app-page="chat" hidden>
-          <p class="app-eyebrow">РАЗГОВОРЫ КЛУБА</p>
-          <h1>Книги лучше<br><em>обсуждать вместе.</em></h1>
-          <p class="app-intro-copy">Открой общий чат, чтобы поговорить о прочитанном и встретиться с участниками Shelfcare.</p>
-          <div class="app-chat-launch-card">
-            <span class="app-chat-launch-mark" aria-hidden="true">✳</span>
-            <div><strong>Общий книжный чат</strong><small>Сообщения, фотографии, голосовые и видеокружки</small></div>
-            <button type="button" class="app-primary" data-open-popup="chat">Открыть чат <span>↗</span></button>
-          </div>
-        </section>
-
-        <section class="app-page app-profile-page" data-app-page="profile" hidden>
-          <p class="app-eyebrow">ТВОЙ УГОЛОК</p><h1>Привет,<br><em>читатель.</em></h1>
-          <div class="app-profile-card"><div class="app-profile-avatar">S<span>✳</span></div><div><strong>Твоя книжная история</strong><small>Войди, чтобы синхронизировать полку</small></div><button class="app-primary" data-open-popup="account">Открыть аккаунт <span>↗</span></button></div>
-          <div class="app-profile-actions">
-            <button class="app-profile-row" data-open-popup="reader"><span class="app-profile-row-icon">▤</span><span><strong>Моя полка</strong><small>Сохранённое, оценки и прогресс</small></span><b>→</b></button>
-            <button class="app-profile-row" data-open-popup="saved"><span class="app-profile-row-icon">♡</span><span><strong>Закладки</strong><small>Книги, к которым хочется вернуться</small></span><b>→</b></button>
-            <button class="app-profile-row" data-open-popup="about"><span class="app-profile-row-icon">✧</span><span><strong>Книжный клуб</strong><small>Встречи в Минске и история Shelfcare</small></span><b>→</b></button>
-            <button class="app-profile-row" data-open-popup="install"><span class="app-profile-row-icon">↓</span><span><strong>Установить на телефон</strong><small>Добавить Shelfcare на главный экран</small></span><b>→</b></button>
-            <button class="app-profile-row" data-open-popup="menu"><span class="app-profile-row-icon">⋯</span><span><strong>Все возможности сайта</strong><small>Фотоальбом, встречи, игры и другое</small></span><b>→</b></button>
-          </div>
-          <section class="app-plus-card"><span class="app-plus-mark">S<span>✦</span></span><div><p class="app-eyebrow">SHELFCARE PLUS</p><h2>Чуть больше<br>книжной магии.</h2><p>Продумываем клубную подписку. Здесь пока нет оплаты и платных функций.</p><button data-plus-info>Что планируется <span>→</span></button></div></section>
-        </section>
-      </main>
-      <nav class="app-bottom-nav" aria-label="Основная навигация приложения">
-        <button class="app-nav-item is-active" data-app-page-link="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Главная</span></button>
-        <button class="app-nav-item" data-app-page-link="books"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 4.5v15A2.5 2.5 0 0 1 6.5 17H20M8 7h8M8 10h6"/></svg><span>Полка</span></button>
-        <button class="app-nav-camera" data-app-page-link="audio" aria-label="Открыть плейлисты"><span><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><small>Аудио</small></button>
-        <button class="app-nav-item" data-app-page-link="chat"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-9.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg><span>Чат</span></button>
-        <button class="app-nav-item" data-app-page-link="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5.2 7-5.2s6.3 1.8 7 5.2"/></svg><span>Профиль</span></button>
-      </nav>
-    </div>
-  </div>
-  <dialog id="app-camera-dialog" class="app-camera-dialog" aria-labelledby="app-camera-title">
-    <button class="app-camera-close" data-camera-close aria-label="Закрыть">×</button>
-    <div class="app-camera-heading"><p class="app-eyebrow">SHELFCARE MOMENTS</p><h2 id="app-camera-title">Лови свой<br><em>читательский момент.</em></h2><p>Фотография и фильтр остаются на этом устройстве.</p></div>
-    <input id="app-photo-input" type="file" accept="image/*" capture="environment" hidden>
-    <label class="app-photo-stage" for="app-photo-input"><div class="app-photo-empty"><span><svg viewBox="0 0 24 24"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.5"/></svg></span><strong>Сделать фото</strong><small>или выбрать из галереи</small></div><img class="app-photo-preview" alt="Предпросмотр фотографии" hidden></label>
-    <div class="app-filter-row" aria-label="Фильтр фотографии">
-      <button class="app-filter is-selected" data-filter="none"><span class="app-filter-swatch app-filter-original">Aa</span>Оригинал</button>
-      <button class="app-filter" data-filter="warm"><span class="app-filter-swatch app-filter-warm">Aa</span>Тёплый</button>
-      <button class="app-filter" data-filter="paper"><span class="app-filter-swatch app-filter-paper">Aa</span>Бумага</button>
-      <button class="app-filter" data-filter="ink"><span class="app-filter-swatch app-filter-ink">Aa</span>Чернила</button>
-    </div>
-    <div class="app-photo-actions"><button class="app-photo-share" data-photo-share disabled>Поделиться фото ↗</button><button class="app-photo-save" data-photo-save disabled>Сохранить</button></div>
-    <p class="app-photo-footnote">Публикация фото в профиле и чате потребует защищённого облачного хранения — его ещё предстоит подключить.</p>
-  </dialog>
-  <dialog id="app-plus-dialog" class="app-plus-dialog" aria-labelledby="app-plus-title"><button class="app-camera-close" data-plus-close aria-label="Закрыть">×</button><p class="app-eyebrow">НА БУДУЩЕЕ</p><h2 id="app-plus-title">Shelfcare Plus</h2><p>Идея подписки: новые читательские подборки, расширенная статистика и красивые карточки для любимых цитат.</p><p class="app-plus-disclaimer">Это пока концепция — платёжей и скрытых платных функций нет.</p><button class="app-plus-ok" data-plus-close>Понятно</button></dialog>
-  <div id="app-toast" role="status" aria-live="polite" hidden></div>
   <div class="site-intro" data-site-intro aria-hidden="true">
     <div class="site-intro__night"></div>
     <img class="site-intro__painting" src="./assets/shelfcare-intro-pair.webp" alt="">
@@ -278,12 +167,10 @@
       watchdog = setTimeout(finish, 10300)
     })()
   </script>
-  <script type="module" src="./writers-table.js?v=nav-fix-26"></script>
+  <script type="module" src="./writers-table.js?v=writer-desk-v1"></script>
   <script type="module" src="./watch-links.js"></script>
   <script type="module" src="./film-guide.js?v=reader-trailer-2"></script>
   <script type="module" src="./meet-location-cleanup.js?v=city-only-1"></script>
-  <script type="module" src="./mobile-app.js?v=app-full-mobile-4"></script>
-  <script type="module" src="./mobile-app-audio.js?v=app-quality-1"></script>
   <script type="module" src="./meetings.js?v=release-33"></script>
 </body>
 </html>

@@ -1,13 +1,13 @@
 import { authors } from './authors.js'
 import { readWishes, writeWishes } from './dates.js?v=release-33'
-import { setMobileTheme, toggleSavedBook } from './assets/club-phone.js?v=release-33'
+import { setMobileTheme, toggleSavedBook } from './assets/club-phone.js?v=release-36-theme'
 import { bookcase } from './bookcase.js'
 import { icon, button, esc, pref, set, personal, session, reduced, readerLocalKey } from './ui.js'
 import { moments } from './moments.js'
 import { reader } from './reader.js'
 import { chat } from './chat.js?v=release-33'
 import { audioShelf } from './audio.js?v=release-33'
-import { createMobileThemeSwitch } from './mobile-theme.js?v=release-33'
+import { createMobileThemeSwitch } from './mobile-theme.js?v=release-36-theme'
 
 const host = document.querySelector('#mobile'),
   root = host.attachShadow({ mode: 'open' })
