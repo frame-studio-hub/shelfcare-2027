@@ -6,7 +6,7 @@ import { icon, button, esc, pref, set, personal, session, reduced, readerLocalKe
 import { moments } from './moments.js'
 import { reader } from './reader.js'
 import { chat } from './chat.js?v=release-33'
-import { audioShelf } from './audio.js?v=release-38'
+import { audioShelf } from './audio.js?v=release-39'
 import { openReadingPlaylist } from './reading-audio.js'
 import { createMobileThemeSwitch } from './mobile-theme.js?v=release-36-theme'
 
@@ -40,8 +40,7 @@ let timer,
   filter = 'all',
   month = -1,
   query = '',
-  books = [],
-  playlists = []
+  books = []
 const months = 'Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' ')
 // Original programme swaps the May and December second picks.
 const programme = [0, 1, 2, 3, 4, 5, 6, 7, 8, 22, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 9, 23]
@@ -624,11 +623,7 @@ try {
     en: e.en,
     words: [e.ru.title, e.ru.author, e.en?.title, e.en?.author].join(' '),
   }))
-  playlists = await fetch('./audio/user-playlists.json')
-    .then((r) => r.json())
-    .then((data) => data.books)
-    .catch(() => [])
-  player.init(playlists, books)
+  player.init([], books)
   tab('shelf')
   const pl = new URLSearchParams(location.search).get('playlist')
   if (pl && /^(?:[0-9]|1[0-9]|2[0-3])$/.test(pl)) act('playlist:' + pl)
