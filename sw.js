@@ -1,9 +1,20 @@
 // Offline shell repair: required boot graph and best-effort secondary assets.
-const name = 'shelfcare-mobile-v3.4.10-36'
+const name = 'shelfcare-mobile-v3.4.11-37'
 const hasApp = true
+const bookCache = 'shelfcare-offline-books-v1'
+const publicCache = 'shelfcare-offline-public-v1'
+let runtimeGeneration = 0
+const remembered = new Set()
 const required = [
+  "./offline-cache.js",
+  "./offline-cache-ui.js",
+  "./offline-cache.css",
+  "./curator.js?v=curator-v1",
+  "./curator.css?v=curator-v1",
+  "./book-match.js?v=match-v1",
+  "./book-match.css?v=match-v1",
   "./app.html",
-  "./app.js?v=release-36-theme",
+  "./app.js?v=release-37-theme",
   "./assets/AlegreyaSans-Italic.ttf",
   "./assets/bad-script-cyrillic-400-normal-BYMMm_td.woff",
   "./assets/bad-script-cyrillic-400-normal-DiCCMyg0.woff2",
@@ -15,7 +26,7 @@ const required = [
   "./assets/bad-script-latin-ext-400-normal-DjyfEC8y.woff2",
   "./assets/bad-script-vietnamese-400-normal-C5jSRoDx.woff",
   "./assets/bad-script-vietnamese-400-normal-MuYgymKV.woff2",
-  "./assets/club-phone.js?v=release-36-theme",
+  "./assets/club-phone.js?v=release-37-theme",
   "./assets/cormorant-garamond-cyrillic-600-italic-Bp4BYShX.woff2",
   "./assets/cormorant-garamond-cyrillic-600-italic-DP5iIMI9.woff",
   "./assets/cormorant-garamond-cyrillic-600-normal-C2atO-64.woff2",
@@ -36,7 +47,7 @@ const required = [
   "./assets/cormorant-garamond-vietnamese-600-italic-C3DTNE_9.woff2",
   "./assets/cormorant-garamond-vietnamese-600-normal-BoXdMtcr.woff2",
   "./assets/cormorant-garamond-vietnamese-600-normal-C4HEjEaf.woff",
-  "./assets/index-B8GcbIEf.js?v=release-36-theme",
+  "./assets/index-B8GcbIEf.js?v=release-37-theme",
   "./assets/index-BnayrW0b.css?v=timur-slider-1",
   "./assets/logo-DxoMsz4v.svg",
   "./assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2",
@@ -97,13 +108,13 @@ const required = [
   "./mobile-ux.css?v=release-33",
   "./assets/logo-champagne.svg",
   "./mobile-dark-theme.css?v=release-33",
-  "./mobile-theme.js?v=release-36-theme",
+  "./mobile-theme.js?v=release-37-theme",
   "./site-intro.css?v=intro-restored-35",
   "./texts/index.json",
   "./theme-upgrades.css?v=nav-fix-26",
   "./ui.js",
-  "./quiz.js?v=release-36",
-  "./quiz.css?v=release-36",
+  "./quiz.js?v=release-37",
+  "./quiz.css?v=release-37",
   "./watch-links.css",
   "./watch-links.js",
   "./writers-table.css?v=writer-desk-v1",
@@ -290,9 +301,17 @@ const optional = [
 
 const scope = new URL(self.registration.scope)
 const address = rel => new URL(rel, scope).href
+const requiredURLs = new Set(required.map(address))
 const known = new Set([...required, ...optional].map(address))
+const isBook = url => {
+  try { return !url.search && /^(?:texts\/(?:[0-9]|1[0-9]|2[0-3])(?:-(?:ru|en))?\.json)$/i.test(relativePath(url)) }
+  catch { return false }
+}
+const isPublicAsset = url => {
+  try { return !url.search && /^(?:assets|covers|guest-covers|archive|authors|life|portraits|writers|creators|album)\/[\w./ -]+\.(?:json|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|otf)$/i.test(relativePath(url)) }
+  catch { return false }
+}
 const safeStatic = /\.(?:html|js|mjs|css|json|webmanifest|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|otf)$/i
-const maxOptionalMs = 15000
 let cachedShellUntil = 0
 const relativePath = url => decodeURIComponent(url.pathname.slice(scope.pathname.length))
 const allowedStatic = url => {
@@ -346,31 +365,85 @@ async function installShell() {
     await caches.delete(name)
     throw error
   }
-  const until = Date.now()+maxOptionalMs
-  for (let i=0;i<optional.length && Date.now()<until;i+=10) {
-    await Promise.allSettled(optional.slice(i,i+10).map(rel=>storeAsset(cache,rel,Math.max(300,Math.min(6000,until-Date.now())))))
-  }
+  // Only the boot graph is preloaded. Everything else is cached on actual use.
   await self.skipWaiting()
 }
 self.addEventListener('install', event=>event.waitUntil(installShell()))
 self.addEventListener('activate', event=>event.waitUntil((async()=>{
-  const keys = await caches.keys()
-  await Promise.all(keys.filter(key=>key.startsWith('shelfcare-mobile-')&&key!==name).map(key=>caches.delete(key)))
+  const keys=await caches.keys()
+  // Preserve books previously read (old builds kept them in the versioned shell).
+  // Migrate only public, same-origin content. Never migrate an account/admin request.
+  const books=await caches.open(bookCache), content=await caches.open(publicCache)
+  for(const old of keys.filter(k=>k.startsWith('shelfcare-mobile-')&&k!==name)){
+    const cache=await caches.open(old)
+    for(const request of await cache.keys()){
+      const url=new URL(request.url)
+      if(url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname)||
+         request.headers.has('authorization')||request.headers.has('range'))continue
+      const target=isBook(url)?books:!requiredURLs.has(url.href)&&isPublicAsset(url)?content:null
+      if(target&&!await target.match(request)){
+        const response=await cache.match(request)
+        if(response&&canStore(response))await target.put(request,response)
+      }
+    }
+    await caches.delete(old)
+  }
   await self.clients.claim()
 })()))
+self.addEventListener('message',event=>{
+  const payload=event.data||{}
+  // The page may report resources that loaded before the first SW took control.
+  if(payload.type==='shelfcare:cache-loaded'&&Array.isArray(payload.paths)){
+    const epoch=runtimeGeneration
+    event.waitUntil((async()=>{
+      const cache=await caches.open(publicCache)
+      const items=payload.paths.slice(0,300).filter(p=>typeof p==='string'&&p.length<200)
+        .map(p=>{try{return new URL(p,scope)}catch{return null}})
+        .filter(u=>u&&u.origin===scope.origin&&u.pathname.startsWith(scope.pathname)&&
+          !u.search&&!u.hash&&isPublicAsset(u)&&!requiredURLs.has(u.href)&&!remembered.has(u.href))
+      for(let i=0;i<items.length;i+=8){
+        await Promise.allSettled(items.slice(i,i+8).map(async url=>{
+          if(epoch!==runtimeGeneration||await cache.match(url.href))return
+          remembered.add(url.href)
+          try {
+            if(epoch!==runtimeGeneration)return
+            const response=await fetchWithin(new Request(url.href,{credentials:'same-origin',cache:'no-store'}),6000,true)
+            if(epoch===runtimeGeneration&&canStore(response))await cache.put(url.href,response)
+            if(epoch!==runtimeGeneration)await cache.delete(url.href)
+          }catch{remembered.delete(url.href)}
+        }))
+      }
+    })())
+  }
+  if(payload.type==='shelfcare:clear-cache'&&(payload.id===null||Number.isInteger(payload.id)&&payload.id>=0&&payload.id<=23)){
+    runtimeGeneration++
+    remembered.clear()
+    event.waitUntil((async()=>{
+      const cache=await caches.open(publicCache)
+      for(const request of await cache.keys()){
+        const path=relativePath(new URL(request.url))
+        if(payload.id===null||new RegExp('^(?:covers|portraits)/'+payload.id+'\\.').test(path))await cache.delete(request)
+      }
+    })().finally(()=>event.ports[0]?.postMessage({ok:true})))
+  }
+})
 self.addEventListener('fetch', event=>{
   const request=event.request, url=new URL(request.url)
   if (request.method!=='GET'||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname)||
       request.headers.has('range')||request.headers.has('authorization')||request.cache==='no-store') return
   const path=url.pathname.slice(scope.pathname.length)
   const entry=request.mode==='navigate' && (path===''||path==='index.html'||(hasApp&&path==='app.html'))
-  // Do not capture unrelated navigations, downloads, audio/video, or unknown API endpoints.
+  // Book requests are owned by the page-level persistent text cache; skip double storage.
+  if(isBook(url))return
   if (!entry && (request.mode==='navigate'||!allowedStatic(url))) return
   const key=entry ? address(path==='app.html'?'./app.html':'./index.html') : request
+  const runtime = !entry && !requiredURLs.has(url.href) && isPublicAsset(url)
+  const epoch=runtimeGeneration
   event.respondWith((async()=>{
-    const cache=await caches.open(name)
+    const cache=await caches.open(runtime?publicCache:name)
     const cached=await cache.match(key)
-    // Explicitly fingerprinted/versioned resources are fresh within this install epoch.
+    // Public already-viewed assets return immediately, even in airplane mode.
+    if(runtime&&cached)return cached
     const immutable=!entry&&(url.searchParams.has('v')||/[-_][\w-]{7,}\.(?:woff2?|webp|svg|png|jpg|css|js)$/i.test(url.pathname))
     if (cached&&!entry&&(immutable||Date.now()<cachedShellUntil)) return cached
     try {
@@ -382,7 +455,11 @@ self.addEventListener('fetch', event=>{
       }
       if (canStore(response) && (!entry||/text\/html/i.test(response.headers.get('content-type')||''))) {
         const clone=response.clone()
-        event.waitUntil(cache.put(key,clone).catch(()=>{}))
+        event.waitUntil((async()=>{
+          if(runtime&&epoch!==runtimeGeneration)return
+          await cache.put(key,clone)
+          if(runtime&&epoch!==runtimeGeneration)await cache.delete(key)
+        })().catch(()=>{}))
       }
       return response
     } catch {

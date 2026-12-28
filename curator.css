@@ -1,0 +1,116 @@
+/* Shelf Care: role-gated curator toolkit. This stylesheet contains no curator data. */
+html body dialog#shelfcare-curator[open] {
+ --sc-q-bg:#21182d;--sc-q-panel:#30243e;--sc-q-panel2:#392b48;
+ --sc-q-text:#fff5e8;--sc-q-soft:#d3c5dc;--sc-q-gold:#f1d49e;--sc-q-rule:#6d547e;
+ --sc-q-good:#b6efce;--sc-q-bad:#ffd0c8;
+ display:block!important;position:fixed!important;inset:0!important;margin:auto!important;
+ width:min(640px,calc(100vw - 32px))!important;height:min(760px,calc(100dvh - 36px))!important;
+ max-width:none!important;max-height:calc(100dvh - 36px)!important;padding:0!important;overflow:hidden!important;
+ border:1px solid var(--sc-q-rule)!important;border-radius:27px!important;
+ background:radial-gradient(ellipse at 70% 0%,#4a365c 0%,transparent 48%),var(--sc-q-bg)!important;
+ color:var(--sc-q-text)!important;box-shadow:0 22px 70px #100a1c99!important;
+ font:500 15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif!important;
+ color-scheme:dark;transform:none!important;box-sizing:border-box!important;
+}
+html body dialog#shelfcare-curator[open]::before,html body dialog#shelfcare-curator[open]::after {display:none!important;content:none!important}
+html body dialog#shelfcare-curator[open]::backdrop {background:#100b1bc9!important;backdrop-filter:blur(5px)}
+#shelfcare-curator *,#shelfcare-curator *::before,#shelfcare-curator *::after {box-sizing:border-box}
+#shelfcare-curator :is(h2,h3,h4,p,small,span) {margin:0;color:inherit;overflow-wrap:anywhere}
+#shelfcare-curator .sc-curator-wrap {display:flex;flex-direction:column;min-width:0;width:100%;height:100%;overflow:hidden}
+#shelfcare-curator .sc-curator-head {display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;flex:none;padding:20px 23px 15px!important;min-height:76px;border-bottom:1px solid #ffffff17;background:transparent!important;margin:0!important}
+#shelfcare-curator .sc-curator-headcopy {flex:1;min-width:0}
+#shelfcare-curator .sc-curator-kicker {display:block;font:750 10px/1.4 system-ui,sans-serif;letter-spacing:1.55px;color:var(--sc-q-gold)!important;margin-bottom:5px}
+#shelfcare-curator .sc-curator-title {font:750 clamp(21px,4.4vw,29px)/1.16 system-ui,sans-serif!important;text-align:left!important;color:var(--sc-q-text)!important;letter-spacing:-.65px}
+#shelfcare-curator .sc-curator-content {min-height:0;min-width:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:20px 23px 26px;display:flex;flex-direction:column;gap:15px;scrollbar-width:thin}
+#shelfcare-curator .sc-curator-sub {font:500 15px/1.5 system-ui,sans-serif;color:var(--sc-q-soft)!important;text-align:left!important}
+#shelfcare-curator button {font:700 15px/1.25 system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;min-height:44px;white-space:normal;cursor:pointer;color:inherit;box-shadow:none}
+#shelfcare-curator button:disabled {opacity:.58;cursor:default}
+#shelfcare-curator .sc-curator-close,#shelfcare-curator .sc-curator-back {flex:0 0 44px;display:grid;place-items:center;width:44px!important;height:44px!important;min-height:44px;border:1px solid var(--sc-q-rule)!important;background:#ffffff0a!important;color:var(--sc-q-gold)!important;padding:0!important;margin:0!important;border-radius:50%!important}
+#shelfcare-curator .sc-curator-primary,#shelfcare-curator .sc-curator-secondary {width:100%;padding:13px 16px!important;min-height:50px;flex:none;border:1px solid var(--sc-q-gold)!important;border-radius:15px!important;text-align:center;display:grid;place-items:center;gap:5px}
+#shelfcare-curator .sc-curator-primary {background:var(--sc-q-gold)!important;color:#261b32!important}
+#shelfcare-curator .sc-curator-secondary {background:transparent!important;color:var(--sc-q-gold)!important}
+#shelfcare-curator .sc-curator-introcard {display:grid;grid-template-columns:108px minmax(0,1fr);gap:18px;align-items:center;padding:17px;border-radius:20px;background:linear-gradient(145deg,#4d385e,#32243e);border:1px solid var(--sc-q-rule);min-width:0}
+#shelfcare-curator .sc-curator-cover {display:block;width:100%;aspect-ratio:2/3;object-fit:cover;max-width:100%;border-radius:5px 10px 10px 5px;box-shadow:0 9px 16px #100a1b70;background:var(--sc-q-panel2)}
+#shelfcare-curator .sc-curator-bookcopy {display:grid;gap:8px;min-width:0}
+#shelfcare-curator .sc-curator-eyebrow {font:750 10px/1.4 system-ui,sans-serif;letter-spacing:1.1px;color:var(--sc-q-gold)!important}
+#shelfcare-curator .sc-curator-bookcopy h3 {font:600 clamp(21px,5vw,31px)/1.11 Georgia,serif!important;text-align:left!important;letter-spacing:-.4px}
+#shelfcare-curator .sc-curator-bookcopy p {font:500 14px/1.35 system-ui,sans-serif;color:var(--sc-q-soft)!important}
+#shelfcare-curator .sc-curator-private {display:block;font:500 12px/1.45 system-ui,sans-serif;color:var(--sc-q-soft)!important;text-align:center}
+#shelfcare-curator .sc-curator-search {min-height:50px!important;width:100%;margin:0!important;padding:0 14px!important;border:1px solid var(--sc-q-rule)!important;border-radius:14px!important;background:var(--sc-q-panel)!important;color:var(--sc-q-text)!important;font:500 16px/1.3 system-ui,sans-serif!important}
+#shelfcare-curator .sc-curator-search::placeholder {color:var(--sc-q-soft);opacity:1}
+#shelfcare-curator .sc-curator-catalog {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#shelfcare-curator .sc-curator-catalog-card {display:grid;grid-template-columns:46px minmax(0,1fr) 16px;gap:9px;align-items:center;text-align:left;min-height:88px!important;border-radius:15px!important;border:1px solid var(--sc-q-rule)!important;background:var(--sc-q-panel)!important;padding:10px!important}
+#shelfcare-curator .sc-curator-catalog-card svg {width:16px;height:16px;color:var(--sc-q-gold)}
+#shelfcare-curator .sc-curator-catalog-copy {min-width:0;display:grid;gap:5px}
+#shelfcare-curator .sc-curator-catalog-copy strong {font:700 14px/1.25 system-ui,sans-serif;overflow-wrap:anywhere;text-align:left}
+#shelfcare-curator .sc-curator-catalog-copy small {font:500 12px/1.3 system-ui,sans-serif;color:var(--sc-q-soft)!important}
+#shelfcare-curator .sc-curator-empty {display:grid;justify-items:center;gap:12px;padding:18px;border:1px solid var(--sc-q-rule);border-radius:16px;background:var(--sc-q-panel);text-align:center}
+#shelfcare-curator .sc-curator-empty svg {color:var(--sc-q-gold)}
+#shelfcare-curator .sc-curator-loading {display:flex;align-items:center;justify-content:center;gap:10px;padding:30px;color:var(--sc-q-soft)}
+#shelfcare-curator .sc-curator-spinner {width:22px;height:22px;border-radius:50%;border:2px solid var(--sc-q-rule);border-top-color:var(--sc-q-gold);animation:sc-curator-spin 1s linear infinite}
+@keyframes sc-curator-spin {to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#shelfcare-curator .sc-curator-spinner{animation:none}}
+/* Only inserted after the current server-verified admin is known. */
+html body dialog[open] .curator-entry {display:flex;align-items:center;gap:11px;width:100%;min-height:60px;padding:11px 14px;border:1px solid #b393c58c;border-radius:15px;background:#b393c51a;color:inherit;text-align:left;margin:0 0 10px;box-shadow:none}
+.curator-entry .curator-entry-copy {display:grid;flex:1;min-width:0;gap:4px;font-size:15px;font-weight:750}
+.curator-entry .curator-entry-copy small {font-size:12px;font-weight:500;opacity:.8}
+.curator-entry svg {flex:none;width:22px;height:22px}
+.admin-nav .curator-admin-tab svg {width:18px;height:18px;flex:none}
+@media(max-width:600px){
+ html body dialog#shelfcare-curator[open] {width:100%!important;height:100dvh!important;max-height:none!important;border:0!important;border-radius:0!important;margin:0!important;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important}
+ html.shelfcare-native-ios body dialog#shelfcare-curator[open] {padding-top:max(44px,env(safe-area-inset-top))!important;padding-bottom:max(28px,env(safe-area-inset-bottom))!important}
+ #shelfcare-curator .sc-curator-head {padding:12px 16px 11px!important;min-height:65px;gap:8px}
+ #shelfcare-curator .sc-curator-content {padding:16px 16px 20px;gap:13px}
+ #shelfcare-curator .sc-curator-introcard {grid-template-columns:88px minmax(0,1fr);padding:13px;gap:13px}
+ #shelfcare-curator .sc-curator-catalog-card {grid-template-columns:47px minmax(0,1fr) 18px;min-height:86px!important}
+}
+@media(max-width:355px){
+ #shelfcare-curator .sc-curator-head {padding-inline:12px!important}
+ #shelfcare-curator .sc-curator-content {padding:13px 12px 18px;gap:11px}
+ #shelfcare-curator .sc-curator-introcard {grid-template-columns:74px minmax(0,1fr);gap:11px}
+}
+
+/* Curator pages, comfortable reading and scannable meeting timeline. */
+#shelfcare-curator .sc-curator-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border:1px solid var(--sc-q-rule);border-radius:14px;padding:4px;background:var(--sc-q-panel)}
+#shelfcare-curator .sc-curator-tab {display:grid;place-items:center;background:transparent!important;border:0!important;border-radius:10px!important;padding:7px 5px!important;min-width:0;color:var(--sc-q-soft)!important;line-height:1.15!important;font-size:13px!important}
+#shelfcare-curator .sc-curator-tab[aria-pressed=true] {color:#271b32!important;background:var(--sc-q-gold)!important}
+#shelfcare-curator .sc-curator-pane {display:grid;gap:17px;min-width:0}
+#shelfcare-curator .sc-curator-section {display:grid;gap:12px;border-radius:17px;border:1px solid var(--sc-q-rule);padding:16px;background:var(--sc-q-panel);min-width:0}
+#shelfcare-curator .sc-curator-section-title {font:750 19px/1.25 system-ui,sans-serif!important;text-align:left!important;letter-spacing:-.2px;color:var(--sc-q-gold)!important}
+#shelfcare-curator .sc-curator-paragraph {font:500 15px/1.6 system-ui,sans-serif;text-align:left!important}
+#shelfcare-curator .sc-curator-timeline,#shelfcare-curator .sc-curator-agenda {display:grid;gap:13px;list-style:none;margin:0!important;padding:0!important}
+#shelfcare-curator .sc-curator-timeline li {display:grid;gap:4px;border-left:2px solid var(--sc-q-rule);padding:5px 0 5px 14px}
+#shelfcare-curator .sc-curator-timeline strong {color:var(--sc-q-gold);font:750 14px/1.4 system-ui,sans-serif}
+#shelfcare-curator .sc-curator-sources {display:grid;gap:8px;margin:0!important;padding-left:20px!important}
+#shelfcare-curator .sc-curator-sources a {color:var(--sc-q-gold)!important;display:inline-flex;min-height:44px;align-items:center;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:4px;font-size:13px}
+#shelfcare-curator .sc-curator-warning {border:1px solid #a78b64;color:var(--sc-q-gold)!important;background:#e6b97612;border-radius:14px;padding:13px;font:600 14px/1.5 system-ui,sans-serif}
+#shelfcare-curator .sc-curator-card-grid {display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#shelfcare-curator .sc-curator-card {display:grid;gap:11px;min-width:0;border:1px solid var(--sc-q-rule);border-radius:14px;padding:13px;background:#ffffff08}
+#shelfcare-curator .sc-curator-character-head {display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:9px;background:transparent!important;padding:0!important;margin:0!important}
+#shelfcare-curator .sc-curator-monogram {width:40px;height:40px;border:1px solid var(--sc-q-rule);border-radius:50%;display:grid;place-items:center;color:var(--sc-q-gold)!important;background:var(--sc-q-panel2);font:700 15px/1 system-ui,sans-serif}
+#shelfcare-curator .sc-curator-card h4 {font:750 16px/1.28 system-ui,sans-serif!important;text-align:left!important;overflow-wrap:anywhere}
+#shelfcare-curator .sc-curator-card small {display:block;color:var(--sc-q-soft)!important;font:500 12px/1.4 system-ui,sans-serif;margin-top:5px}
+#shelfcare-curator .sc-curator-spoilerbox {display:grid;gap:9px}
+#shelfcare-curator .sc-curator-spoiler-toggle {color:var(--sc-q-gold)!important;border:1px solid var(--sc-q-rule)!important;background:transparent!important;border-radius:10px!important;padding:8px!important;text-align:center;min-height:44px;line-height:1.2!important;font-size:12px!important}
+#shelfcare-curator .sc-curator-secret {border-left:2px solid var(--sc-q-gold);padding-left:10px;color:var(--sc-q-soft)!important;font:500 13px/1.55 system-ui,sans-serif}
+#shelfcare-curator .sc-curator-rel {display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);align-items:center;gap:5px;font:700 14px/1.3 system-ui,sans-serif;text-align:center}
+#shelfcare-curator .sc-curator-rel-arrow {color:var(--sc-q-gold)!important;font-size:18px}
+#shelfcare-curator .sc-curator-meeting-total {display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:15px;align-items:center;border:1px solid var(--sc-q-rule);background:linear-gradient(145deg,#4d385e,#30243e);border-radius:19px;padding:17px}
+#shelfcare-curator .sc-curator-meeting-total strong {color:var(--sc-q-gold);font:800 43px/1 system-ui,sans-serif}
+#shelfcare-curator .sc-curator-meeting-total span {font-weight:750}
+#shelfcare-curator .sc-curator-meeting-total p {grid-column:1/-1;color:var(--sc-q-soft)!important;margin-top:10px}
+#shelfcare-curator .sc-curator-agenda-step {display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;min-width:0;align-items:start}
+#shelfcare-curator .sc-curator-agenda-meta {display:grid;gap:5px;padding:10px 4px;border-left:2px solid var(--sc-q-gold);padding-left:8px;color:var(--sc-q-gold)!important;font:750 12px/1.2 system-ui,sans-serif;white-space:nowrap}
+#shelfcare-curator .sc-curator-agenda-meta small {color:var(--sc-q-soft)!important;font:500 12px/1.2 system-ui,sans-serif}
+#shelfcare-curator .sc-curator-format {color:var(--sc-q-gold)!important}
+#shelfcare-curator .sc-curator-activities {display:grid;gap:9px;padding:0 0 0 18px!important;margin:0!important;font:500 14px/1.55 system-ui,sans-serif}
+@media(max-width:600px){
+ #shelfcare-curator .sc-curator-catalog,#shelfcare-curator .sc-curator-card-grid {grid-template-columns:minmax(0,1fr)}
+ #shelfcare-curator .sc-curator-section {padding:13px}
+ #shelfcare-curator .sc-curator-agenda-step {grid-template-columns:minmax(0,1fr);gap:4px}
+ #shelfcare-curator .sc-curator-agenda-meta {display:flex;align-items:center;gap:9px;padding:8px}
+ #shelfcare-curator .sc-curator-tab {font-size:12px!important}
+}
+@media(prefers-color-scheme:light){html.light body dialog#shelfcare-curator[open]{color-scheme:dark}}
+
+#shelfcare-curator :is(button,input,a):focus-visible {outline:3px solid var(--sc-q-gold)!important;outline-offset:3px}
