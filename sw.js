@@ -1,11 +1,15 @@
 // Offline shell repair: required boot graph and best-effort secondary assets.
-const name = 'shelfcare-mobile-v3.4.11-37'
+const name = 'shelfcare-mobile-v3.4.12-38'
 const hasApp = true
 const bookCache = 'shelfcare-offline-books-v1'
 const publicCache = 'shelfcare-offline-public-v1'
 let runtimeGeneration = 0
 const remembered = new Set()
 const required = [
+  "./audio/reading-playlists.json",
+  "./reading-audio.js",
+  "./reading-audio-store.js",
+  "./reading-audio.css",
   "./offline-cache.js",
   "./offline-cache-ui.js",
   "./offline-cache.css",
@@ -14,7 +18,7 @@ const required = [
   "./book-match.js?v=match-v1",
   "./book-match.css?v=match-v1",
   "./app.html",
-  "./app.js?v=release-37-theme",
+  "./app.js?v=release-38-theme",
   "./assets/AlegreyaSans-Italic.ttf",
   "./assets/bad-script-cyrillic-400-normal-BYMMm_td.woff",
   "./assets/bad-script-cyrillic-400-normal-DiCCMyg0.woff2",
@@ -26,7 +30,7 @@ const required = [
   "./assets/bad-script-latin-ext-400-normal-DjyfEC8y.woff2",
   "./assets/bad-script-vietnamese-400-normal-C5jSRoDx.woff",
   "./assets/bad-script-vietnamese-400-normal-MuYgymKV.woff2",
-  "./assets/club-phone.js?v=release-37-theme",
+  "./assets/club-phone.js?v=release-38-theme",
   "./assets/cormorant-garamond-cyrillic-600-italic-Bp4BYShX.woff2",
   "./assets/cormorant-garamond-cyrillic-600-italic-DP5iIMI9.woff",
   "./assets/cormorant-garamond-cyrillic-600-normal-C2atO-64.woff2",
@@ -47,7 +51,7 @@ const required = [
   "./assets/cormorant-garamond-vietnamese-600-italic-C3DTNE_9.woff2",
   "./assets/cormorant-garamond-vietnamese-600-normal-BoXdMtcr.woff2",
   "./assets/cormorant-garamond-vietnamese-600-normal-C4HEjEaf.woff",
-  "./assets/index-B8GcbIEf.js?v=release-37-theme",
+  "./assets/index-B8GcbIEf.js?v=release-38-theme",
   "./assets/index-BnayrW0b.css?v=timur-slider-1",
   "./assets/logo-DxoMsz4v.svg",
   "./assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2",
@@ -65,7 +69,7 @@ const required = [
   "./assets/playfair-display-vietnamese-500-normal-_Z41d-72.woff",
   "./assets/shelfcare-intro-pair.webp",
   "./atelier.css?v=34",
-  "./audio.js?v=release-33",
+  "./audio.js?v=release-38",
   "./audio/user-playlists.json",
   "./authors.js",
   "./bookcase.js",
@@ -108,7 +112,7 @@ const required = [
   "./mobile-ux.css?v=release-33",
   "./assets/logo-champagne.svg",
   "./mobile-dark-theme.css?v=release-33",
-  "./mobile-theme.js?v=release-37-theme",
+  "./mobile-theme.js?v=release-38-theme",
   "./site-intro.css?v=intro-restored-35",
   "./texts/index.json",
   "./theme-upgrades.css?v=nav-fix-26",

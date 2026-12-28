@@ -6,7 +6,8 @@ import { icon, button, esc, pref, set, personal, session, reduced, readerLocalKe
 import { moments } from './moments.js'
 import { reader } from './reader.js'
 import { chat } from './chat.js?v=release-33'
-import { audioShelf } from './audio.js?v=release-33'
+import { audioShelf } from './audio.js?v=release-38'
+import { openReadingPlaylist } from './reading-audio.js'
 import { createMobileThemeSwitch } from './mobile-theme.js?v=release-36-theme'
 
 const host = document.querySelector('#mobile'),
@@ -24,7 +25,7 @@ const tabs = [
   ['me', 'user-round', 'Профиль'],
 ]
 root.innerHTML = `<link rel="stylesheet" href="shell.css"><link rel="stylesheet" href="chat.css"><link rel="stylesheet" href="atelier.css?v=34"><link rel="stylesheet" href="mobile-ux.css?v=release-33"><link rel="stylesheet" href="mobile-communication.css?v=release-33">
-<link rel="stylesheet" href="mobile-dark-theme.css?v=release-33">
+<link rel="stylesheet" href="mobile-dark-theme.css?v=release-33"><link rel="stylesheet" href="reading-audio.css">
 <div class="layout"><div class="pages">${tabs.map(([id, , name]) => `<section class="page" id="${id}" aria-label="${name}" hidden></section>`).join('')}</div>
 <nav aria-label="Разделы"><img src="mark.svg" alt="Shelfcare">${tabs.map(([id, g, name]) => `<button data-act="tab:${id}"><span>${icon(g, 24)}</span>${name}</button>`).join('')}</nav>
 <div class="toast" hidden role="status"></div>
@@ -193,7 +194,7 @@ function club() {
   )
 }
 function info(b) {
-  const hasAudio = playlists.some((p) => +p.id === b.id),
+  const hasAudio = b.id >= 0 && b.id < 24,
     pos = pref(personal('place.' + b.id))
   const marked = saved().includes(b.id)
   modal(`<div class="jacket">
@@ -491,7 +492,7 @@ function act(action, origin) {
     case 'playlist':
       sheet.close()
       tab('audio')
-      player.open(v)
+      openReadingPlaylist(v)
       break
     case 'discuss':
       sheet.close()
@@ -630,7 +631,7 @@ try {
   player.init(playlists, books)
   tab('shelf')
   const pl = new URLSearchParams(location.search).get('playlist')
-  if (pl && playlists.some((p) => p.id === pl)) act('playlist:' + pl)
+  if (pl && /^(?:[0-9]|1[0-9]|2[0-3])$/.test(pl)) act('playlist:' + pl)
 } catch (err) {
   console.error(err)
   $('#home').hidden = false
