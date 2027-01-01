@@ -1,6 +1,6 @@
 import { authors } from './authors.js'
 import { readWishes, writeWishes } from './dates.js?v=release-33'
-import { setMobileTheme, toggleSavedBook } from './assets/club-phone.js?v=release-36-theme'
+import { setMobileTheme, toggleSavedBook } from './assets/club-phone.js?v=release-39-login-hotfix'
 import { bookcase } from './bookcase.js'
 import { icon, button, esc, pref, set, personal, session, reduced, readerLocalKey } from './ui.js'
 import { moments } from './moments.js'
