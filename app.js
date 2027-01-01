@@ -1,6 +1,6 @@
 import { authors } from './authors.js'
 import { readWishes, writeWishes } from './dates.js?v=release-33'
-import { setMobileTheme, toggleSavedBook } from './assets/club-phone.js?v=release-39-login-hotfix'
+import { setMobileTheme, toggleSavedBook, renderMobileProfileAvatar } from './assets/club-phone.js?v=release-39-avatar91'
 import { bookcase } from './bookcase.js'
 import { icon, button, esc, pref, set, personal, session, reduced, readerLocalKey } from './ui.js'
 import { moments } from './moments.js'
@@ -24,7 +24,7 @@ const tabs = [
   ['chat', 'message-circle', 'Чат'],
   ['me', 'user-round', 'Профиль'],
 ]
-root.innerHTML = `<link rel="stylesheet" href="shell.css"><link rel="stylesheet" href="chat.css"><link rel="stylesheet" href="atelier.css?v=34"><link rel="stylesheet" href="mobile-ux.css?v=release-33"><link rel="stylesheet" href="mobile-communication.css?v=release-33">
+root.innerHTML = `<link rel="stylesheet" href="shell.css?v=avatar91"><link rel="stylesheet" href="chat.css"><link rel="stylesheet" href="atelier.css?v=34"><link rel="stylesheet" href="mobile-ux.css?v=release-33"><link rel="stylesheet" href="mobile-communication.css?v=release-33">
 <link rel="stylesheet" href="mobile-dark-theme.css?v=release-33"><link rel="stylesheet" href="reading-audio.css">
 <div class="layout"><div class="pages">${tabs.map(([id, , name]) => `<section class="page" id="${id}" aria-label="${name}" hidden></section>`).join('')}</div>
 <nav aria-label="Разделы"><img src="mark.svg" alt="Shelfcare">${tabs.map(([id, g, name]) => `<button data-act="tab:${id}"><span>${icon(g, 24)}</span>${name}</button>`).join('')}</nav>
@@ -362,7 +362,7 @@ function profile() {
   $('#me').innerHTML =
     head('Профиль', button('theme', 'moon', 'Сменить тему')) +
     `
-    <button class="identity" data-act="pop:account"><img src="club-logo.jpg" alt=""><span>${esc(u?.displayName || u?.username || 'Войти в клуб')}<small>${u ? 'Мой аккаунт' : 'Чат и синхронизация чтения'}</small></span>${icon('chevron-right')}</button>
+    <button class="identity" data-act="pop:account">${u ? renderMobileProfileAvatar(u.avatar, u.displayName || u.username) : '<img src="club-logo.jpg" alt="">'}<span>${esc(u?.displayName || u?.username || 'Войти в клуб')}<small>${u ? 'Мой аккаунт' : 'Чат и синхронизация чтения'}</small></span>${icon('chevron-right')}</button>
     <div class="profile-reading"><div class="profile-section-title"><h2>Моё чтение</h2><span>2027</span></div><button class="counters" data-act="pop:reader" aria-label="Моя полка и прогресс">${['В планах', 'Читаю', 'Прочитано'].map((t, i) => `<span><b>${counters.filter((n) => n === i + 1).length}</b><small>${t}</small></span>`).join('')}</button>
     </div><div class="profile-priority"><h3>Встречи клуба</h3>${group([
       ['meetings', 'calendar-days', 'Встречи и уведомления', 'Календарь · приглашения · регистрация'],

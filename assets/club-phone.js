@@ -4979,3 +4979,5 @@ export function toggleSavedBook(id) {
   vy?.refresh()
   return selected
 }
+
+export function renderMobileProfileAvatar(avatar, name) { return n1(avatar, name, "identity-avatar") }

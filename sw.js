@@ -1,5 +1,5 @@
 // Offline shell repair: required boot graph and best-effort secondary assets.
-const name = 'shelfcare-mobile-v3.4.13-39-reviews7-writers-header-20270102'
+const name = 'shelfcare-mobile-v3.4.13-39-avatar91'
 const hasApp = true
 const bookCache = 'shelfcare-offline-books-v1'
 const publicCache = 'shelfcare-offline-public-v1'
@@ -19,7 +19,7 @@ const required = [
   "./book-match.js?v=match-v1",
   "./book-match.css?v=match-v1",
   "./app.html",
-  "./app.js?v=release-39-login-hotfix",
+  "./app.js?v=release-39-avatar91",
   "./assets/AlegreyaSans-Italic.ttf",
   "./assets/bad-script-cyrillic-400-normal-BYMMm_td.woff",
   "./assets/bad-script-cyrillic-400-normal-DiCCMyg0.woff2",
@@ -31,7 +31,7 @@ const required = [
   "./assets/bad-script-latin-ext-400-normal-DjyfEC8y.woff2",
   "./assets/bad-script-vietnamese-400-normal-C5jSRoDx.woff",
   "./assets/bad-script-vietnamese-400-normal-MuYgymKV.woff2",
-  "./assets/club-phone.js?v=release-39-reviews7-20270102",
+  "./assets/club-phone.js?v=release-39-avatar91",
   "./assets/cormorant-garamond-cyrillic-600-italic-Bp4BYShX.woff2",
   "./assets/cormorant-garamond-cyrillic-600-italic-DP5iIMI9.woff",
   "./assets/cormorant-garamond-cyrillic-600-normal-C2atO-64.woff2",
@@ -107,7 +107,7 @@ const required = [
   "./pwa-icon-512.png",
   "./reader.css",
   "./reader.js",
-  "./shell.css",
+  "./shell.css?v=avatar91",
   "./mobile-communication.css?v=release-33",
   "./mobile-ux.css?v=release-33",
   "./assets/logo-champagne.svg",
