@@ -1,5 +1,5 @@
 // Offline shell repair: required boot graph and best-effort secondary assets.
-const name = 'shelfcare-mobile-v3.4.13-39-login-hotfix'
+const name = 'shelfcare-mobile-v3.4.13-39-reviews7-writers-header-20270102'
 const hasApp = true
 const bookCache = 'shelfcare-offline-books-v1'
 const publicCache = 'shelfcare-offline-public-v1'
@@ -31,7 +31,7 @@ const required = [
   "./assets/bad-script-latin-ext-400-normal-DjyfEC8y.woff2",
   "./assets/bad-script-vietnamese-400-normal-C5jSRoDx.woff",
   "./assets/bad-script-vietnamese-400-normal-MuYgymKV.woff2",
-  "./assets/club-phone.js?v=release-39-login-hotfix",
+  "./assets/club-phone.js?v=release-39-reviews7-20270102",
   "./assets/cormorant-garamond-cyrillic-600-italic-Bp4BYShX.woff2",
   "./assets/cormorant-garamond-cyrillic-600-italic-DP5iIMI9.woff",
   "./assets/cormorant-garamond-cyrillic-600-normal-C2atO-64.woff2",
@@ -52,7 +52,7 @@ const required = [
   "./assets/cormorant-garamond-vietnamese-600-italic-C3DTNE_9.woff2",
   "./assets/cormorant-garamond-vietnamese-600-normal-BoXdMtcr.woff2",
   "./assets/cormorant-garamond-vietnamese-600-normal-C4HEjEaf.woff",
-  "./assets/index-B8GcbIEf.js?v=release-39-login-hotfix",
+  "./assets/index-B8GcbIEf.js?v=release-39-reviews7-20270102",
   "./assets/index-BnayrW0b.css?v=timur-slider-1-album-pages",
   "./assets/logo-DxoMsz4v.svg",
   "./assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2",
@@ -121,7 +121,7 @@ const required = [
   "./quiz.css?v=release-37",
   "./watch-links.css",
   "./watch-links.js",
-  "./writers-table.css?v=writer-desk-v1",
+  "./writers-table.css?v=writer-desk-header-v2",
   "./writers-table.js?v=writer-desk-v1"
 ]
 const optional = [
