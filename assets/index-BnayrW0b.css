@@ -12,3 +12,12 @@
 .album .gallery-top select{border:1px solid #f8dcba64;border-radius:12px;padding:5px 10px;color:#f8e6d2;background:#34243b;font:inherit;font-size:13px;max-width:200px;min-height:32px}
 .album .gallery-top{min-height:92px}
 @media(max-width:650px){.album .gallery-top{min-height:82px}.album .index-tab[data-grid]{padding:0 12px;font-size:12px}}
+
+/* sc-auth-fields92: explicit autofill/typing colors, no password data changed. */
+body dialog.account[open]:has(.account-tabs){--sc-login-ink:#3b254b;--sc-login-bg:#fffdff;--sc-login-placeholder:#755c80;--sc-login-note:#65536f;color-scheme:light;}
+body.night:not([data-view=summer]) dialog.account[open]:has(.account-tabs),body:has(#mobile[dark]) dialog.account[open]:has(.account-tabs),html.shelfcare-native-auth body dialog.account[open]:has(.account-tabs){--sc-login-ink:#fff5e8;--sc-login-bg:#2a223e;--sc-login-placeholder:#c7b5d6;--sc-login-note:#dac9e5;color-scheme:dark;}
+html body dialog.account[open]:has(.account-tabs) input[name]{color:var(--sc-login-ink)!important;caret-color:var(--sc-login-ink)!important;}
+html body dialog.account[open]:has(.account-tabs) input:not([type=checkbox]){-webkit-text-fill-color:var(--sc-login-ink)!important;background-color:var(--sc-login-bg)!important;opacity:1!important;}
+html body dialog.account[open]:has(.account-tabs) input:not([type=checkbox])::placeholder{color:var(--sc-login-placeholder)!important;-webkit-text-fill-color:var(--sc-login-placeholder)!important;opacity:1!important;}
+html body dialog.account[open]:has(.account-tabs) input:not([type=checkbox]):-webkit-autofill{-webkit-text-fill-color:var(--sc-login-ink)!important;-webkit-box-shadow:0 0 0 1000px var(--sc-login-bg) inset!important;caret-color:var(--sc-login-ink)!important;}
+body dialog.account[open]:has(.account-tabs) .sc-account-remember-note{font-size:12px!important;line-height:1.55!important;color:var(--sc-login-note)!important;margin:0 0 5px!important;overflow-wrap:anywhere;}

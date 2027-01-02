@@ -1,0 +1,124 @@
+/* Fragrance discovery — scoped for both native shadow UI and desktop book cards. */
+.sa-trigger{box-sizing:border-box!important;display:inline-grid!important;place-items:center!important;flex:none!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;border-radius:14px!important;border:1px solid #c6b0bd!important;background:#f3e5e9!important;color:#684950!important;cursor:pointer;box-shadow:none!important}
+.sa-trigger svg{display:block;width:23px;height:23px;flex:none}
+.sa-trigger:hover{background:#e8d2dc!important;color:#583542!important}
+.sa-trigger:focus-visible,#sa-dialog button:focus-visible{outline:3px solid #9b7a50;outline-offset:3px}
+:host([dark]) .sa-trigger,body.night .sa-trigger{background:#493b51!important;color:#f2d9a8!important;border-color:#857087!important}
+:host([dark]) .sa-trigger:hover,body.night .sa-trigger:hover{background:#58465f!important;color:#fff4d6!important}
+.book-top>.sa-trigger{margin-inline-start:auto}
+.sa-entry{display:flex;justify-content:flex-end;margin-bottom:8px;align-items:center}
+.cq-actions>.sa-entry{margin:0;align-items:center}
+.room-inner.clean .sa-entry{display:none!important}
+#sa-dialog{--sa-bg:#faf4f8;--sa-ink:#3b2d42;--sa-muted:#6a526b;--sa-accent:#71516f;--sa-line:#d8c6d6;--sa-orbit:#e7d4df;--sa-orbit-alt:#f9e9dc;--sa-paper:#fffaf6;--sa-highlight:#d1ac7d;box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:18px 24px 24px;width:min(92vw,440px);max-width:92vw;max-height:92dvh;border:1px solid var(--sa-line);border-radius:26px;background:var(--sa-bg);color:var(--sa-ink);box-shadow:0 24px 85px #25162d55;overflow:auto;overscroll-behavior:contain;text-align:center;isolation:isolate;font:inherit}
+body.night #sa-dialog{--sa-bg:#2c2436;--sa-ink:#f8eada;--sa-muted:#d8c6d9;--sa-line:#66516a;--sa-accent:#ebc99a;--sa-orbit:#52415a;--sa-orbit-alt:#3a2f46;--sa-paper:#392e44;--sa-highlight:#e8c99a}
+#sa-dialog[data-palette="1"]{--sa-orbit:#d7d9e7;--sa-orbit-alt:#e9e9f4}
+#sa-dialog[data-palette="2"]{--sa-orbit:#d9d9b8;--sa-orbit-alt:#f0ead4}
+#sa-dialog[data-palette="3"]{--sa-orbit:#e6c6d2;--sa-orbit-alt:#f7e1d8}
+#sa-dialog[data-palette="4"]{--sa-orbit:#d9cbe4;--sa-orbit-alt:#ece0f1}
+#sa-dialog[data-palette="5"]{--sa-orbit:#e5ccba;--sa-orbit-alt:#fbebd9}
+body.night #sa-dialog[data-palette="1"]{--sa-orbit:#414b68;--sa-orbit-alt:#34384b}
+body.night #sa-dialog[data-palette="2"]{--sa-orbit:#55523b;--sa-orbit-alt:#3c3a33}
+body.night #sa-dialog[data-palette="3"]{--sa-orbit:#654451;--sa-orbit-alt:#442e3c}
+body.night #sa-dialog[data-palette="4"]{--sa-orbit:#594366;--sa-orbit-alt:#3e304e}
+body.night #sa-dialog[data-palette="5"]{--sa-orbit:#634d42;--sa-orbit-alt:#43332e}
+#sa-dialog::backdrop{background:#24172791}
+#sa-dialog *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#sa-dialog [hidden]{display:none!important}
+#sa-dialog .sa-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#sa-dialog .sa-eyebrow{font-size:10px;font-weight:700;letter-spacing:.15em;line-height:1.35;color:var(--sa-muted);margin:0;text-align:left}
+#sa-dialog .sa-close{border:1px solid var(--sa-line);border-radius:50%;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;background:transparent;color:var(--sa-ink);font:28px/1 Georgia,serif;cursor:pointer}
+#sa-dialog .sa-title{font:500 clamp(31px,8vw,40px)/1.07 Georgia,serif;letter-spacing:-.035em;color:var(--sa-ink);margin:15px 0 5px}
+#sa-dialog .sa-book{font-size:15px;line-height:1.4;margin:0 0 19px;color:var(--sa-muted)}
+#sa-dialog .sa-round{position:relative;display:grid;place-items:center;width:min(100%,236px);aspect-ratio:1;margin:0 auto;border:1px solid var(--sa-line);border-radius:50%;padding:0;color:var(--sa-ink);background:radial-gradient(circle at 35% 20%,var(--sa-orbit-alt),var(--sa-orbit));box-shadow:inset 0 0 36px #a98aae15,0 13px 30px #44304c0f;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#sa-dialog .sa-round:active{cursor:grabbing}
+#sa-dialog .sa-ring{pointer-events:none;position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);fill:none}
+#sa-dialog .sa-ring-base{stroke:var(--sa-line);stroke-width:1}
+#sa-dialog .sa-ring-progress{stroke:var(--sa-accent);stroke-width:1.65;stroke-linecap:round;transition:stroke-dashoffset 140ms ease-out}
+#sa-dialog .sa-orbit{display:grid;justify-items:center;gap:8px;pointer-events:none;padding:17px}
+#sa-dialog .sa-orbit svg{width:37px;height:37px;color:var(--sa-accent)}
+#sa-dialog .sa-orbit strong{font:500 clamp(20px,5vw,25px)/1.1 Georgia,serif}
+#sa-dialog .sa-orbit small{font-size:13px;font-weight:500;line-height:1.35;color:var(--sa-muted)}
+#sa-dialog .sa-hint{margin:13px 0 0;color:var(--sa-muted);font-size:13px;line-height:1.45}
+#sa-dialog :is(.sa-skip,.sa-repeat){font:inherit;font-size:13px;font-weight:650;min-height:44px;padding:9px 18px;margin:6px auto 0;border-radius:999px;border:1px solid var(--sa-line);background:var(--sa-paper);color:var(--sa-accent);cursor:pointer}
+#sa-dialog .sa-result{animation:sa-reveal .38s ease-out}
+#sa-dialog .sa-visual{display:grid;place-items:center;border:1px solid var(--sa-line);border-radius:20px;overflow:hidden;background:radial-gradient(circle at 45% 28%,var(--sa-orbit-alt),var(--sa-orbit));padding:5px;width:100%;height:min(45dvh,270px)}
+#sa-dialog .sa-image{display:block;width:100%;height:100%;object-fit:contain;max-height:100%;border-radius:14px}
+#sa-dialog .sa-name{font:500 clamp(22px,6vw,27px)/1.2 Georgia,serif;margin:13px 0 4px;color:var(--sa-ink)}
+#sa-dialog .sa-note{margin:0 auto 5px;font-size:14px;line-height:1.5;color:var(--sa-muted)}
+#sa-dialog .sa-joke{padding-top:12px;border-top:1px solid var(--sa-line);margin:12px 0 0;font-size:12px;line-height:1.45;color:var(--sa-muted)}
+@keyframes sa-reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(max-width:360px){#sa-dialog{padding:14px 14px 18px}#sa-dialog .sa-round{width:min(100%,200px)}}
+@media(prefers-reduced-motion:reduce){#sa-dialog .sa-result{animation:none}#sa-dialog .sa-ring-progress{transition:none}}
+/* Release 64: a tactile, layered discovery with photographed packshots. */
+#sa-dialog .sa-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:6px auto 0}
+#sa-dialog .sa-controls button{margin:0;font:inherit;font-size:13px;font-weight:650;min-height:44px;padding:9px 15px;border-radius:999px;border:1px solid var(--sa-line);background:var(--sa-paper);color:var(--sa-accent);cursor:pointer}
+#sa-dialog .sa-controls .sa-shake{background:var(--sa-accent);color:#fff7ef;border-color:var(--sa-accent)}
+body.night #sa-dialog .sa-controls .sa-shake{color:#2c2436}
+#sa-dialog .sa-controls button:disabled{opacity:.6;cursor:default}
+#sa-dialog .sa-round{overflow:hidden;isolation:isolate;transform-origin:center}
+#sa-dialog .sa-light{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(circle at 45% 45%,#fff5ef 0,transparent 58%),conic-gradient(from 25deg,transparent 0deg,#f9edc9a0 60deg,transparent 135deg,#d9bcf75e 230deg,transparent 330deg);mix-blend-mode:screen;opacity:.10;transition:opacity .15s ease,transform .15s ease;transform:scale(.8)}
+#sa-dialog .sa-round[data-energy="1"] .sa-light{opacity:.28;transform:scale(.9)}
+#sa-dialog .sa-round[data-energy="2"] .sa-light{opacity:.48;transform:scale(1)}
+#sa-dialog .sa-round[data-energy="3"] .sa-light{opacity:.70;transform:scale(1.05)}
+#sa-dialog .sa-round[data-energy="4"] .sa-light{opacity:.96;transform:scale(1.15)}
+#sa-dialog .sa-round[data-phase="waiting"] .sa-orbit{animation:sa-invite 1.4s ease-in-out infinite}
+#sa-dialog .sa-round[data-phase="shaking"]{animation:sa-shake-out .67s cubic-bezier(.36,.07,.19,.97) forwards}
+#sa-dialog .sa-round[data-phase="dissolving"]{animation:sa-circle-out .45s cubic-bezier(.3,.15,.25,1) forwards}
+#sa-dialog .sa-result{animation:none}
+#sa-dialog .sa-visual{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;padding:0;width:min(100%,290px);margin:0 auto;height:auto;aspect-ratio:1;border:1px solid #e3dce2;border-radius:23px;background:#fff;box-shadow:0 12px 30px #331e4820;animation:sa-visual-in .75s cubic-bezier(.2,.72,.24,1) both}
+#sa-dialog .sa-visual::before{content:"";position:absolute;inset:-10%;z-index:2;pointer-events:none;background:linear-gradient(114deg,transparent 30%,#fff8df75 47%,#fffdf9b0 51%,transparent 68%);transform:translateX(-110%);animation:sa-sheen 1.12s .12s cubic-bezier(.14,.66,.28,1) both}
+#sa-dialog .sa-visual::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit;box-shadow:inset 0 0 20px #dfc5d31c}
+#sa-dialog .sa-image{width:100%;height:100%;display:block;object-fit:contain;max-height:none;min-height:0;border-radius:inherit;animation:sa-bottle-in .8s cubic-bezier(.16,.76,.26,1) both}
+#sa-dialog .sa-name{margin:15px 0 3px;animation:sa-words-in .46s .28s ease both}
+#sa-dialog .sa-note{animation:sa-words-in .43s .39s ease both}
+#sa-dialog .sa-repeat{animation:sa-words-in .35s .49s ease both}
+@keyframes sa-invite{0%,100%{transform:rotate(0)}40%{transform:rotate(-4deg)}60%{transform:rotate(3deg)}}
+@keyframes sa-shake-out{0%{transform:scale(1) rotate(0)}15%{transform:scale(.99) rotate(-5deg)}30%{transform:scale(1.02) rotate(5deg)}45%{transform:scale(1.01) rotate(-3deg)}60%{transform:scale(1.04) rotate(2deg);filter:blur(0)}100%{transform:scale(.9);filter:blur(7px);opacity:0}}
+@keyframes sa-circle-out{0%{transform:scale(1);opacity:1}28%{transform:scale(1.035);opacity:1}100%{opacity:0;transform:scale(.92);filter:blur(8px)}}
+@keyframes sa-visual-in{0%{opacity:0;transform:translateY(12px) scale(.93);filter:blur(4px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes sa-bottle-in{from{opacity:0;transform:scale(1.10) translateY(9px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes sa-sheen{from{transform:translateX(-110%);opacity:0}20%{opacity:1}to{transform:translateX(110%);opacity:0}}
+@keyframes sa-words-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-height:650px){#sa-dialog .sa-visual{width:min(100%,235px)}}
+@media(prefers-reduced-motion:reduce){#sa-dialog .sa-round,#sa-dialog .sa-orbit,#sa-dialog .sa-visual,#sa-dialog .sa-image,#sa-dialog .sa-visual::before,#sa-dialog .sa-name,#sa-dialog .sa-note,#sa-dialog .sa-repeat{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;filter:none!important}#sa-dialog .sa-visual::before{display:none}}
+
+/* A programmatic reading heading is not an interactive focus target. Keep the
+   keyboard outline on actual controls, but do not draw WKWebView's blue box. */
+#sa-dialog .sa-name:focus,#sa-dialog .sa-name:focus-visible{outline:none!important;box-shadow:none!important}
+#sa-dialog button:focus-visible{outline:2px solid var(--sa-accent)!important;outline-offset:3px!important}
+#sa-dialog .sa-visual{width:min(100%,clamp(152px,31dvh,254px))}
+#sa-dialog .sa-association{margin:13px auto 8px;padding:13px 0 4px;border-top:1px solid var(--sa-line);max-width:330px;text-align:left;animation:sa-words-in .46s .42s ease both}
+#sa-dialog .sa-association-label{margin:0 0 7px;font-family:inherit;font-weight:700;font-size:10px;line-height:1.35;letter-spacing:.13em;text-transform:uppercase;color:var(--sa-accent)}
+#sa-dialog .sa-association-copy{margin:0;font:inherit;font-size:14px;line-height:1.58;color:var(--sa-ink);text-wrap:pretty;hyphens:auto}
+@media(max-width:360px){#sa-dialog .sa-association-copy{font-size:13px;line-height:1.5}}
+@media(prefers-reduced-motion:reduce){#sa-dialog .sa-association{animation:none!important;opacity:1!important;transform:none!important}}
+
+
+/* A restrained, original atomiser flourish on the photographed bottle card.
+   No continuous animation and no third-party art or audio. */
+#sa-dialog .sa-spray-ritual{display:grid;justify-items:center;gap:4px;margin:9px auto 0}
+#sa-dialog .sa-spray{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;padding:8px 16px;border:1px solid var(--sa-accent);border-radius:999px;background:var(--sa-accent);color:#fff7ef;font:inherit;font-size:13px;font-weight:650;line-height:1.25;cursor:pointer;transition:filter .15s ease}
+#sa-dialog .sa-spray svg{display:block;flex:none;width:20px;height:20px}
+#sa-dialog .sa-spray:hover{filter:brightness(.92)}
+#sa-dialog .sa-spray:active{filter:brightness(.84)}
+body.night #sa-dialog .sa-spray{color:#2c2436}
+#sa-dialog .sa-spray-feedback{margin:0;min-height:1.45em;color:var(--sa-muted);font-size:11px;line-height:1.45}
+#sa-dialog .sa-mist-layer{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;overflow:hidden;border-radius:inherit}
+#sa-dialog .sa-mist{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#sa-dialog .sa-mist-bloom,#sa-dialog .sa-mist-fine,#sa-dialog .sa-mist-glints{transform-origin:160px 111px;transform-box:view-box}
+#sa-dialog .sa-mist-bloom{fill:#dab9c0;opacity:.14;filter:blur(8px)}
+#sa-dialog .sa-mist-fine{fill:#96718b;stroke:none;opacity:.78}
+#sa-dialog .sa-mist-fine path{fill:none;stroke:#ae8790;stroke-width:.7;stroke-linecap:round;opacity:.34}
+#sa-dialog .sa-mist-glints{fill:#c59959;opacity:.85}
+#sa-dialog .sa-visual[data-spray="active"] .sa-mist-layer{animation:sa-mist-trail 1.45s ease both}
+#sa-dialog .sa-visual[data-spray="active"] .sa-mist-bloom{animation:sa-mist-spread 1.42s cubic-bezier(.12,.65,.23,1) both}
+#sa-dialog .sa-visual[data-spray="active"] .sa-mist-fine{animation:sa-mist-spread 1.12s cubic-bezier(.18,.7,.24,1) both}
+#sa-dialog .sa-visual[data-spray="active"] .sa-mist-glints{animation:sa-mist-spread 1.34s .04s cubic-bezier(.18,.7,.24,1) both}
+@keyframes sa-mist-trail{0%{opacity:0}13%{opacity:.9}42%{opacity:.86}100%{opacity:0}}
+@keyframes sa-mist-spread{0%{transform:scale(.06)}55%{transform:scale(1)}100%{transform:translate(8px,-9px) scale(1.13)}}
+@media(max-width:360px){#sa-dialog .sa-spray-ritual{margin-top:7px;gap:3px}#sa-dialog .sa-spray{padding:8px 13px}}
+@media(prefers-reduced-motion:reduce){
+ #sa-dialog .sa-spray{transition:none!important}
+ #sa-dialog .sa-visual[data-spray="active"] .sa-mist-layer{opacity:.58;animation:none!important}
+ #sa-dialog .sa-visual[data-spray="active"] :is(.sa-mist-bloom,.sa-mist-fine,.sa-mist-glints){transform:none!important;animation:none!important}
+}

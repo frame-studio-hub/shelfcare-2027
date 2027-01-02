@@ -1,0 +1,91 @@
+.ms-dialog{--ms-bg:#fbf8fc;--ms-text:#342a3d;--ms-soft:#eee7f2;--ms-line:#ded4e5;--ms-accent:#64486e;--ms-muted:#74697c;background:var(--ms-bg);color:var(--ms-text);border:1px solid var(--ms-line);box-shadow:0 12px 70px #240e2940;border-radius:26px;width:min(760px,calc(100% - 24px));max-width:760px;max-height:calc(100dvh - 24px);padding:0;overscroll-behavior:contain}
+body.night .ms-dialog,html[data-theme=dark] .ms-dialog,html:has(#mobile[dark]) .ms-dialog{--ms-bg:#201b26;--ms-text:#f3e8ec;--ms-soft:#2c2434;--ms-line:#44364c;--ms-accent:#f0d7b4;--ms-muted:#c6b7cd}
+.ms-dialog::backdrop{background:#21162bb3;backdrop-filter:blur(5px)}
+.ms-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;background:var(--ms-bg);border-bottom:1px solid var(--ms-line)}
+.ms-head h2{margin:0;font:600 clamp(25px,4.7vw,34px)/1.07 "Cormorant Garamond",Georgia,serif;color:var(--ms-text);overflow-wrap:anywhere}
+.ms-content{padding:22px 24px 28px}
+.ms-lead,.ms-hint,.ms-status{font-size:14px;line-height:1.55;color:var(--ms-muted);margin:0 0 18px}
+.ms-message,.ms-empty{margin:18px 0;color:var(--ms-muted);font-size:15px;line-height:1.55}
+.ms-private{border-radius:18px;padding:18px 20px;background:var(--ms-soft);border:1px solid var(--ms-line);margin:0 0 18px}
+.ms-overline{display:block;color:var(--ms-muted);font-size:10px;font-weight:600;letter-spacing:.13em;margin-bottom:8px}
+.ms-private h3{margin:0 0 10px;font:600 26px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--ms-text)}
+.ms-private p{margin:0 0 10px;color:var(--ms-muted);font-size:14px;line-height:1.5}
+.ms-section-title,.ms-book-section h3{margin:18px 0 12px;font:600 24px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--ms-text)}
+.ms-dialog button,.ms-dialog input,.ms-dialog select{font:500 14px/1.25 system-ui,sans-serif}
+.ms-dialog button{cursor:pointer;min-height:44px;border:1px solid transparent;border-radius:12px;padding:10px 15px}
+.ms-dialog button:focus-visible,.ms-dialog select:focus-visible,.ms-dialog input:focus-visible{outline:2px solid var(--ms-accent);outline-offset:2px}
+.ms-close,.ms-secondary{background:var(--ms-bg);color:var(--ms-accent);border-color:var(--ms-line)!important}
+.ms-primary{background:var(--ms-accent);color:var(--ms-bg);border-color:var(--ms-accent)!important}
+.ms-actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.ms-books{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:16px 12px;border-bottom:1px solid var(--ms-line);padding:4px 0 16px}
+.ms-book{margin:0;min-width:0}
+.ms-book img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:5px 9px 9px 5px;box-shadow:2px 6px 12px #21162b30;display:block}
+.ms-book figcaption{font-size:12px;line-height:1.35;margin-top:8px;overflow-wrap:anywhere;color:var(--ms-text)}
+.ms-book figcaption small,.ms-member-copy small,.ms-select-book small{display:block;color:var(--ms-muted);font-size:11px;font-weight:400;margin-top:4px}
+.ms-field{display:block;font-size:13px;font-weight:600;line-height:1.4;margin:12px 0;color:var(--ms-text)}
+.ms-field input,.ms-select-book select{border:1px solid var(--ms-line);background:var(--ms-bg);color:var(--ms-text);border-radius:10px;padding:10px;min-height:44px}
+.ms-field input{display:block;width:100%;box-sizing:border-box;margin-top:6px}
+.ms-select-books{display:flex;flex-direction:column;border-block:1px solid var(--ms-line)}
+.ms-select-book{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(118px,auto);align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ms-line);font-size:13px}
+.ms-select-book:last-child{border-bottom:0}
+.ms-select-book img{width:40px;aspect-ratio:2/3;object-fit:cover;border-radius:3px}
+.ms-select-book select{max-width:100%;padding:5px}
+.ms-consent{display:flex;align-items:flex-start;gap:10px;margin:20px 0 10px;font-size:14px;line-height:1.5}
+.ms-consent input{accent-color:var(--ms-accent);width:19px;height:19px;margin-top:2px;flex-shrink:0}
+.ms-code{display:block;max-width:100%;overflow-wrap:anywhere;margin:12px 0;font:600 14px/1.6 ui-monospace,monospace;user-select:all;color:var(--ms-accent)}
+.ms-members{display:flex;flex-direction:column;gap:8px}
+.ms-member{display:flex;align-items:center;gap:12px;text-align:left;background:var(--ms-soft);color:var(--ms-text);border-color:var(--ms-line)!important}
+.ms-avatar{flex-shrink:0;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ms-bg);color:var(--ms-accent);font:600 25px Georgia,serif}
+.ms-member-copy{flex:1;overflow-wrap:anywhere;min-width:0}
+.ms-arrow{font-size:22px;color:var(--ms-muted)}
+.ms-entry{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border:1px solid currentColor;border-radius:10px;color:inherit;font-weight:600;background:transparent;cursor:pointer}
+@media(max-width:440px){.ms-dialog{width:calc(100% - 12px);max-height:calc(100dvh - 12px);border-radius:19px}.ms-head{padding:17px 15px}.ms-content{padding:18px 14px 22px}.ms-books{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 9px}.ms-select-book{grid-template-columns:35px minmax(0,1fr);gap:8px}.ms-select-book img{width:35px;grid-row:span 2}.ms-select-book select{grid-column:2;width:100%}.ms-dialog .ms-actions button{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){.ms-dialog,.ms-dialog *{animation:none!important;transition:none!important}}
+
+/* Membership / public shelf reading rhythm. Scope the header explicitly so
+   the full site's responsive header cannot wrap its dismiss button under the
+   title. The button's original accessible «Закрыть» text remains in the DOM. */
+html body dialog.ms-dialog[open]>header.ms-head{
+  display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;
+  align-items:center!important;justify-content:initial!important;gap:12px!important;
+  position:sticky!important;top:0!important;z-index:2;margin:0!important;
+  width:100%!important;height:auto!important;min-height:76px!important;
+  padding:18px 24px!important;box-sizing:border-box;
+  background:var(--ms-bg)!important;border-bottom:1px solid var(--ms-line)!important;
+}
+html body dialog.ms-dialog[open]>header.ms-head h2{
+  margin:0!important;min-width:0;max-width:100%;text-align:left!important;
+  font:650 clamp(29px,5vw,36px)/1.16 "Cormorant Garamond",Georgia,serif!important;
+  color:var(--ms-text)!important;letter-spacing:-.3px;overflow-wrap:normal;
+}
+html body dialog.ms-dialog[open]>header.ms-head button.ms-close{
+  grid-column:2;grid-row:1;align-self:center;justify-self:end;flex:none;
+  display:grid!important;place-items:center;position:static!important;
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:var(--ms-accent)!important;
+  font-size:0!important;line-height:1!important;letter-spacing:0!important;overflow:hidden;
+}
+html body dialog.ms-dialog[open]>header.ms-head button.ms-close::after{content:"×";font:400 30px/1 system-ui,sans-serif;display:block;position:static;color:inherit}
+html body dialog.ms-dialog[open]>header.ms-head button.ms-close:focus-visible{outline:2px solid var(--ms-accent)!important;outline-offset:2px}
+html body dialog.ms-dialog[open]>.ms-content{box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:24px 24px 30px;color:var(--ms-text)!important}
+.ms-dialog .ms-content>.ms-lead,.ms-dialog .ms-content>.ms-hint,.ms-dialog .ms-content>.ms-status,.ms-dialog .ms-content>.ms-message,.ms-dialog .ms-content>.ms-empty{margin:0;font:500 15px/1.65 system-ui,sans-serif;color:var(--ms-muted)}
+.ms-dialog .ms-private{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:0;padding:20px;min-width:0}
+.ms-dialog .ms-private :is(h3,p,.ms-status,.ms-overline,.ms-code){margin:0;overflow-wrap:anywhere}
+.ms-dialog .ms-private h3,.ms-dialog .ms-section-title,.ms-dialog .ms-book-section h3{margin:0;font:650 clamp(25px,4.7vw,30px)/1.22 "Cormorant Garamond",Georgia,serif;color:var(--ms-text)}
+.ms-dialog .ms-private :is(p,.ms-status,.ms-message),.ms-dialog .ms-consent{font:500 15px/1.65 system-ui,sans-serif;color:var(--ms-muted)}
+.ms-dialog .ms-code{font-size:14px;line-height:1.55;word-break:break-all}
+.ms-dialog .ms-actions{margin:0;gap:10px}
+.ms-dialog .ms-content :is(.ms-primary,.ms-secondary){white-space:normal!important;text-align:center;line-height:1.35;min-height:46px;max-width:100%}
+.ms-dialog .ms-field{margin:0;line-height:1.5}
+.ms-dialog .ms-field input{margin-top:8px}
+.ms-dialog .ms-book-section h3{margin-bottom:13px}
+@media(max-width:440px){
+ html body dialog.ms-dialog[open]>header.ms-head{padding:14px 15px!important;min-height:70px!important;gap:8px!important}
+ html body dialog.ms-dialog[open]>header.ms-head h2{font-size:clamp(26px,7vw,30px)!important}
+ html body dialog.ms-dialog[open]>.ms-content{padding:20px 15px 26px;gap:16px}
+ .ms-dialog .ms-private{padding:16px;gap:12px}
+ .ms-dialog .ms-content :is(.ms-primary,.ms-secondary){width:100%;min-height:48px}
+}
+
+.ms-external-cover{display:grid;place-items:center;aspect-ratio:2/3;width:100%;min-width:0;background:var(--ms-soft);border-radius:5px 9px 9px 5px;overflow:hidden}.ms-external-cover img{width:100%;height:100%;object-fit:contain;display:block}.ms-external-cover [hidden]{display:none!important}.ms-cover-placeholder{font:500 11px/1.3 system-ui,sans-serif;color:var(--ms-muted);text-align:center;overflow-wrap:anywhere;padding:3px}.ms-select-book .ms-external-cover{width:40px;max-width:100%;align-self:center;border-radius:3px}.ms-select-book .ms-external-cover img{width:100%;height:auto}.ms-select-book .ms-cover-placeholder{font-size:9px}@media(max-width:440px){.ms-select-book .ms-external-cover{width:35px;grid-row:span 2}}

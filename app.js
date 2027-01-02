@@ -1,6 +1,7 @@
+import { catalogStatuses } from './catalog-shelf.js?v=release-94'
 import { authors } from './authors.js'
 import { readWishes, writeWishes } from './dates.js?v=release-33'
-import { setMobileTheme, toggleSavedBook, renderMobileProfileAvatar } from './assets/club-phone.js?v=release-39-avatar91'
+import { setMobileTheme, toggleSavedBook, renderMobileProfileAvatar } from './assets/club-phone.js?v=release-92'
 import { bookcase } from './bookcase.js'
 import { icon, button, esc, pref, set, personal, session, reduced, readerLocalKey } from './ui.js'
 import { moments } from './moments.js'
@@ -358,7 +359,7 @@ function results() {
 }
 function profile() {
   const u = session()?.user
-  const counters = Object.values(status())
+  const counters = [...Object.values(status()), ...catalogStatuses()]
   $('#me').innerHTML =
     head('Профиль', button('theme', 'moon', 'Сменить тему')) +
     `
@@ -593,6 +594,7 @@ dialog.addEventListener('close', () => {
   }
 })
 window.addEventListener('shelfcare:remote', refresh)
+window.addEventListener('shelfcare:catalog-shelf', refresh)
 window.addEventListener('shelfcare:account', () => {
   if (sheet.open && sheet.querySelector('[data-wish-sheet]')) act('wishes')
   refresh()
